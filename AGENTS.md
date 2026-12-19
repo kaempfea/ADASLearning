@@ -42,7 +42,7 @@ ADASLearning/
 ├── README.md                        # Projektübersicht & Startanleitung
 ├── .agents/
 │   └── skills/                      # 5 modulare Experten-Skills (+ Referenzen)
-└── web/                             # Statische Online-Schulungsplattform (HTML/CSS/JS)
+└── docs/                            # Statische Online-Schulungsplattform (GitHub Pages)
     ├── index.html                   # Kursübersicht, Lernpfad & Fortschrittsanzeige
     ├── assets/
     │   ├── css/
@@ -80,9 +80,9 @@ Gehe bei der Entwicklung oder Überarbeitung eines Lernmoduls immer in fünf Sch
    - Verankere abstrakte Konzepte an realen, öffentlich dokumentierten Beispielen aus dem BMW-Umfeld.
    - Keine erfundenen internen Kennzahlen, keine nicht-öffentlichen Details, keine unautorisierten Markenlogos.
 4. **UI- & Code-Umsetzung** (`ui-online-schulungen`):
-   - Nutze konsequent die bestehenden CSS-Tokens (`web/assets/css/tokens.css`), Komponentenklassen (`main.css`) und die `quiz-engine.js`.
+   - Nutze konsequent die bestehenden CSS-Tokens (`docs/assets/css/tokens.css`), Komponentenklassen (`main.css`) und die `quiz-engine.js`.
    - Kein Build-Schritt erforderlich: Reines semantisches HTML5, Vanilla CSS und Vanilla ES6-JavaScript.
-   - Aktualisiere bei Modul-Freischaltung den Status in `web/assets/js/curriculum.js`.
+   - Aktualisiere bei Modul-Freischaltung den Status in `docs/assets/js/curriculum.js`.
 5. **Qualitätssicherung**:
    - Prüfe Responsivität (Desktop & Mobile), Tastaturbedienbarkeit, Kontrast, fehlerfreie Konsole und funktionierende Fortschrittsspeicherung.
 

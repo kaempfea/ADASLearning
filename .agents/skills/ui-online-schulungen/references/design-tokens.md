@@ -1,6 +1,6 @@
 # Referenz: Design-Tokens & HTML-Komponentenmuster
 
-Alle Tokens sind in `web/assets/css/tokens.css` definiert und dürfen in neuen Modulen nicht durch willkürliche Hex-Farben umgangen werden.
+Alle Tokens sind in `docs/assets/css/tokens.css` definiert und dürfen in neuen Modulen nicht durch willkürliche Hex-Farben umgangen werden.
 
 ## 1. Farbpalette
 

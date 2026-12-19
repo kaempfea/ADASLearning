@@ -17,7 +17,7 @@ ADASLearning/
 │       ├── autonomes-fahren-software/             # SAE J3016, Sense-Plan-Act, ISO 26262, SOTIF
 │       ├── bmw-automotive-kontext/                # Öffentliche BMW-Praxisbeispiele & HMI-Kontext
 │       └── ui-online-schulungen/                  # Design-System, Komponenten, Barrierefreiheit
-└── web/                                           # Statische HTML-Lernplattform (ohne Build-Schritt)
+└── docs/                                          # Statische HTML-Lernplattform (GitHub Pages)
     ├── index.html                                 # Kursübersicht, Lehrplan & Fortschrittsanzeige
     ├── assets/
     │   ├── css/
@@ -58,23 +58,26 @@ Das Repository enthält eine direkt nutzbare Agenten-Konfiguration:
 
 Die Plattform benötigt **keinen Build-Prozess** und keine externen Abhängigkeiten.
 
+### Online öffnen (GitHub Pages)
+
+- **Kursübersicht**: https://kaempfea.github.io/ADASLearning/
+- **Modul 01 direkt**: https://kaempfea.github.io/ADASLearning/modules/modul-01-grundlagen-sae/
+
 ### Lokal starten
 
 ```bash
-python3 -m http.server 8080 --directory web
+python3 -m http.server 8080 --directory docs
 ```
 
 Anschließend im Browser öffnen: `http://localhost:8080/`
 
-Alternativ kann `web/index.html` direkt auf GitHub Pages oder jedem statischen Webserver gehostet werden.
-
 ### Aktueller Ausbaustand
 
-- **Kursübersicht (`web/index.html`)**: 6-Modul-Lehrplan mit lokaler Fortschrittsspeicherung (`localStorage`).
+- **Kursübersicht (`docs/index.html`)**: 6-Modul-Lehrplan mit lokaler Fortschrittsspeicherung (`localStorage`).
 - **Modul 01 – Grundlagen & SAE-Stufen 0–5** *(vollständig ausgebaut)*:
   - Lektion 1.1: ADAS vs. Autonomes Fahren & Verantwortungswechsel
   - Lektion 1.2: Interaktiver SAE-J3016-Explorer (L0–L5 mit BMW-Praxisbeispielen) + Quick-Check
-  - Lektion 1.3: Interaktive Sense → Plan → Act Pipeline
-  - Lektion 1.4: ODD-Szenario-Simulator (L3-Stauassistent) & Minimal Risk Maneuver
-  - Abschluss-Wissenscheck mit 5 Fragen, Sofort-Feedback und Bestehens-Status (≥ 80 %)
+  - Lektion 1.3: Interaktive Sense → Plan → Act Regelschleife mit Fallbeispiel
+  - Lektion 1.4: ODD-Szenario-Simulator mit Live-Fahrszene & 4-stufiger MRM-Übergabe-Timeline
+  - Aufklappbares Fachbegriffe-Glossar & Abschluss-Wissenscheck (5 Fragen mit Lernziel-Review)
 - **Module 02–06**: Als klickbare Gliederungsseiten vorbereitet – bereit für den schrittweisen Ausbau.

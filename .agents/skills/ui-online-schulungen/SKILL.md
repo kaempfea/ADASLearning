@@ -9,18 +9,18 @@ description: >-
 
 # UI & UX für Online-Schulungen (ADASLearning)
 
-Dieser Skill definiert die gestalterischen und technischen Standards für alle HTML-Lernseiten unter `web/`.
+Dieser Skill definiert die gestalterischen und technischen Standards für alle HTML-Lernseiten unter `docs/` (direkt über GitHub Pages auslieferbar).
 
 ---
 
 ## 1. Technische Prinzipien
 
-- **Zero-Build-Architektur**: Reines semantisches HTML5, Vanilla CSS (`tokens.css`, `main.css`) und Vanilla ES6-JavaScript (`web/assets/js/`). Jede Seite muss ohne Bundler über jeden statischen Webserver (oder GitHub Pages) sofort laufen.
+- **Zero-Build-Architektur**: Reines semantisches HTML5, Vanilla CSS (`tokens.css`, `main.css`) und Vanilla ES6-JavaScript (`docs/assets/js/`). Jede Seite muss ohne Bundler über jeden statischen Webserver (oder GitHub Pages) sofort laufen.
 - **Trennung von Struktur, Stil und Daten**:
-  - Modul-Metadaten zentral in `web/assets/js/curriculum.js`.
-  - Fortschritts- und Quiz-Speicherung zentral in `web/assets/js/progress.js` (`localStorage`).
-  - Quiz-Rendering und -Auswertung wiederverwendbar über `web/assets/js/quiz-engine.js`.
-- **Relative Pfade**: Alle Links zwischen `web/index.html` und `web/modules/<modul>/index.html` immer sauber relativ setzen (`../../assets/...`), damit die Plattform auch in Unterverzeichnissen (z. B. GitHub Pages `/ADASLearning/web/`) funktioniert.
+  - Modul-Metadaten zentral in `docs/assets/js/curriculum.js`.
+  - Fortschritts- und Quiz-Speicherung zentral in `docs/assets/js/progress.js` (`localStorage`).
+  - Quiz-Rendering und -Auswertung wiederverwendbar über `docs/assets/js/quiz-engine.js`.
+- **Relative Pfade**: Alle Links zwischen `docs/index.html` und `docs/modules/<modul>/index.html` immer sauber relativ setzen (`../../assets/...`), damit die Plattform auch in Unterverzeichnissen (z. B. GitHub Pages `/ADASLearning/`) funktioniert.
 
 ---
 
