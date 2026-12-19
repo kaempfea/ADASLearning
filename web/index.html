@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADASLearning – Einstieg ins Autonome Fahren</title>
+    <meta
+      name="description"
+      content="Interaktive Online-Schulung für Einsteiger im Bereich Fahrerassistenz (ADAS) und Autonomes Fahren: SAE-Stufen, Sensorik, Compute, Software-Stack, Sicherheit und BMW-Praxisbeispiele."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Cpath d='M16 6L7 25L16 21L25 25L16 6Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Direkt zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="./index.html" aria-label="ADASLearning Startseite">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3L4 20L12 16.5L20 20L12 3Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>ADASLearning</span>
+          <span class="brand__sub">Online-Schulung</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Hauptnavigation">
+          <a class="header-nav__link" href="#lehrplan">Lehrplan</a>
+          <a class="header-nav__link" href="#methodik">Lernkonzept</a>
+          <div class="header-progress" aria-label="Gesamtfortschritt">
+            <span id="header-progress-text">0/6 Module</span>
+            <div class="header-progress__bar">
+              <div class="header-progress__fill" id="header-progress-fill"></div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div>
+            <p class="eyebrow">Strukturierte Einsteigerschulung · ADAS &amp; AD</p>
+            <h1 class="hero__title">
+              Autonomes Fahren Schritt für Schritt verstehen.
+            </h1>
+            <p class="hero__lead">
+              Von den SAE-Stufen über Sensorik und Hochleistungsrechner bis zur
+              Software-Pipeline und Absicherung – verständlich erklärt mit
+              interaktiven Übungen, Wissenschecks und realen Praxisbeispielen
+              aus dem Automotive- und BMW-Umfeld.
+            </p>
+            <div class="hero__actions">
+              <a
+                id="hero-start-modul-01"
+                class="btn btn--primary"
+                href="./modules/modul-01-grundlagen-sae/index.html"
+              >
+                Mit Modul 1 starten →
+              </a>
+              <a class="btn btn--secondary" href="#lehrplan">
+                Alle 6 Module ansehen
+              </a>
+            </div>
+            <div class="hero__meta">
+              <div>
+                <strong>6 Module</strong>
+                Aufbauender Lernpfad
+              </div>
+              <div>
+                <strong>Hardware + Software</strong>
+                Ganzheitliches Systemverständnis
+              </div>
+              <div>
+                <strong>Interaktive Checks</strong>
+                Direktes Feedback im Browser
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero__visual" aria-label="Schematische Darstellung der Fahrzeug-Umfelderfassung">
+            <svg
+              viewBox="0 0 460 310"
+              role="img"
+              aria-labelledby="hero-svg-title hero-svg-desc"
+            >
+              <title id="hero-svg-title">Schema: Automatisierte Fahrzeug-Wahrnehmung</title>
+              <desc id="hero-svg-desc">
+                Draufsicht eines Fahrzeugs auf einer mehrspurigen Straße mit
+                schematisch dargestellten Erfassungsbereichen für Langstrecken-Radar,
+                Frontkamera, 360-Grad-LiDAR und Nahbereichssensorik.
+              </desc>
+
+              <!-- Hintergrund & Fahrbahn -->
+              <rect x="0" y="0" width="460" height="310" rx="10" fill="#F8FAFC" />
+              <rect x="0" y="64" width="460" height="182" fill="#EEF2F7" />
+              <line x1="0" y1="64" x2="460" y2="64" stroke="#CBD5E1" stroke-width="2" />
+              <line x1="0" y1="246" x2="460" y2="246" stroke="#CBD5E1" stroke-width="2" />
+              <line
+                x1="0"
+                y1="125"
+                x2="460"
+                y2="125"
+                stroke="#94A3B8"
+                stroke-width="1.5"
+                stroke-dasharray="10 10"
+              />
+              <line
+                x1="0"
+                y1="185"
+                x2="460"
+                y2="185"
+                stroke="#94A3B8"
+                stroke-width="1.5"
+                stroke-dasharray="10 10"
+              />
+
+              <!-- Sensor-Erfassungskegel (Radar, Kamera, LiDAR-Ring) -->
+              <circle
+                cx="166"
+                cy="155"
+                r="82"
+                fill="rgba(28, 105, 212, 0.06)"
+                stroke="#93C5FD"
+                stroke-width="1.2"
+                stroke-dasharray="4 4"
+              />
+              <path
+                d="M 218 155 L 430 82 L 430 228 Z"
+                fill="rgba(28, 105, 212, 0.11)"
+                stroke="#1C69D4"
+                stroke-width="1.2"
+              />
+              <path
+                d="M 218 155 L 395 124 L 395 186 Z"
+                fill="rgba(11, 37, 69, 0.12)"
+                stroke="#0B2545"
+                stroke-width="1.2"
+              />
+
+              <!-- Vorausfahrendes Objekt (erkannt) -->
+              <rect
+                x="342"
+                y="138"
+                width="68"
+                height="34"
+                rx="8"
+                fill="#FFFFFF"
+                stroke="#15803D"
+                stroke-width="2"
+              />
+              <rect
+                x="336"
+                y="132"
+                width="80"
+                height="46"
+                rx="4"
+                fill="none"
+                stroke="#15803D"
+                stroke-width="1.2"
+                stroke-dasharray="4 3"
+              />
+              <text
+                x="376"
+                y="124"
+                text-anchor="middle"
+                font-family="JetBrains Mono, monospace"
+                font-size="10"
+                font-weight="600"
+                fill="#15803D"
+              >
+                OBJ · 54 km/h
+              </text>
+
+              <!-- Ego-Fahrzeug -->
+              <g transform="translate(114, 134)">
+                <rect
+                  x="0"
+                  y="0"
+                  width="104"
+                  height="42"
+                  rx="11"
+                  fill="#0B2545"
+                />
+                <rect
+                  x="26"
+                  y="6"
+                  width="50"
+                  height="30"
+                  rx="6"
+                  fill="#1C69D4"
+                />
+                <rect
+                  x="38"
+                  y="10"
+                  width="24"
+                  height="22"
+                  rx="4"
+                  fill="#0B2545"
+                />
+                <!-- Front-Sensorpunkt -->
+                <circle cx="101" cy="21" r="3.5" fill="#93C5FD" />
+              </g>
+
+              <!-- Beschriftungen -->
+              <text
+                x="24"
+                y="36"
+                font-family="JetBrains Mono, monospace"
+                font-size="11"
+                font-weight="600"
+                fill="#0B2545"
+              >
+                SENSE → PLAN → ACT
+              </text>
+              <text
+                x="306"
+                y="96"
+                font-family="JetBrains Mono, monospace"
+                font-size="10"
+                fill="#1C69D4"
+              >
+                Kamera + LiDAR
+              </text>
+              <text
+                x="286"
+                y="214"
+                font-family="JetBrains Mono, monospace"
+                font-size="10"
+                fill="#0B2545"
+              >
+                77 GHz Front-Radar
+              </text>
+              <text
+                x="96"
+                y="268"
+                font-family="JetBrains Mono, monospace"
+                font-size="10"
+                fill="#52627A"
+              >
+                Ego-Fahrzeug · 360°-Umfeldmodell
+              </text>
+            </svg>
+            <figcaption class="hero__visual-caption">
+              <span>Systemmodell: Umfeldwahrnehmung</span>
+              <span>SAE L0 → L5</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="lehrplan">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Lehrplan</p>
+              <h2>Dein modularer Lernpfad</h2>
+              <p>
+                Die Schulung ist in sechs aufeinander aufbauende Module gegliedert.
+                Modul 1 ist vollständig verfügbar; die Module 2 bis 6 zeigen bereits
+                ihre geplante Struktur für den nächsten Ausbauschritt.
+              </p>
+            </div>
+          </div>
+
+          <div class="progress-card" aria-live="polite">
+            <div>
+              <div class="progress-card__label">
+                <span>Dein persönlicher Kursfortschritt</span>
+                <span id="overview-progress-label">0 von 6 Modulen abgeschlossen</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar__fill" id="overview-progress-fill"></div>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="reset-progress-btn"
+              class="btn btn--ghost"
+              title="Gespeicherten Lernfortschritt im Browser zurücksetzen"
+            >
+              Fortschritt zurücksetzen
+            </button>
+          </div>
+
+          <div id="curriculum-grid" class="module-grid" aria-label="Kursmodule">
+            <!-- Wird dynamisch aus curriculum.js gerendert -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--compact" id="methodik">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Didaktisches Konzept</p>
+              <h2>Wie du mit ADASLearning lernst</h2>
+            </div>
+          </div>
+
+          <div class="principles-grid">
+            <article class="principle-item">
+              <div class="principle-item__index">01 · SCHRITTWEISE</div>
+              <h3>Klare Konzepte statt Jargon</h3>
+              <p>
+                Jedes Modul startet mit einer konkreten Leitfrage, trennt
+                Hauptprinzipien sauber von Details und räumt gezielt mit
+                typischen Missverständnissen auf.
+              </p>
+            </article>
+            <article class="principle-item">
+              <div class="principle-item__index">02 · INTERAKTIV</div>
+              <h3>Verstehen durch Ausprobieren</h3>
+              <p>
+                Statt nur Text zu lesen, erkundest du Systemgrenzen direkt im
+                Browser – etwa mit dem SAE-Stufen-Explorer oder dem
+                ODD-Szenario-Simulator.
+              </p>
+            </article>
+            <article class="principle-item">
+              <div class="principle-item__index">03 · PRAXISNAH</div>
+              <h3>Wissenscheck &amp; BMW-Einordnung</h3>
+              <p>
+                Reale Serienfunktionen (wie Autobahnassistent oder BMW Personal
+                Pilot L3) verankern die Theorie. Ein Wissenscheck mit
+                erklärendem Feedback sichert deinen Lernerfolg.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>ADASLearning · Open-Source-Grundgerüst für Online-Schulungen im Bereich Autonomes Fahren</span>
+        <span>Fortschritt wird ausschließlich lokal im Browser (localStorage) gespeichert.</span>
+      </div>
+    </footer>
+
+    <script src="./assets/js/curriculum.js"></script>
+    <script src="./assets/js/progress.js"></script>
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>

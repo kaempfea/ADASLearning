@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modul 01: Grundlagen &amp; SAE-Stufen 0–5 – ADASLearning</title>
+    <meta
+      name="description"
+      content="Modul 01 der ADASLearning-Schulung: ADAS vs. Autonomes Fahren, die 6 SAE-Stufen (J3016), Sense-Plan-Act, ODD-Simulator und interaktiver Wissenscheck."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Cpath d='M16 6L7 25L16 21L25 25L16 6Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+  </head>
+  <body data-module-id="modul-01">
+    <a class="skip-link" href="#main-content">Direkt zum Lerninhalt springen</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="../../index.html" aria-label="Zur ADASLearning Kursübersicht">
+          <span class="brand__mark" aria-hidden="true">01</span>
+          <span>ADASLearning</span>
+          <span class="brand__sub">Modul 01 · Grundlagen</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Modulnavigation">
+          <a class="header-nav__link" href="../../index.html">← Kursübersicht</a>
+          <a class="header-nav__link" href="#wissenscheck">Wissenscheck</a>
+          <div class="header-progress" aria-label="Gesamtfortschritt">
+            <span id="header-progress-text">0/6 Module</span>
+            <div class="header-progress__bar">
+              <div class="header-progress__fill" id="header-progress-fill"></div>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-fill" id="reading-progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container module-layout">
+      <!-- Linke Sticky-Sidebar: Inhaltsverzeichnis & Modulstatus -->
+      <aside class="module-sidebar" aria-label="Inhaltsverzeichnis Modul 01">
+        <nav class="toc-box">
+          <h2 class="toc-box__title">In diesem Modul</h2>
+          <ul class="toc-list">
+            <li><a href="#ueberblick" class="is-active">Start &amp; Lernziele</a></li>
+            <li><a href="#lektion-1">1.1 ADAS vs. Autonomes Fahren</a></li>
+            <li><a href="#lektion-2">1.2 Die 6 SAE-Stufen (J3016)</a></li>
+            <li><a href="#lektion-3">1.3 Sense → Plan → Act</a></li>
+            <li><a href="#lektion-4">1.4 Einsatzbereich (ODD) &amp; MRM</a></li>
+            <li><a href="#zusammenfassung">Kompakt-Zusammenfassung</a></li>
+            <li><a href="#wissenscheck">Abschluss-Wissenscheck</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-status" aria-live="polite">
+          <h2 class="toc-box__title">Dein Modulstatus</h2>
+          <div class="sidebar-status__row">
+            <span>Status</span>
+            <strong id="sidebar-module-status">Offen</strong>
+          </div>
+          <div class="sidebar-status__row">
+            <span>Bestes Quiz-Ergebnis</span>
+            <strong id="sidebar-module-score">—</strong>
+          </div>
+          <div class="sidebar-status__row">
+            <span>Lerndauer</span>
+            <strong>15–20 Min.</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Rechte Hauptspalte: Modul-Inhalt -->
+      <div class="module-main">
+        <!-- Modul-Header & Lernziele -->
+        <section class="module-hero" id="ueberblick">
+          <div class="breadcrumb">
+            <a href="../../index.html">Kursübersicht</a>
+            <span>/</span>
+            <span>Modul 01</span>
+          </div>
+
+          <div class="module-hero__meta">
+            <span class="badge badge--active">Modul 01 · Einstieg</span>
+            <span class="badge badge--planned">ca. 15–20 Min.</span>
+            <span class="badge badge--planned">5 Quiz-Fragen</span>
+          </div>
+
+          <h1>Grundlagen des Autonomen Fahrens &amp; SAE-Stufen 0–5</h1>
+          <p class="module-hero__intro">
+            Im Alltag werden Begriffe wie „Autopilot“, „Fahrerassistenz“ und
+            „autonomes Fahren“ oft durcheinandergeworfen. In diesem Einstiegsmodul
+            lernst du die klare fachliche Landkarte kennen, auf der alle
+            Hardware-, Software- und Sicherheitsentscheidungen in der
+            Automobilentwicklung aufbauen.
+          </p>
+
+          <div class="guiding-question">
+            <div class="guiding-question__label">Leitfrage dieses Moduls</div>
+            <p>
+              Wann fährt ein Auto wirklich selbst – und wer trägt in welcher
+              Sekunde die Verantwortung für das Verkehrsgeschehen?
+            </p>
+          </div>
+
+          <div class="objectives-box">
+            <h2>Nach diesem Modul kannst du …</h2>
+            <ul class="objectives-list">
+              <li>
+                den entscheidenden Unterschied zwischen <strong>Fahrerassistenz (ADAS)</strong>
+                und <strong>automatisiertem Fahren (ADS)</strong> klar erklären.
+              </li>
+              <li>
+                reale Fahrzeugfunktionen sicher in die <strong>6 Stufen der Norm SAE J3016</strong>
+                (Level 0 bis Level 5) einordnen.
+              </li>
+              <li>
+                das Grundprinzip <strong>Sense → Plan → Act</strong> beschreiben und
+                Hardware- sowie Software-Aufgaben grob zuordnen.
+              </li>
+              <li>
+                beurteilen, wann ein System innerhalb seiner <strong>ODD</strong>
+                (Operational Design Domain) arbeitet und was ein
+                <strong>Minimal Risk Maneuver (MRM)</strong> ist.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Lektion 1.1 -->
+        <section class="lesson-section" id="lektion-1">
+          <p class="lesson-section__kicker">Lektion 1.1 · Grundverständnis</p>
+          <h2>ADAS vs. Autonomes Fahren – der entscheidende Unterschied</h2>
+
+          <p>
+            Wenn ein modernes Auto auf der Autobahn selbstständig die Spur hält
+            und den Abstand zum Vordermann regelt, fühlt sich das beeindruckend
+            selbstständig an. Ingenieurstechnisch und rechtlich gibt es jedoch
+            eine scharfe Trennlinie: <strong>Unterstützt</strong> das System den
+            Menschen – oder <strong>ersetzt</strong> es den Menschen zeitweise
+            als Fahrer?
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-panel">
+              <div class="compare-panel__tag">SAE LEVEL 0 – 2</div>
+              <h3>Fahrerassistenz (ADAS)</h3>
+              <ul>
+                <li><strong>Analogie:</strong> Ein aufmerksamer <em>Co-Pilot</em>, der dir Routinearbeit abnimmt.</li>
+                <li><strong>Verantwortung:</strong> Liegt jederzeit zu 100 % beim Menschen am Steuer.</li>
+                <li><strong>Umfeldüberwachung:</strong> Du musst die Straße dauerhaft beobachten und sofort eingreifen können.</li>
+                <li><strong>Technik-Folge:</strong> Bei einem Fehler genügt es, das System abzuschalten und zu warnen (<em>Fail-Safe</em>).</li>
+              </ul>
+            </div>
+
+            <div class="compare-panel compare-panel--accent">
+              <div class="compare-panel__tag">SAE LEVEL 3 – 5</div>
+              <h3>Automatisiertes / Autonomes Fahren (ADS)</h3>
+              <ul>
+                <li><strong>Analogie:</strong> Ein ausgebildeter <em>Chauffeur</em>, der das Fahren übernimmt.</li>
+                <li><strong>Verantwortung:</strong> Das System übernimmt innerhalb definierter Grenzen die volle Fahraufgabe.</li>
+                <li><strong>Umfeldüberwachung:</strong> Das Fahrzeug überwacht das Umfeld selbst (<em>Eyes-off</em> zulässig).</li>
+                <li><strong>Technik-Folge:</strong> Das System muss Fehler selbst auffangen und sicher weiterlenken/-bremsen können (<em>Fail-Operational</em>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="figure-card">
+            <svg
+              viewBox="0 0 720 185"
+              role="img"
+              aria-labelledby="shift-svg-title shift-svg-desc"
+            >
+              <title id="shift-svg-title">Verantwortungswechsel zwischen SAE Level 2 und Level 3</title>
+              <desc id="shift-svg-desc">
+                Grafik zeigt Level 0 bis 2 auf der linken Seite als Fahrerassistenz mit
+                menschlicher Überwachung und Level 3 bis 5 auf der rechten Seite als
+                automatisiertes Fahren mit System-Überwachung, getrennt durch eine
+                markante vertikale Grenze.
+              </desc>
+
+              <!-- Linker Block: ADAS -->
+              <rect x="12" y="24" width="328" height="122" rx="10" fill="#EEF2F7" stroke="#C4D0E0" />
+              <text x="32" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#334155">
+                FAHRERASSISTENZ (ADAS)
+              </text>
+              <rect x="32" y="66" width="88" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
+              <text x="76" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0B2545">L0</text>
+              <text x="76" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#52627A">Warnen</text>
+
+              <rect x="132" y="66" width="88" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
+              <text x="176" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0B2545">L1</text>
+              <text x="176" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#52627A">Längs ODER Quer</text>
+
+              <rect x="232" y="66" width="88" height="44" rx="7" fill="#FFFFFF" stroke="#1C69D4" stroke-width="1.5" />
+              <text x="276" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0B2545">L2 / L2+</text>
+              <text x="276" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#52627A">Längs UND Quer</text>
+
+              <text x="176" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#334155">
+                Mensch überwacht das Umfeld (Eyes-on)
+              </text>
+
+              <!-- Trennlinie -->
+              <line x1="360" y1="12" x2="360" y2="162" stroke="#1C69D4" stroke-width="2.5" stroke-dasharray="6 4" />
+              <rect x="292" y="156" width="136" height="24" rx="12" fill="#0B2545" />
+              <text x="360" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#FFFFFF">
+                VERANTWORTUNGSWECHSEL
+              </text>
+
+              <!-- Rechter Block: ADS -->
+              <rect x="380" y="24" width="328" height="122" rx="10" fill="#E8F1FD" stroke="#B8D3F8" />
+              <text x="400" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#124DA3">
+                AUTOMATISIERTES FAHREN (ADS)
+              </text>
+
+              <rect x="400" y="66" width="88" height="44" rx="7" fill="#FFFFFF" stroke="#1C69D4" stroke-width="1.5" />
+              <text x="444" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#124DA3">L3</text>
+              <text x="444" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#334155">Bedingungsaut.</text>
+
+              <rect x="500" y="66" width="88" height="44" rx="7" fill="#FFFFFF" stroke="#B8D3F8" />
+              <text x="544" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#124DA3">L4</text>
+              <text x="544" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#334155">Hochaut. (ODD)</text>
+
+              <rect x="600" y="66" width="88" height="44" rx="7" fill="#FFFFFF" stroke="#B8D3F8" />
+              <text x="644" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#124DA3">L5</text>
+              <text x="644" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#334155">Vollaut. (überall)</text>
+
+              <text x="544" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#124DA3">
+                System überwacht das Umfeld (Eyes-off in ODD)
+              </text>
+            </svg>
+            <figcaption>
+              Abbildung 1: Der technologische und rechtliche Sprung erfolgt nicht bei Level 1 oder 2, sondern genau zwischen SAE Level 2 und Level 3.
+            </figcaption>
+          </figure>
+
+          <aside class="callout callout--warning" aria-label="Häufiger Irrtum">
+            <div class="callout__title">Häufiger Irrtum: „Autopilot = Autonomes Fahren“</div>
+            <p>
+              Marketingbegriffe wie „Autopilot“ oder „Hands-free Driving“ klingen
+              nach vollautonomem Fahren, beschreiben aber fast immer
+              <strong>SAE Level 2</strong>. Solange du das Verkehrsgeschehen
+              dauerhaft beobachten musst, fährst rechtlich und technisch immer
+              noch <em>du</em> – nicht das Auto.
+            </p>
+          </aside>
+        </section>
+
+        <!-- Lektion 1.2 -->
+        <section class="lesson-section" id="lektion-2">
+          <p class="lesson-section__kicker">Lektion 1.2 · Internationaler Standard</p>
+          <h2>Die 6 SAE-Stufen (J3016) interaktiv entdecken</h2>
+
+          <p>
+            Damit Hersteller, Zulieferer und Behörden weltweit dieselbe Sprache
+            sprechen, definiert die internationale Norm <strong>SAE J3016</strong>
+            sechs klar abgegrenzte Automatisierungsstufen von <code>Level 0</code>
+            bis <code>Level 5</code>. Klicke dich durch alle sechs Stufen und
+            beobachte besonders, wie sich die Verantwortung beim Wechsel von
+            <code>L2</code> auf <code>L3</code> verändert.
+          </p>
+
+          <!-- Interaktives Widget: SAE J3016 Explorer -->
+          <div class="interactive-box" id="sae-explorer-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">Interaktiver SAE-J3016-Explorer</h3>
+              <span class="interactive-box__hint">Wähle eine Stufe (L0 bis L5), um Details &amp; BMW-Beispiele zu vergleichen</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="sae-selector-wrap">
+                <div class="sae-zones" aria-hidden="true">
+                  <div class="sae-zone sae-zone--human">L0–L2 · Mensch überwacht (ADAS)</div>
+                  <div class="sae-zone sae-zone--system">L3–L5 · System überwacht (ADS)</div>
+                </div>
+                <div class="sae-tabs" role="tablist" aria-label="SAE Automatisierungsstufen">
+                  <button type="button" class="sae-tab" id="sae-tab-0" role="tab" data-sae-level="0" aria-selected="false">
+                    <span class="sae-tab__code">L0</span>
+                    <span class="sae-tab__short">Keine</span>
+                  </button>
+                  <button type="button" class="sae-tab" id="sae-tab-1" role="tab" data-sae-level="1" aria-selected="false">
+                    <span class="sae-tab__code">L1</span>
+                    <span class="sae-tab__short">Assistenz</span>
+                  </button>
+                  <button type="button" class="sae-tab" id="sae-tab-2" role="tab" data-sae-level="2" aria-selected="true">
+                    <span class="sae-tab__code">L2</span>
+                    <span class="sae-tab__short">Teilaut.</span>
+                  </button>
+                  <button type="button" class="sae-tab" id="sae-tab-3" role="tab" data-sae-level="3" aria-selected="false">
+                    <span class="sae-tab__code">L3</span>
+                    <span class="sae-tab__short">Bedingt</span>
+                  </button>
+                  <button type="button" class="sae-tab" id="sae-tab-4" role="tab" data-sae-level="4" aria-selected="false">
+                    <span class="sae-tab__code">L4</span>
+                    <span class="sae-tab__short">Hochaut.</span>
+                  </button>
+                  <button type="button" class="sae-tab" id="sae-tab-5" role="tab" data-sae-level="5" aria-selected="false">
+                    <span class="sae-tab__code">L5</span>
+                    <span class="sae-tab__short">Vollaut.</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sae-detail" id="sae-detail-panel" role="tabpanel" aria-live="polite">
+                <!-- Wird durch module-01.js gerendert -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="callout callout--bmw" aria-label="Praxisbeispiel BMW">
+            <div class="callout__title">Praxisbeispiel BMW · Warum Level 2+ und Level 3 nebeneinander existieren</div>
+            <p>
+              Im aktuellen BMW-Portfolio lässt sich der Unterschied ideal
+              beobachten: Der <strong>BMW Autobahnassistent</strong> (z. B. im 5er
+              und 7er) erlaubt komfortables <em>Hands-off</em> bis 130 km/h auf
+              langen Strecken, bleibt aber <strong>Level 2/L2+</strong> (du schaust
+              weiter auf die Straße). Der <strong>BMW Personal Pilot L3</strong>
+              hingegen ist ein echtes <strong>Level-3-System</strong> bis 60 km/h
+              im Stau – dafür sind ein zusätzlicher 3D-LiDAR, HD-Karten,
+              redundante Hardware und eine behördliche Zulassung nach
+              <code>UNECE R157</code> nötig.
+            </p>
+          </aside>
+
+          <!-- Kurzer Quick-Check mitten im Modul -->
+          <div class="quick-check" aria-label="Quick-Check zwischendurch">
+            <div class="quick-check__label">Quick-Check zwischendurch</div>
+            <p class="quick-check__question">
+              Du fährst mit aktiviertem Autobahnassistenten 120 km/h, nimmst die
+              Hände entspannt vom Lenkrad und behältst dabei aufmerksam den
+              Verkehr im Blick. Welches SAE-Level nutzt du gerade?
+            </p>
+            <div class="quick-check__options">
+              <button type="button" id="qc-btn-l2" class="btn btn--secondary" data-qc-answer="l2">
+                SAE Level 2 (L2+)
+              </button>
+              <button type="button" id="qc-btn-l3" class="btn btn--secondary" data-qc-answer="l3">
+                SAE Level 3
+              </button>
+              <button type="button" id="qc-btn-l4" class="btn btn--secondary" data-qc-answer="l4">
+                SAE Level 4
+              </button>
+            </div>
+            <div id="qc-sae-feedback" class="quick-check__feedback" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Lektion 1.3 -->
+        <section class="lesson-section" id="lektion-3">
+          <p class="lesson-section__kicker">Lektion 1.3 · Systemarchitektur im Überblick</p>
+          <h2>Das Grundprinzip: Sense → Plan → Act</h2>
+
+          <p>
+            Wie „denkt“ ein automatisiertes Fahrzeug eigentlich? Ganz ähnlich
+            wie wir Menschen beim Autofahren – nur dutzende Male pro Sekunde in
+            einer kontinuierlichen Schleife aus drei Phasen:
+            <strong>Sense</strong> (Wahrnehmen), <strong>Plan</strong> (Entscheiden)
+            und <strong>Act</strong> (Ausführen). Diese drei Schritte bilden das
+            Rückgrat für die kommenden Module 2 bis 4.
+          </p>
+
+          <div class="interactive-box" id="pipeline-explorer-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">Die Sense → Plan → Act Pipeline erkunden</h3>
+              <span class="interactive-box__hint">Klicke auf eine Phase, um Mensch-Analogie, Hardware und Software zu sehen</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="pipeline-steps" role="group" aria-label="Phasen der AD-Pipeline">
+                <button type="button" class="pipeline-btn" id="pipeline-btn-sense" data-stage="sense" aria-pressed="true">
+                  <div class="pipeline-btn__step">Phase 01</div>
+                  <div class="pipeline-btn__title">Sense</div>
+                  <div class="pipeline-btn__sub">Wahrnehmen &amp; Lokalisieren</div>
+                </button>
+                <button type="button" class="pipeline-btn" id="pipeline-btn-plan" data-stage="plan" aria-pressed="false">
+                  <div class="pipeline-btn__step">Phase 02</div>
+                  <div class="pipeline-btn__title">Plan</div>
+                  <div class="pipeline-btn__sub">Vorhersagen &amp; Trajektorie</div>
+                </button>
+                <button type="button" class="pipeline-btn" id="pipeline-btn-act" data-stage="act" aria-pressed="false">
+                  <div class="pipeline-btn__step">Phase 03</div>
+                  <div class="pipeline-btn__title">Act</div>
+                  <div class="pipeline-btn__sub">Lenken, Bremsen, Antreiben</div>
+                </button>
+              </div>
+
+              <div class="pipeline-panel" id="pipeline-detail-panel" aria-live="polite">
+                <!-- Wird durch module-01.js gerendert -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="callout callout--note" aria-label="Merke">
+            <div class="callout__title">Merke · Warum Hardware und Software zusammen gedacht werden</div>
+            <p>
+              Die beste Software-Planung hilft nichts, wenn ein Sensor bei
+              Starkregen „blind“ ist – und der beste Sensor nützt nichts ohne
+              genügend Rechenleistung und sichere Aktorik. Deshalb behandeln
+              wir in <strong>Modul 2 &amp; 3</strong> die Hardware und in
+              <strong>Modul 4</strong> den Software-Stack im Detail.
+            </p>
+          </aside>
+        </section>
+
+        <!-- Lektion 1.4 -->
+        <section class="lesson-section" id="lektion-4">
+          <p class="lesson-section__kicker">Lektion 1.4 · Systemgrenzen verstehen</p>
+          <h2>ODD (Operational Design Domain) – Wo darf das System fahren?</h2>
+
+          <p>
+            Kein heutiges Seriensystem kann überall und unter jedem Wetter
+            automatisiert fahren. Deshalb definieren Ingenieurinnen und
+            Ingenieure für jedes Level-3- und Level-4-System eine exakte
+            <strong>ODD (Operational Design Domain)</strong>: die Gesamtheit
+            aller Betriebsbedingungen, für die das System entwickelt, erprobt
+            und zugelassen wurde.
+          </p>
+
+          <p>
+            Typische ODD-Parameter sind <strong>Straßentyp</strong> (z. B.
+            baulich getrennte Autobahn), <strong>Geschwindigkeitsbereich</strong>,
+            <strong>Verkehrsfluss</strong>, <strong>Wetter &amp; Sicht</strong>
+            sowie <strong>aktuelles Kartenmaterial</strong>. Nähert sich das
+            Fahrzeug einer ODD-Grenze (etwa einer Ausfahrt oder Baustelle),
+            fordert ein Level-3-System die fahrende Person rechtzeitig zur
+            Übernahme auf. Reagiert sie nicht, führt das Fahrzeug ein
+            <strong>Minimal Risk Maneuver (MRM)</strong> durch und bringt sich
+            selbstständig sicher zum Stillstand.
+          </p>
+
+          <!-- Interaktives Widget: ODD-Simulator -->
+          <div class="interactive-box" id="odd-simulator-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">ODD-Szenario-Simulator (Beispiel: L3-Autobahn-Stauassistent)</h3>
+              <span class="interactive-box__hint">Verändere die Fahrbedingungen und prüfe live, ob Level 3 aktivierbar ist</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="odd-grid">
+                <div class="odd-control">
+                  <span class="odd-control__label">1. Straßentyp</span>
+                  <div class="odd-toggle-group">
+                    <button type="button" id="odd-road-autobahn" class="odd-toggle" data-odd-group="road" data-odd-value="autobahn" aria-pressed="true">
+                      Autobahn (getrennt)
+                    </button>
+                    <button type="button" id="odd-road-stadt" class="odd-toggle" data-odd-group="road" data-odd-value="stadt" aria-pressed="false">
+                      Stadtstraße
+                    </button>
+                  </div>
+                </div>
+
+                <div class="odd-control">
+                  <span class="odd-control__label">2. Geschwindigkeit</span>
+                  <div class="odd-toggle-group">
+                    <button type="button" id="odd-speed-50" class="odd-toggle" data-odd-group="speed" data-odd-value="50" aria-pressed="true">
+                      50 km/h (≤ 60)
+                    </button>
+                    <button type="button" id="odd-speed-110" class="odd-toggle" data-odd-group="speed" data-odd-value="110" aria-pressed="false">
+                      110 km/h
+                    </button>
+                  </div>
+                </div>
+
+                <div class="odd-control">
+                  <span class="odd-control__label">3. Verkehrsfluss</span>
+                  <div class="odd-toggle-group">
+                    <button type="button" id="odd-traffic-stau" class="odd-toggle" data-odd-group="traffic" data-odd-value="stau" aria-pressed="true">
+                      Stau / Kolonne
+                    </button>
+                    <button type="button" id="odd-traffic-frei" class="odd-toggle" data-odd-group="traffic" data-odd-value="frei" aria-pressed="false">
+                      Freie Fahrbahn
+                    </button>
+                  </div>
+                </div>
+
+                <div class="odd-control">
+                  <span class="odd-control__label">4. Sicht &amp; Wetter</span>
+                  <div class="odd-toggle-group">
+                    <button type="button" id="odd-weather-klar" class="odd-toggle" data-odd-group="weather" data-odd-value="klar" aria-pressed="true">
+                      Klar / Gute Sicht
+                    </button>
+                    <button type="button" id="odd-weather-nebel" class="odd-toggle" data-odd-group="weather" data-odd-value="nebel" aria-pressed="false">
+                      Dichter Nebel
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="odd-sim-result" class="odd-result odd-result--ok" role="status" aria-live="polite">
+                <!-- Wird durch module-01.js aktualisiert -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kompakte Zusammenfassung -->
+        <section class="lesson-section" id="zusammenfassung">
+          <p class="lesson-section__kicker">Das Wichtigste in 60 Sekunden</p>
+          <h2>Kompakt-Zusammenfassung Modul 01</h2>
+          <ol class="summary-list">
+            <li>
+              <span class="summary-list__num">1</span>
+              <span><strong>ADAS (L0–L2) vs. ADS (L3–L5):</strong> Die zentrale Grenze liegt zwischen Level 2 und Level 3 – erst ab Level 3 übernimmt das Fahrzeug innerhalb seiner ODD die Umfeldüberwachung.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">2</span>
+              <span><strong>Hands-off ≠ Autonom:</strong> Komfortsysteme wie der BMW Autobahnassistent (L2+) erlauben zwar Hände vom Lenkrad, verlangen aber dauerhaft <em>Eyes-on</em> und volle Fahrer-Verantwortung.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">3</span>
+              <span><strong>Sense → Plan → Act:</strong> Jedes automatisierte Fahrzeug nimmt permanent seine Umgebung wahr, plant eine sichere Trajektorie und setzt sie über Lenkung, Bremse und Antrieb um.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">4</span>
+              <span><strong>ODD &amp; MRM:</strong> Automatisierte Systeme arbeiten nur innerhalb definierter Einsatzbedingungen (ODD). Bleibt eine Übernahmeaufforderung unbeantwortet, sichert ein <em>Minimal Risk Maneuver (MRM)</em> das Fahrzeug ab.</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Abschluss-Wissenscheck -->
+        <section class="lesson-section" id="wissenscheck">
+          <p class="lesson-section__kicker">Wissen überprüfen</p>
+          <h2>Abschluss-Wissenscheck: Modul 01</h2>
+          <p>
+            Beantworte die folgenden 5 Fragen, um dein Verständnis zu testen. Zu
+            jeder Antwort erhältst du eine direkte Erklärung. Ab 80 % (4 von 5
+            richtigen Antworten) gilt Modul 01 als bestanden und wird in deiner
+            Kursübersicht markiert.
+          </p>
+
+          <div id="modul-01-quiz" class="quiz-shell" data-module-id="modul-01">
+            <!-- Wird von quiz-engine.js gerendert -->
+          </div>
+        </section>
+
+        <!-- Modul-Navigation unten -->
+        <nav class="module-pager" aria-label="Weiterführende Modulnavigation">
+          <a class="btn btn--secondary" href="../../index.html">
+            ← Zur Kursübersicht
+          </a>
+          <a class="btn btn--primary" href="../modul-02-sensorik-hardware/index.html">
+            Vorschau Modul 02: Umfeldsensorik →
+          </a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>ADASLearning · Modul 01: Grundlagen &amp; SAE-Stufen 0–5</span>
+        <span>Alle Inhalte dienen der technischen Aus- und Weiterbildung.</span>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/curriculum.js"></script>
+    <script src="../../assets/js/progress.js"></script>
+    <script src="../../assets/js/quiz-engine.js"></script>
+    <script src="../../assets/js/app.js"></script>
+    <script src="../../assets/js/module-01.js"></script>
+  </body>
+</html>
