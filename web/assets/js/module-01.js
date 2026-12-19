@@ -1,6 +1,7 @@
 /**
- * ADASLearning – Interaktive Widgets & Wissenscheck für Modul 01
- * (SAE J3016 Explorer, Quick-Check, Sense-Plan-Act Explorer, ODD Simulator, Quiz)
+ * ADASLearning – Interaktive Widgets & Wissenscheck für Modul 01 (Optimierte Version)
+ * (SAE J3016 Explorer mit Tastatursteuerung, Quick-Check, Sense-Plan-Act Closed-Loop,
+ *  ODD Live-Szene + Simulator, 4-Stufen Übernahme-/MRM-Timeline, 5-Fragen-Quiz mit Review)
  */
 (function () {
   const SAE_LEVELS = [
@@ -19,7 +20,7 @@
       ],
       control: 'Mensch (Längs- & Querführung)',
       monitoring: 'Mensch (permanent)',
-      fallback: 'Mensch',
+      fallback: 'Mensch · Sicherheitsprinzip: Fail-Safe',
       odd: 'Kein dauerhafter Automatikbetrieb',
       bmwExample:
         'Frontkollisionswarnung mit City-Bremsfunktion, Spurverlassenswarnung oder Speed Limit Info – unterstützen punktuell, fahren aber nicht selbst.'
@@ -39,7 +40,7 @@
       ],
       control: 'System (entweder Längs ODER Quer)',
       monitoring: 'Mensch (permanent)',
-      fallback: 'Mensch (sofort)',
+      fallback: 'Mensch (sofort) · Fail-Safe',
       odd: 'Begrenzt (z. B. Autobahn/Landstraße)',
       bmwExample:
         'Active Cruise Control (ACC) mit Stop&Go-Funktion: Hält Abstand und Geschwindigkeit automatisch, während du selbst lenkst.'
@@ -59,7 +60,7 @@
       ],
       control: 'System (Längs UND Quer)',
       monitoring: 'Mensch (permanent!)',
-      fallback: 'Mensch (jederzeit sofort)',
+      fallback: 'Mensch (jederzeit sofort) · Fail-Safe',
       odd: 'Definierte Straßen (z. B. markierte Autobahn)',
       bmwExample:
         'BMW Driving Assistant Professional inkl. Autobahnassistent (Hands-off bis 130 km/h + Blickbestätigung beim Spurwechsel): Komfortables Level 2/L2+, überwacht per Aufmerksamkeitskamera – der Fahrer bleibt verantwortlich.'
@@ -79,10 +80,10 @@
       ],
       control: 'System (vollständig in ODD)',
       monitoring: 'System (innerhalb der ODD)',
-      fallback: 'Mensch nach rechtzeitiger Aufforderung (sonst MRM)',
+      fallback: 'Mensch nach Vorwarnung (sonst MRM) · Fail-Operational',
       odd: 'Streng begrenzt (z. B. Stau auf Autobahn ≤ 60 km/h)',
       bmwExample:
-        'BMW Personal Pilot L3 (z. B. im 7er, Zulassung nach UNECE R157): Fährt im Stau auf baulich getrennten Autobahnen bis 60 km/h hochautomatisiert – mit 3D-LiDAR, Radar, Kameras, HD-Karte und redundanter Architektur.'
+        'BMW Personal Pilot L3 (z. B. im 7er, Zulassung nach UNECE R157): Fährt im Stau auf baulich getrennten Autobahnen bis 60 km/h hochautomatisiert – mit 3D-LiDAR, Radar, Kameras, HD-Karte und redundanter Hardware.'
     },
     {
       level: 4,
@@ -99,7 +100,7 @@
       ],
       control: 'System (vollständig in ODD)',
       monitoring: 'System',
-      fallback: 'System (führt selbstständig MRM aus)',
+      fallback: 'System (selbstständiges MRM) · Fail-Operational',
       odd: 'Definierte Zonen (z. B. Stadtgebiet, Parkhaus, Shuttle-Route)',
       bmwExample:
         'Beispiele aus Industrie & Forschung: Automated Valet Parking in ausgerüsteten Parkhäusern oder Robotaxis/Shuttles in abgegrenzten Stadtzonen (Geofencing).'
@@ -119,7 +120,7 @@
       ],
       control: 'System (uneingeschränkt)',
       monitoring: 'System',
-      fallback: 'System',
+      fallback: 'System · Vollständig Fail-Operational',
       odd: 'Unbegrenzt (alle Straßen, jedes Wetter)',
       bmwExample:
         'Heute weltweit noch Gegenstand von Forschung und Visionen – im Serienbetrieb liegt der industrielle Fokus auf robusten Level-2+-, Level-3- und zielgerichteten Level-4-Systemen.'
@@ -133,7 +134,10 @@
       hardware:
         'Kameras, 77-GHz-Radar, 3D-LiDAR, Ultraschall sowie GNSS/IMU liefern kontinuierlich Rohdaten über Umgebung und Eigenbewegung.',
       software:
-        'Perception-Netze erkennen Fahrzeuge, Spuren und Schilder; Sensorfusion kombiniert alle Quellen zu einem stabilen 360°-Umfeldmodell; Lokalisierung bestimmt die genaue Spurposition.'
+        'Perception-Netze erkennen Fahrzeuge, Spuren und Schilder; Sensorfusion kombiniert alle Quellen zu einem stabilen 360°-Umfeldmodell; Lokalisierung bestimmt die genaue Spurposition.',
+      scenarioLabel: 'Fallbeispiel (t ≈ 0–40 ms) · Vorausfahrendes Auto bremst plötzlich',
+      scenarioText:
+        'Das 77-GHz-Radar misst sofort die stark sinkende Relativgeschwindigkeit (Doppler), während die Frontkamera die aufleuchtenden Bremslichter erkennt und den Abstand präzise bestätigt.'
     },
     plan: {
       title: '2. Plan – Vorhersagen & Entscheiden',
@@ -141,7 +145,10 @@
       hardware:
         'Hochleistungsrechner (Central Compute / SoC mit CPU & KI-Beschleunigern) verarbeiten die Umfeldmodelle in Millisekunden unter Echtzeitbedingungen.',
       software:
-        'Prediction schätzt das Verhalten anderer Verkehrsteilnehmer ab; Verhaltens- und Trajektorienplanung berechnen eine kollisionsfreie, komfortable und gesetzeskonforme Fahrbahnkurve.'
+        'Prediction schätzt das Verhalten anderer Verkehrsteilnehmer ab; Verhaltens- und Trajektorienplanung berechnen eine kollisionsfreie, komfortable und gesetzeskonforme Fahrbahnkurve.',
+      scenarioLabel: 'Fallbeispiel (t ≈ 40–90 ms) · Bremskurve statt hektischem Ausweichen',
+      scenarioText:
+        'Die Prediction erkennt, dass die Nebenspur belegt ist. Der Planer berechnet deshalb eine sanfte, aber sichere Verzögerungstrajektorie in der eigenen Spur mit ausreichend Sicherheitsabstand.'
     },
     act: {
       title: '3. Act – Präzise Ausführen',
@@ -149,22 +156,75 @@
       hardware:
         'Elektrische Servolenkung (Steer-by-Wire), elektronisches Bremssystem und Antriebssteuerung – bei SAE Level 3+ redundant abgesichert (Fail-Operational).',
       software:
-        'Regelungsalgorithmen (Control, z. B. PID oder MPC) übersetzen die geplante Soll-Trajektorie hundertmal pro Sekunde in exakte Lenkwinkel-, Brems- und Beschleunigungsbefehle.'
+        'Regelungsalgorithmen (Control, z. B. PID oder MPC) übersetzen die geplante Soll-Trajektorie hundertmal pro Sekunde in exakte Lenkwinkel-, Brems- und Beschleunigungsbefehle.',
+      scenarioLabel: 'Fallbeispiel (t ≈ 90–120 ms) · Geschlossene Regelschleife',
+      scenarioText:
+        'Der Regler baut kontrolliert Bremsdruck auf und hält das Fahrzeug mittig in der Spur. Im nächsten Takt prüft „Sense“ sofort den neuen Abstand – die Schleife beginnt von vorn.'
     }
   };
+
+  const HANDOVER_STEPS = [
+    {
+      time: 't = 0 s',
+      short: 'L3 aktiv im Stau',
+      badge: 'ODD erfüllt · System führt',
+      badgeClass: 'badge--done',
+      title: 'Schritt 1: Reguläre Level-3-Fahrt im Autobahnstau',
+      description:
+        'Das Fahrzeug bewegt sich mit 45 km/h im Stau auf einer baulich getrennten Autobahn. Sensoren, HD-Karte und Rechner arbeiten innerhalb der ODD. Du darfst den Blick von der Straße abwenden (Eyes-off). Im Cockpit signalisieren klare Licht- und Display-Anzeigen (Mode Awareness), dass das System aktiv führt.',
+      showBranch: false
+    },
+    {
+      time: 't = +2 s',
+      short: 'ODD-Ende erkannt',
+      badge: 'Vorausblickende Planung',
+      badgeClass: 'badge--active',
+      title: 'Schritt 2: System erkennt vorausliegende ODD-Grenze',
+      description:
+        'Kombiniert aus HD-Karte, Frontkamera und LiDAR erkennt das Fahrzeug rechtzeitig voraus eine Baustelle mit gelben Behelfsmarkierungen (oder das Ende der Autobahn). Diese Situation liegt außerhalb der zugelassenen ODD – eine Übergabe an den Menschen wird vorbereitet.',
+      showBranch: false
+    },
+    {
+      time: 't = +3 s bis +13 s',
+      short: 'Übernahmeaufforderung',
+      badge: 'Transition Demand',
+      badgeClass: 'badge--warning',
+      title: 'Schritt 3: Mehrstufige Übernahmeaufforderung (ca. 10 Sekunden)',
+      description:
+        'Das System gibt dir ausreichend Zeit, dich wieder in den Verkehr einzufinden: Zuerst erscheinen klare visuelle Hinweise (Kombiinstrument, Head-up-Display, Lenkrad-LEDs) und akustische Signale. Reagierst du nicht, eskaliert das HMI mit dringlicheren Tönen und ggf. haptischen Impulsen (z. B. kurzem Bremsruck oder Gurtstraffer), während das Fahrzeug noch sicher weitergeführt wird.',
+      showBranch: false
+    },
+    {
+      time: 't > +13 s',
+      short: 'Übernahme oder MRM',
+      badge: 'Sicherheits-Entscheidung',
+      badgeClass: 'badge--warning',
+      title: 'Schritt 4: Zwei klar definierte Pfade',
+      description:
+        'Je nachdem, ob du das Steuer innerhalb der Vorwarnzeit wieder übernimmst oder nicht, greift einer von zwei exakt abgesicherten Abläufen:',
+      showBranch: true
+    }
+  ];
 
   function initSAEExplorer() {
     const tabs = Array.from(document.querySelectorAll('.sae-tab'));
     const detail = document.getElementById('sae-detail-panel');
     if (!tabs.length || !detail) return;
 
-    function renderLevel(levelIndex) {
+    let currentLevel = 2;
+
+    function renderLevel(levelIndex, shouldFocus = false) {
       const data = SAE_LEVELS[levelIndex];
       if (!data) return;
+      currentLevel = levelIndex;
 
       tabs.forEach((tab) => {
         const isSelected = Number(tab.dataset.saeLevel) === levelIndex;
         tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected && shouldFocus) {
+          tab.focus();
+        }
       });
 
       const isADS = data.level >= 3;
@@ -201,7 +261,7 @@
             <div class="sae-matrix__value">${data.monitoring}</div>
           </div>
           <div class="sae-matrix__cell">
-            <div class="sae-matrix__label">Rückfallebene (Fallback)</div>
+            <div class="sae-matrix__label">Rückfallebene &amp; Redundanz</div>
             <div class="sae-matrix__value">${data.fallback}</div>
           </div>
           <div class="sae-matrix__cell">
@@ -220,9 +280,27 @@
       tab.addEventListener('click', () => {
         renderLevel(Number(tab.dataset.saeLevel));
       });
+
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          renderLevel((currentLevel + 1) % SAE_LEVELS.length, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderLevel(
+            (currentLevel - 1 + SAE_LEVELS.length) % SAE_LEVELS.length,
+            true
+          );
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          renderLevel(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          renderLevel(SAE_LEVELS.length - 1, true);
+        }
+      });
     });
 
-    // Mit Level 2 starten, da dort der Übergang zu Level 3 besonders spannend ist
     renderLevel(2);
   }
 
@@ -256,6 +334,7 @@
 
   function initPipelineExplorer() {
     const buttons = Array.from(document.querySelectorAll('.pipeline-btn'));
+    const svgNodes = Array.from(document.querySelectorAll('.pipeline-svg-node'));
     const panel = document.getElementById('pipeline-detail-panel');
     if (!buttons.length || !panel) return;
 
@@ -268,6 +347,24 @@
           'aria-pressed',
           btn.dataset.stage === key ? 'true' : 'false'
         );
+      });
+
+      svgNodes.forEach((node) => {
+        const isActive = node.dataset.stage === key;
+        const rect = node.querySelector('rect');
+        const titleText = node.querySelector('.svg-node-title');
+        const subText = node.querySelector('.svg-node-sub');
+        if (rect) {
+          rect.setAttribute('fill', isActive ? '#0B2545' : '#FFFFFF');
+          rect.setAttribute('stroke', isActive ? '#0B2545' : '#1C69D4');
+          rect.setAttribute('stroke-width', isActive ? '2.5' : '1.5');
+        }
+        if (titleText) {
+          titleText.setAttribute('fill', isActive ? '#FFFFFF' : '#0B2545');
+        }
+        if (subText) {
+          subText.setAttribute('fill', isActive ? '#BFDBFE' : '#52627A');
+        }
       });
 
       panel.innerHTML = `
@@ -286,11 +383,25 @@
             <p>${stage.software}</p>
           </div>
         </div>
+        <div class="pipeline-scenario-bar">
+          <strong>${stage.scenarioLabel}</strong>
+          ${stage.scenarioText}
+        </div>
       `;
     }
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => renderStage(btn.dataset.stage));
+    });
+
+    svgNodes.forEach((node) => {
+      node.addEventListener('click', () => renderStage(node.dataset.stage));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          renderStage(node.dataset.stage);
+        }
+      });
     });
 
     renderStage('sense');
@@ -299,6 +410,9 @@
   function initODDSimulator() {
     const toggles = Array.from(document.querySelectorAll('.odd-toggle'));
     const resultBox = document.getElementById('odd-sim-result');
+    const cockpitPill = document.getElementById('odd-cockpit-pill');
+    const cockpitSpeed = document.getElementById('odd-cockpit-speed');
+    const sceneSvg = document.getElementById('odd-scene-svg');
     if (!toggles.length || !resultBox) return;
 
     const simState = {
@@ -307,6 +421,99 @@
       traffic: 'stau',
       weather: 'klar'
     };
+
+    function renderScene(isInsideODD) {
+      if (!sceneSvg) return;
+      const isHighway = simState.road === 'autobahn';
+      const hasTraffic = simState.traffic === 'stau';
+      const hasFog = simState.weather === 'nebel';
+      const coneFill = isInsideODD
+        ? 'rgba(21, 128, 61, 0.14)'
+        : 'rgba(185, 28, 28, 0.12)';
+      const coneStroke = isInsideODD ? '#15803D' : '#B91C1C';
+
+      sceneSvg.innerHTML = `
+        <rect x="0" y="0" width="660" height="168" rx="8" fill="${hasFog ? '#E2E8F0' : '#F8FAFC'}" />
+
+        ${
+          isHighway
+            ? `
+              <!-- Autobahn mit baulicher Trennung (Leitplanke oben) -->
+              <rect x="0" y="28" width="660" height="112" fill="#E9EEF5" />
+              <rect x="0" y="24" width="660" height="7" fill="#64748B" />
+              <line x1="0" y1="84" x2="660" y2="84" stroke="#94A3B8" stroke-width="2" stroke-dasharray="14 12" />
+              <line x1="0" y1="140" x2="660" y2="140" stroke="#94A3B8" stroke-width="2" />
+              <text x="16" y="18" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">
+                AUTOBAHN · BAULICH GETRENNT
+              </text>
+            `
+            : `
+              <!-- Stadtstraße mit Gebäuden & Zebrastreifen -->
+              <rect x="18" y="6" width="76" height="22" rx="3" fill="#CBD5E1" />
+              <rect x="112" y="6" width="92" height="22" rx="3" fill="#CBD5E1" />
+              <rect x="470" y="6" width="110" height="22" rx="3" fill="#CBD5E1" />
+              <rect x="0" y="34" width="660" height="104" fill="#E9EEF5" />
+              <!-- Zebrastreifen -->
+              <g fill="#FFFFFF" opacity="0.9">
+                <rect x="415" y="42" width="26" height="10" rx="2" />
+                <rect x="415" y="60" width="26" height="10" rx="2" />
+                <rect x="415" y="78" width="26" height="10" rx="2" />
+                <rect x="415" y="96" width="26" height="10" rx="2" />
+                <rect x="415" y="114" width="26" height="10" rx="2" />
+              </g>
+              <circle cx="428" cy="24" r="6" fill="#B91C1C" />
+              <text x="16" y="156" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#B91C1C">
+                STADTSTRASSE · KREUZUNG / FUSSGÄNGER
+              </text>
+            `
+        }
+
+        <!-- Sensor-Kegel -->
+        <path d="M 196 112 L ${hasFog ? '330' : '460'} 70 L ${hasFog ? '330' : '460'} 150 Z" fill="${coneFill}" stroke="${coneStroke}" stroke-width="1.3" />
+
+        <!-- Ego-Fahrzeug -->
+        <g transform="translate(104, 94)">
+          <rect x="0" y="0" width="92" height="36" rx="10" fill="#0B2545" />
+          <rect x="24" y="5" width="44" height="26" rx="5" fill="${isInsideODD ? '#15803D' : '#1C69D4'}" />
+          <text x="46" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">
+            EGO
+          </text>
+        </g>
+
+        ${
+          hasTraffic
+            ? `
+              <!-- Vorausfahrende Kolonne (Stau) -->
+              <g transform="translate(320, 94)">
+                <rect x="0" y="0" width="84" height="36" rx="9" fill="#FFFFFF" stroke="#475569" stroke-width="1.8" />
+                <text x="42" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#334155">
+                  VORDERMANN
+                </text>
+              </g>
+              <g transform="translate(476, 94)">
+                <rect x="0" y="0" width="84" height="36" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" />
+              </g>
+            `
+            : `
+              <text x="390" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748B">
+                FREIE FAHRBAHN · KEINE STAUKOLONNE
+              </text>
+            `
+        }
+
+        ${
+          hasFog
+            ? `
+              <!-- Nebelschleier -->
+              <rect x="260" y="24" width="400" height="122" fill="rgba(226, 232, 240, 0.72)" />
+              <text x="470" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#B91C1C">
+                DICHTER NEBEL · SICHTWEITE STARK REDUZIERT
+              </text>
+            `
+            : ''
+        }
+      `;
+    }
 
     function evaluate() {
       const violations = [];
@@ -332,6 +539,21 @@
       }
 
       const isInsideODD = violations.length === 0;
+      renderScene(isInsideODD);
+
+      if (cockpitPill) {
+        cockpitPill.className = `odd-cockpit-pill ${
+          isInsideODD ? 'odd-cockpit-pill--ok' : 'odd-cockpit-pill--blocked'
+        }`;
+        cockpitPill.textContent = isInsideODD
+          ? 'HMI MODE: L3 AKTIV · EYES-OFF ZULÄSSIG'
+          : 'HMI MODE: L3 NICHT VERFÜGBAR · FAHRER VERANTWORTLICH';
+      }
+
+      if (cockpitSpeed) {
+        cockpitSpeed.textContent = `Tempo: ${simState.speed} km/h`;
+      }
+
       resultBox.className = `odd-result ${
         isInsideODD ? 'odd-result--ok' : 'odd-result--blocked'
       }`;
@@ -343,7 +565,7 @@
           <ul class="odd-result__reasons">
             <li>Baulich getrennte Autobahn ohne Gegenverkehr oder Querverkehr.</li>
             <li>Geschwindigkeit ≤ 60 km/h im zähfließenden Stau mit klarem Umfeldmodell.</li>
-            <li>Das System kann die Fahraufgabe und Umfeldüberwachung übernehmen (Eyes-off zulässig).</li>
+            <li>Das System übernimmt Fahraufgabe &amp; Umfeldüberwachung (Eyes-off zulässig).</li>
           </ul>
         `;
       } else {
@@ -376,6 +598,61 @@
     evaluate();
   }
 
+  function initHandoverTimeline() {
+    const stepButtons = Array.from(
+      document.querySelectorAll('.timeline-step-btn')
+    );
+    const detailPanel = document.getElementById('handover-detail-panel');
+    if (!stepButtons.length || !detailPanel) return;
+
+    function renderStep(idx) {
+      const step = HANDOVER_STEPS[idx];
+      if (!step) return;
+
+      stepButtons.forEach((btn) => {
+        btn.setAttribute(
+          'aria-pressed',
+          Number(btn.dataset.timelineStep) === idx ? 'true' : 'false'
+        );
+      });
+
+      const branchHtml = step.showBranch
+        ? `
+          <div class="timeline-branch">
+            <div class="timeline-branch__card timeline-branch__card--human">
+              <strong>Pfad A · Fahrer übernimmt rechtzeitig</strong><br />
+              Hände ans Lenkrad oder Pedalbetätigung → Das System übergibt sauber
+              die Kontrolle. Die Verantwortung liegt wieder vollständig beim Menschen.
+            </div>
+            <div class="timeline-branch__card timeline-branch__card--mrm">
+              <strong>Pfad B · Keine Reaktion → Minimal Risk Maneuver (MRM)</strong><br />
+              Das Fahrzeug schaltet sich <em>nicht</em> einfach ab, sondern aktiviert
+              den Warnblinker und bremst kontrolliert in der Spur (oder auf dem
+              Standstreifen) bis zum sicheren Stillstand ab.
+            </div>
+          </div>
+        `
+        : '';
+
+      detailPanel.innerHTML = `
+        <div class="timeline-detail__head">
+          <h4>${step.title}</h4>
+          <span class="badge ${step.badgeClass}">${step.badge}</span>
+        </div>
+        <p>${step.description}</p>
+        ${branchHtml}
+      `;
+    }
+
+    stepButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderStep(Number(btn.dataset.timelineStep));
+      });
+    });
+
+    renderStep(0);
+  }
+
   function initModuleQuiz() {
     if (!window.ADASQuiz) return;
 
@@ -386,6 +663,8 @@
         {
           id: 'm1-q1',
           category: 'Lernziel 1 · Verantwortungswechsel',
+          reviewAnchor: '#lektion-1',
+          reviewLabel: 'Lektion 1.1 ansehen',
           prompt:
             'Zwischen welchen beiden SAE-Stufen wechselt die Verantwortung für die permanente Umfeldüberwachung erstmals vom Menschen auf das Fahrzeugsystem?',
           correctIndex: 1,
@@ -415,6 +694,8 @@
         {
           id: 'm1-q2',
           category: 'Lernziel 2 · Praxisbeispiel BMW',
+          reviewAnchor: '#lektion-2',
+          reviewLabel: 'Lektion 1.2 ansehen',
           prompt:
             'Ein modernes Autobahn-Assistenzsystem (z. B. BMW Autobahnassistent) hält auf geeigneten Autobahnen bis 130 km/h Spur und Abstand und erlaubt dauerhaftes „Hands-off“. Eine Innenraumkamera prüft jedoch ständig, ob du aufmerksam auf die Straße schaust. Welcher SAE-Stufe entspricht dieses System?',
           correctIndex: 0,
@@ -444,6 +725,8 @@
         {
           id: 'm1-q3',
           category: 'Lernziel 3 · System-Pipeline',
+          reviewAnchor: '#lektion-3',
+          reviewLabel: 'Lektion 1.3 ansehen',
           prompt:
             'Ein vorausfahrender Lkw schert plötzlich auf deine Spur aus. Welche Phase der Sense–Plan–Act-Pipeline berechnet daraufhin eine sichere, komfortable Brems- und Ausweichkurve?',
           correctIndex: 2,
@@ -473,6 +756,8 @@
         {
           id: 'm1-q4',
           category: 'Lernziel 4 · ODD-Verständnis',
+          reviewAnchor: '#lektion-4',
+          reviewLabel: 'Lektion 1.4 ansehen',
           prompt:
             'Was beschreibt der Fachbegriff „ODD“ (Operational Design Domain) im autonomen Fahren am treffendsten?',
           correctIndex: 1,
@@ -502,6 +787,8 @@
         {
           id: 'm1-q5',
           category: 'Lernziel 4 · Übergabe & Rückfallebene',
+          reviewAnchor: '#lektion-4',
+          reviewLabel: 'Lektion 1.4 ansehen',
           prompt:
             'Ein Fahrzeug fährt im SAE-Level-3-Modus (z. B. im Autobahnstau) und nähert sich einer unübersichtlichen Baustelle (Ende der ODD). Das System fordert die fahrende Person rechtzeitig zur Übernahme auf – diese reagiert jedoch nicht. Wie muss ein sicheres Level-3-System reagieren?',
           correctIndex: 3,
@@ -537,6 +824,7 @@
     initQuickCheck();
     initPipelineExplorer();
     initODDSimulator();
+    initHandoverTimeline();
     initModuleQuiz();
   });
 })();

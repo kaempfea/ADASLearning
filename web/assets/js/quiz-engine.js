@@ -1,5 +1,6 @@
 /**
- * ADASLearning – Wiederverwendbare Quiz-Engine mit Sofort-Feedback
+ * ADASLearning – Wiederverwendbare Quiz-Engine mit Sofort-Feedback,
+ * Tastatursteuerung und Lernziel-Review
  */
 (function () {
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -16,8 +17,70 @@
       currentIndex: 0,
       selectedOption: null,
       answered: false,
-      results: [] // { questionId, selectedIndex, isCorrect }
+      results: [] // { questionId, category, prompt, reviewAnchor, reviewLabel, isCorrect }
     };
+
+    function handleKeydown(e) {
+      if (state.currentIndex >= questions.length) return;
+      if (!container.contains(document.activeElement)) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      const q = questions[state.currentIndex];
+      const key = e.key.toLowerCase();
+
+      if (!state.answered) {
+        const numIdx = ['1', '2', '3', '4', '5'].indexOf(key);
+        const letterIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(key);
+        const picked = numIdx !== -1 ? numIdx : letterIdx;
+        if (picked !== -1 && picked < q.options.length) {
+          e.preventDefault();
+          state.selectedOption = picked;
+          render();
+          const btn = container.querySelector(
+            `[data-option-index="${picked}"]`
+          );
+          if (btn) btn.focus();
+          return;
+        }
+      }
+
+      if (key === 'enter') {
+        if (!state.answered && state.selectedOption !== null) {
+          e.preventDefault();
+          submitAnswer();
+        } else if (state.answered) {
+          e.preventDefault();
+          nextQuestion();
+        }
+      }
+    }
+
+    function submitAnswer() {
+      if (state.selectedOption === null || state.answered) return;
+      const q = questions[state.currentIndex];
+      const isCorrect = state.selectedOption === q.correctIndex;
+      state.answered = true;
+      state.results.push({
+        questionId: q.id,
+        category: q.category || `Frage ${state.currentIndex + 1}`,
+        prompt: q.prompt,
+        reviewAnchor: q.reviewAnchor || null,
+        reviewLabel: q.reviewLabel || 'Zur Lektion',
+        selectedIndex: state.selectedOption,
+        isCorrect
+      });
+      render();
+      const nextBtn = container.querySelector('#quiz-next-btn');
+      if (nextBtn) nextBtn.focus();
+    }
+
+    function nextQuestion() {
+      state.currentIndex += 1;
+      state.selectedOption = null;
+      state.answered = false;
+      render();
+    }
 
     function render() {
       if (state.currentIndex >= questions.length) {
@@ -75,7 +138,7 @@
               ${
                 state.answered
                   ? `Bisher richtig: ${state.results.filter((r) => r.isCorrect).length} / ${state.results.length}`
-                  : 'Wähle eine Antwortoption aus.'
+                  : 'Antwort wählen (Tipp: Tasten A–D & Enter).'
               }
             </span>
             <div>
@@ -93,7 +156,6 @@
         </div>
       `;
 
-      // Events binden
       container.querySelectorAll('.quiz-option').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (state.answered) return;
@@ -104,27 +166,12 @@
 
       const checkBtn = container.querySelector('#quiz-check-btn');
       if (checkBtn) {
-        checkBtn.addEventListener('click', () => {
-          if (state.selectedOption === null || state.answered) return;
-          const isCorrect = state.selectedOption === q.correctIndex;
-          state.answered = true;
-          state.results.push({
-            questionId: q.id,
-            selectedIndex: state.selectedOption,
-            isCorrect
-          });
-          render();
-        });
+        checkBtn.addEventListener('click', submitAnswer);
       }
 
       const nextBtn = container.querySelector('#quiz-next-btn');
       if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          state.currentIndex += 1;
-          state.selectedOption = null;
-          state.answered = false;
-          render();
-        });
+        nextBtn.addEventListener('click', nextQuestion);
       }
     }
 
@@ -162,6 +209,31 @@
         );
       }
 
+      const reviewRows = state.results
+        .map((item, idx) => {
+          const icon = item.isCorrect ? '✓' : '✗';
+          const statusClass = item.isCorrect
+            ? 'quiz-review__item--ok'
+            : 'quiz-review__item--miss';
+          const linkHtml =
+            !item.isCorrect && item.reviewAnchor
+              ? `<a class="quiz-review__link" href="${escapeHtml(item.reviewAnchor)}">${escapeHtml(item.reviewLabel)} →</a>`
+              : '';
+          return `
+            <li class="quiz-review__item ${statusClass}">
+              <span class="quiz-review__icon" aria-hidden="true">${icon}</span>
+              <div class="quiz-review__content">
+                <div class="quiz-review__cat">Frage ${idx + 1} · ${escapeHtml(item.category)}</div>
+                <div class="quiz-review__status">
+                  ${item.isCorrect ? 'Sicher gelöst' : 'Noch einmal auffrischen'}
+                  ${linkHtml}
+                </div>
+              </div>
+            </li>
+          `;
+        })
+        .join('');
+
       container.innerHTML = `
         <div class="progress-bar" aria-label="Quiz abgeschlossen">
           <div class="progress-bar__fill" style="width: 100%"></div>
@@ -175,9 +247,14 @@
             ${
               passed
                 ? 'Stark! Du hast die Kernkonzepte dieses Moduls sicher verstanden. Dein Fortschritt wurde lokal gespeichert.'
-                : `Für das Bestehen sind mindestens ${Math.round(passThreshold * 100)} % erforderlich. Schau dir die markierten Themen oben kurz an und probiere den Wissenscheck noch einmal.`
+                : `Für das Bestehen sind mindestens ${Math.round(passThreshold * 100)} % erforderlich. Über die Direktlinks unten kannst du gezielt in offene Themen springen.`
             }
           </p>
+
+          <ul class="quiz-review" aria-label="Lernziel-Auswertung">
+            ${reviewRows}
+          </ul>
+
           <div class="quiz-actions">
             <button type="button" id="quiz-retry-btn" class="btn btn--secondary">
               Wissenscheck wiederholen
@@ -203,6 +280,7 @@
       }
     }
 
+    container.addEventListener('keydown', handleKeydown);
     render();
   }
 
