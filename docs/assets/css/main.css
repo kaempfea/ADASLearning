@@ -33,6 +33,10 @@ svg {
   display: block;
 }
 
+img {
+  height: auto;
+}
+
 a {
   color: var(--color-accent);
   text-decoration: none;
@@ -2035,8 +2039,6 @@ section[id],
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
   background: var(--color-surface-subtle);
 }
 
