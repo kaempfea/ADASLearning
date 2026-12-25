@@ -12,7 +12,7 @@
       category: 'Fahrerassistenz (ADAS)',
       title: 'Level 0 – Keine Fahrautomatisierung',
       summary:
-        'Du führst das Fahrzeug vollständig selbst. Systeme können warnen oder in akuten Notsituationen kurzfristig eingreifen, übernehmen aber keine dauerhafte Lenk- oder Geschwindigkeitsregelung.',
+        'Du führst das Fahrzeug vollständig selbst. Warn- und punktuelle Notbremssysteme (AEB) zählen laut Norm eigentlich als aktive Sicherheit – sie greifen nur im Akutfall ein und übernehmen keine dauerhafte Fahraufgabe.',
       chips: [
         { label: 'Hands-on (Pflicht)', state: 'on' },
         { label: 'Eyes-on (Pflicht)', state: 'on' },
@@ -83,7 +83,7 @@
       fallback: 'Mensch nach Vorwarnung (sonst MRM) · Fail-Operational',
       odd: 'Streng begrenzt (z. B. Stau auf Autobahn ≤ 60 km/h)',
       bmwExample:
-        'BMW Personal Pilot L3 (im 7er, Zulassung nach UNECE R157 – der EU-Stauassistenten-Regel): Fährt im Stau auf baulich getrennten Autobahnen bis 60 km/h hochautomatisiert – mit 3D-LiDAR (Laserscanner), Radar, Kameras, HD-Karte (hochgenaue 3D-Karte) und doppelt abgesicherter Hardware.'
+        'BMW Personal Pilot L3 (im 7er, 2024–2026): War auf 60 km/h im Stau begrenzt (obwohl die EU-Regel UNECE R157 seit 2023 bis zu 130 km/h inkl. Spurwechsel erlaubt). Sensorik: 3D-LiDAR (Laserscanner), Radar, Kameras, HD-Karte & doppelt abgesicherte Hardware.'
     },
     {
       level: 4,
@@ -175,33 +175,33 @@
       showBranch: false
     },
     {
-      time: 't = +2 s',
+      time: 't = +2 s (Start)',
       short: 'ODD-Ende erkannt',
       badge: 'Vorausblickende Planung',
       badgeClass: 'badge--active',
       title: 'Schritt 2: System erkennt vorausliegende ODD-Grenze',
       description:
-        'Kombiniert aus HD-Karte, Frontkamera und LiDAR erkennt das Fahrzeug rechtzeitig voraus eine Baustelle mit gelben Behelfsmarkierungen (oder das Ende der Autobahn). Diese Situation liegt außerhalb der zugelassenen ODD – eine Übergabe an den Menschen wird vorbereitet.',
+        'Kombiniert aus HD-Karte, Frontkamera und LiDAR erkennt das Fahrzeug rechtzeitig voraus eine Baustelle mit gelben Behelfsmarkierungen (oder das Ende der Autobahn). Die Übernahmeaufforderung (Transition Demand) startet – und wird im Datenspeicher (DSSAD, „Black Box“) protokolliert.',
       showBranch: false
     },
     {
-      time: 't = +3 s bis +13 s',
+      time: 'bis +4 s Eskalation',
       short: 'Übernahmeaufforderung',
-      badge: 'Transition Demand',
+      badge: 'Transition Demand (R157)',
       badgeClass: 'badge--warning',
-      title: 'Schritt 3: Mehrstufige Übernahmeaufforderung (ca. 10 Sekunden)',
+      title: 'Schritt 3: Mehrstufige Übernahmeaufforderung (mind. 10 s vor MRM)',
       description:
-        'Das System gibt dir ausreichend Zeit, dich wieder in den Verkehr einzufinden: Zuerst erscheinen klare visuelle Hinweise (Kombiinstrument, Head-up-Display, Lenkrad-LEDs) und akustische Signale. Reagierst du nicht, eskaliert das HMI mit dringlicheren Tönen und ggf. haptischen Impulsen (z. B. kurzem Bremsruck oder Gurtstraffer), während das Fahrzeug noch sicher weitergeführt wird.',
+        'Nach UNECE R157 eskaliert die Aufforderung spätestens 4 Sekunden nach dem Start: Erst klare Hinweise im Display, Head-up-Display und per Lenkrad-LEDs plus Ton; reagiert niemand, folgen dringlichere Töne und haptische Impulse (z. B. kurzer Bremsruck). Das Auto führt dabei noch mindestens 10 Sekunden sicher weiter.',
       showBranch: false
     },
     {
-      time: 't > +13 s',
+      time: 'ab +10 s nach Start',
       short: 'Übernahme oder MRM',
       badge: 'Sicherheits-Entscheidung',
       badgeClass: 'badge--warning',
       title: 'Schritt 4: Zwei klar definierte Pfade',
       description:
-        'Je nachdem, ob du das Steuer innerhalb der Vorwarnzeit wieder übernimmst oder nicht, greift einer von zwei exakt abgesicherten Abläufen:',
+        'Erst frühestens 10 Sekunden nach Beginn der Übernahmeaufforderung darf das MRM anlaufen (UNECE R157 § 5.4.4.1). Je nach Reaktion greift einer von zwei abgesicherten Abläufen – ebenfalls lückenlos im DSSAD protokolliert:',
       showBranch: true
     }
   ];

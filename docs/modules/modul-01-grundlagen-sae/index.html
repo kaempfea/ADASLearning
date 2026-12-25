@@ -332,10 +332,11 @@
           <p>
             Damit Hersteller, Zulieferer und Behörden weltweit dieselbe Sprache
             sprechen, definiert die internationale Norm <strong>SAE J3016</strong>
-            sechs klar abgegrenzte Automatisierungsstufen von <code>Level 0</code>
-            bis <code>Level 5</code>. Klicke (oder navigiere per Pfeiltasten)
-            durch alle sechs Stufen und achte besonders auf den Übergang von
-            <code>L2</code> zu <code>L3</code>.
+            (<em>SAE</em> = ursprünglich „Society of Automotive Engineers“, heute
+            <em>SAE International</em>) sechs klar abgegrenzte Automatisierungsstufen
+            von <code>Level 0</code> bis <code>Level 5</code>. Klicke (oder navigiere
+            per Pfeiltasten) durch alle sechs Stufen und achte besonders auf den Übergang
+            von <code>L2</code> zu <code>L3</code>.
           </p>
 
           <!-- Interaktives Widget: SAE J3016 Explorer -->
@@ -468,11 +469,11 @@
                     <td class="is-highlight"><strong>Hands-off</strong> auf freigegebenen Strecken möglich (z. B. bis 130 km/h auf Autobahnen).</td>
                   </tr>
                   <tr>
-                    <th scope="row">Blick &amp; Haftung</th>
-                    <td><strong>Eyes-on</strong>: Mensch überwacht dauerhaft den Verkehr und haftet.</td>
+                    <th scope="row">Blick &amp; Verantwortung</th>
+                    <td><strong>Eyes-on</strong>: Mensch überwacht dauerhaft den Verkehr und trägt die Führungsverantwortung.</td>
                     <td class="is-highlight">
                       <span class="diff-same">Gleich</span><br />
-                      <strong>Eyes-on</strong>: Eine Innenraumkamera prüft deinen Blick. Du haftest weiterhin zu 100 %.
+                      <strong>Eyes-on</strong>: Eine Innenraumkamera prüft deinen Blick. Die Führungsverantwortung bleibt bei dir (technische Einordnung, keine Rechtsberatung).
                     </td>
                   </tr>
                   <tr>
@@ -503,16 +504,16 @@
           <aside class="callout callout--bmw" aria-label="Praxisbeispiel BMW">
             <div class="callout__title">Praxisbeispiel BMW · Warum Level 2+ und Level 3 nebeneinander existieren</div>
             <p>
-              Im aktuellen BMW-Portfolio lässt sich der Unterschied ideal
-              beobachten: Der <strong>BMW Autobahnassistent</strong> (z. B. im 5er,
-              7er und iX3) erlaubt komfortables <em>Hands-off</em> bis 130 km/h auf
-              langen Strecken, bleibt aber <strong>Level 2/L2+</strong> (du schaust
+              Im BMW-Portfolio lässt sich der Unterschied ideal beobachten: Der
+              <strong>BMW Autobahnassistent</strong> (z. B. im 5er, 7er und iX3)
+              erlaubt komfortables <em>Hands-off</em> bis 130 km/h auf langen
+              Strecken, bleibt aber <strong>Level 2/L2+</strong> (du schaust
               weiter auf die Straße). Der <strong>BMW Personal Pilot L3</strong>
-              hingegen ist ein echtes <strong>Level-3-System</strong> bis 60 km/h
-              im Stau – dafür sind ein zusätzlicher 3D-LiDAR (Laserscanner),
-              HD-Karten (zentimetergenaue 3D-Straßenkarten), doppelt abgesicherte
-              Hardware und eine Zulassung nach <code>UNECE R157</code>
-              (europäische L3-Stauassistenten-Regel) nötig.
+              (7er, 2024–2026) hingegen war ein echtes <strong>Level-3-System</strong>
+              bis 60 km/h im Stau – obwohl die EU-Regel <code>UNECE R157</code>
+              seit 2023 sogar bis 130 km/h (inkl. Spurwechsel) erlaubt. Dafür waren
+              ein 3D-LiDAR (Laserscanner), HD-Karten und doppelt abgesicherte
+              Hardware nötig.
             </p>
           </aside>
 
@@ -618,9 +619,9 @@
                     stroke-dasharray="5 4"
                     marker-end="url(#arrow-muted)"
                   />
-                  <rect x="225" y="116" width="230" height="22" rx="11" fill="#EEF2F7" />
-                  <text x="340" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569">
-                    GESCHLOSSENE SCHLEIFE · 10–100× / SEK.
+                  <rect x="200" y="116" width="280" height="22" rx="11" fill="#EEF2F7" />
+                  <text x="340" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#475569">
+                    JE TEILAUFGABE · CA. 10–100× / SEK.
                   </text>
 
                   <!-- Knoten 1: SENSE -->
@@ -841,15 +842,15 @@
                   <div class="timeline-step-btn__label">1. L3 aktiv im Stau</div>
                 </button>
                 <button type="button" class="timeline-step-btn" id="timeline-step-1" data-timeline-step="1" aria-pressed="false">
-                  <div class="timeline-step-btn__time">t = +2 s</div>
+                  <div class="timeline-step-btn__time">t = +2 s (Start)</div>
                   <div class="timeline-step-btn__label">2. ODD-Ende erkannt</div>
                 </button>
                 <button type="button" class="timeline-step-btn" id="timeline-step-2" data-timeline-step="2" aria-pressed="false">
-                  <div class="timeline-step-btn__time">t = +3–13 s</div>
+                  <div class="timeline-step-btn__time">bis +4 s Eskalation</div>
                   <div class="timeline-step-btn__label">3. Übernahme-Signal</div>
                 </button>
                 <button type="button" class="timeline-step-btn" id="timeline-step-3" data-timeline-step="3" aria-pressed="false">
-                  <div class="timeline-step-btn__time">t &gt; +13 s</div>
+                  <div class="timeline-step-btn__time">ab +10 s nach Start</div>
                   <div class="timeline-step-btn__label">4. Übernahme vs. MRM</div>
                 </button>
               </div>
@@ -859,6 +860,17 @@
               </div>
             </div>
           </div>
+
+          <aside class="callout callout--note" aria-label="Wer beweist, wer gefahren ist?">
+            <div class="callout__title">Häufige Frage: Wer beweist nach einem Unfall, ob ich oder das Auto gefahren ist?</div>
+            <p>
+              Für Level-3-Systeme schreibt <code>UNECE R157</code> eine Art
+              „Black Box“ vor: das <strong>DSSAD</strong> (<em>Data Storage System
+              for Automated Driving</em>). Es protokolliert u. a., wann das System
+              aktiv war, wann eine Übernahmeaufforderung gestartet ist und wann
+              der Mensch wieder übernommen hat.
+            </p>
+          </aside>
         </section>
 
         <!-- Lektion 1.5: BMW aktuell für Dummies + Quellen -->
@@ -956,8 +968,8 @@
                 <span>Kooperation mit BMW Group im neuen BMW iX3</span>
               </li>
               <li>
-                <a href="https://www.sae.org/standards/j3016_202104-taxonomy-definitions-terms-related-driving-automation-systems-road-motor-vehicles" target="_blank" rel="noopener noreferrer">SAE International · Norm J3016</a>
-                <span>Offizielle weltweite Definition der Stufen 0 bis 5</span>
+                <a href="https://www.sae.org/standards/j3016_202609-taxonomy-definitions-terms-related-driving-automation-systems-road-motor-vehicles" target="_blank" rel="noopener noreferrer">SAE International · Norm J3016 (Rev. Sep. 2026)</a>
+                <span>Aktuelle weltweite Definition der Stufen 0 bis 5</span>
               </li>
               <li>
                 <a href="https://unece.org/sites/default/files/2025-03/R171e.pdf" target="_blank" rel="noopener noreferrer">UNECE · Regelung R171 (DCAS, PDF)</a>
@@ -989,7 +1001,17 @@
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">L2 vs. L2+</span>Teilautomatisierung mit Komfort-Plus</span></summary>
-              <p><strong>Level 2+</strong> ist <em>keine</em> offizielle SAE-Stufe, sondern bezeichnet komfortable Level-2-Systeme (z. B. freihändig bis 130 km/h + Spurwechsel per Blick). Rechtlich bleibt es Level 2: <strong>Augen auf die Straße, du haftest!</strong></p>
+              <p><strong>Level 2+</strong> ist <em>keine</em> offizielle SAE-Stufe, sondern bezeichnet komfortable Level-2-Systeme (z. B. freihändig bis 130 km/h + Spurwechsel per Blick). Rechtlich bleibt es Level 2: <strong>Augen auf die Straße, du trägst die Führungsverantwortung!</strong></p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">DDT</span>Dynamic Driving Task</span></summary>
+              <p>Auf Deutsch schlicht die <strong>eigentliche Fahraufgabe</strong>: Lenken, Beschleunigen/Bremsen <em>plus</em> ständiges Beobachten des Verkehrs und Reagieren auf Gefahren.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">DSSAD</span>„Black Box“ für Level 3+</span></summary>
+              <p><em>Data Storage System for Automated Driving:</em> Speichert u. a. Aktivierungszeitpunkte, Übernahmeaufforderungen und MRM-Starts, damit im Streitfall klar ist, wer gerade zuständig war.</p>
             </details>
 
             <details class="glossary-item">
@@ -1034,7 +1056,7 @@
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">R157</span>UNECE R157 (ALKS)</span></summary>
-              <p>Die <strong>europäische Zulassungsregel für Level-3-Stauassistenten</strong> (engl. <em>Automated Lane Keeping Systems</em>). Auf dieser Basis ist z. B. der BMW Personal Pilot L3 erlaubt.</p>
+              <p>Die <strong>europäische Zulassungsregel für Level-3-Systeme</strong> (engl. <em>Automated Lane Keeping Systems</em>). Seit der Erweiterung 2023 erlaubt sie auf Autobahnen bis zu <strong>130 km/h</strong> inkl. Spurwechsel (einzelne Systeme wie der frühere BMW Personal Pilot L3 blieben bei 60 km/h).</p>
             </details>
 
             <details class="glossary-item">
@@ -1060,7 +1082,7 @@
             </li>
             <li>
               <span class="summary-list__num">2</span>
-              <span><strong>Level 2 vs. Level 2+:</strong> „L2+“ ist keine eigene SAE-Stufe. Komfortfunktionen wie der BMW Autobahnassistent erlauben <em>Hands-off</em> bis 130 km/h, verlangen aber weiterhin <em>Eyes-on</em> und volle Fahrer-Verantwortung.</span>
+              <span><strong>Level 2 vs. Level 2+:</strong> „L2+“ ist keine eigene SAE-Stufe. Komfortfunktionen wie der BMW Autobahnassistent erlauben <em>Hands-off</em> bis 130 km/h, verlangen aber weiterhin <em>Eyes-on</em> und volle Führungsverantwortung.</span>
             </li>
             <li>
               <span class="summary-list__num">3</span>
@@ -1068,7 +1090,7 @@
             </li>
             <li>
               <span class="summary-list__num">4</span>
-              <span><strong>ODD, Übergabe &amp; MRM:</strong> Automatisierte Systeme arbeiten nur innerhalb definierter Einsatzbedingungen (ODD). Bleibt eine Übernahmeaufforderung unbeantwortet, sichert ein <em>Minimal Risk Maneuver (MRM)</em> das Fahrzeug ab.</span>
+              <span><strong>ODD, Übergabe &amp; MRM:</strong> Automatisierte Systeme arbeiten nur innerhalb definierter Einsatzbedingungen (ODD). Bleibt eine Übernahmeaufforderung unbeantwortet, sichert ein <em>Minimal Risk Maneuver (MRM)</em> das Fahrzeug ab – protokolliert im <em>DSSAD</em>.</span>
             </li>
           </ol>
         </section>
@@ -1112,6 +1134,6 @@
     <script src="../../assets/js/progress.js"></script>
     <script src="../../assets/js/quiz-engine.js"></script>
     <script src="../../assets/js/app.js?v=2"></script>
-    <script src="../../assets/js/module-01.js?v=2"></script>
+    <script src="../../assets/js/module-01.js?v=3"></script>
   </body>
 </html>
