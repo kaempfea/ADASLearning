@@ -34,8 +34,20 @@
 
     if (!sections.length) return;
 
+    const tocList = document.querySelector('.toc-list');
+    let lastActiveLink = null;
+
+    function keepChipVisible(link) {
+      // Mobile: Inhaltsverzeichnis ist eine horizontal scrollbare Chip-Leiste
+      if (!tocList || tocList.scrollWidth <= tocList.clientWidth + 1) return;
+      const listRect = tocList.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const delta = linkRect.left - listRect.left - (listRect.width - linkRect.width) / 2;
+      tocList.scrollTo({ left: tocList.scrollLeft + delta, behavior: 'smooth' });
+    }
+
     function updateActive() {
-      const offset = 120;
+      const offset = window.matchMedia('(max-width: 1024px)').matches ? 150 : 120;
       let activeItem = sections[0];
 
       for (const item of sections) {
@@ -45,8 +57,18 @@
         }
       }
 
-      tocLinks.forEach((l) => l.classList.remove('is-active'));
-      if (activeItem) activeItem.link.classList.add('is-active');
+      tocLinks.forEach((l) => {
+        l.classList.remove('is-active');
+        l.removeAttribute('aria-current');
+      });
+      if (activeItem) {
+        activeItem.link.classList.add('is-active');
+        activeItem.link.setAttribute('aria-current', 'location');
+        if (activeItem.link !== lastActiveLink) {
+          lastActiveLink = activeItem.link;
+          keepChipVisible(activeItem.link);
+        }
+      }
     }
 
     window.addEventListener('scroll', updateActive, { passive: true });

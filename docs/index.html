@@ -97,172 +97,32 @@
             </div>
           </div>
 
-          <figure class="hero__visual" aria-label="Schematische Darstellung der Fahrzeug-Umfelderfassung">
-            <svg
-              viewBox="0 0 460 310"
-              role="img"
-              aria-labelledby="hero-svg-title hero-svg-desc"
-            >
-              <title id="hero-svg-title">Schema: Automatisierte Fahrzeug-Wahrnehmung</title>
-              <desc id="hero-svg-desc">
-                Draufsicht eines Fahrzeugs auf einer mehrspurigen Straße mit
-                schematisch dargestellten Erfassungsbereichen für Langstrecken-Radar,
-                Frontkamera, 360-Grad-LiDAR und Nahbereichssensorik.
-              </desc>
-
-              <!-- Hintergrund & Fahrbahn -->
-              <rect x="0" y="0" width="460" height="310" rx="10" fill="#F8FAFC" />
-              <rect x="0" y="64" width="460" height="182" fill="#EEF2F7" />
-              <line x1="0" y1="64" x2="460" y2="64" stroke="#CBD5E1" stroke-width="2" />
-              <line x1="0" y1="246" x2="460" y2="246" stroke="#CBD5E1" stroke-width="2" />
-              <line
-                x1="0"
-                y1="125"
-                x2="460"
-                y2="125"
-                stroke="#94A3B8"
-                stroke-width="1.5"
-                stroke-dasharray="10 10"
-              />
-              <line
-                x1="0"
-                y1="185"
-                x2="460"
-                y2="185"
-                stroke="#94A3B8"
-                stroke-width="1.5"
-                stroke-dasharray="10 10"
-              />
-
-              <!-- Sensor-Erfassungskegel (Radar, Kamera, LiDAR-Ring) -->
-              <circle
-                cx="166"
-                cy="155"
-                r="82"
-                fill="rgba(28, 105, 212, 0.06)"
-                stroke="#93C5FD"
-                stroke-width="1.2"
-                stroke-dasharray="4 4"
-              />
-              <path
-                d="M 218 155 L 430 82 L 430 228 Z"
-                fill="rgba(28, 105, 212, 0.11)"
-                stroke="#1C69D4"
-                stroke-width="1.2"
-              />
-              <path
-                d="M 218 155 L 395 124 L 395 186 Z"
-                fill="rgba(11, 37, 69, 0.12)"
-                stroke="#0B2545"
-                stroke-width="1.2"
-              />
-
-              <!-- Vorausfahrendes Objekt (erkannt) -->
-              <rect
-                x="342"
-                y="138"
-                width="68"
-                height="34"
-                rx="8"
-                fill="#FFFFFF"
-                stroke="#15803D"
-                stroke-width="2"
-              />
-              <rect
-                x="336"
-                y="132"
-                width="80"
-                height="46"
-                rx="4"
-                fill="none"
-                stroke="#15803D"
-                stroke-width="1.2"
-                stroke-dasharray="4 3"
-              />
-              <text
-                x="376"
-                y="124"
-                text-anchor="middle"
-                font-family="JetBrains Mono, monospace"
-                font-size="10"
-                font-weight="600"
-                fill="#15803D"
-              >
-                OBJ · 54 km/h
-              </text>
-
-              <!-- Ego-Fahrzeug -->
-              <g transform="translate(114, 134)">
-                <rect
-                  x="0"
-                  y="0"
-                  width="104"
-                  height="42"
-                  rx="11"
-                  fill="#0B2545"
+          <figure class="hero__visual hero__visual--photo">
+            <div class="hero__photo">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/images/hero-autobahn-800.webp 800w, assets/images/hero-autobahn.webp 1344w"
+                  sizes="(max-width: 1024px) 100vw, 520px"
                 />
-                <rect
-                  x="26"
-                  y="6"
-                  width="50"
-                  height="30"
-                  rx="6"
-                  fill="#1C69D4"
+                <img
+                  src="assets/images/hero-autobahn-800.jpg"
+                  srcset="assets/images/hero-autobahn-800.jpg 800w, assets/images/hero-autobahn.jpg 1344w"
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  width="1344"
+                  height="756"
+                  alt="Weiße Elektro-Limousine auf einer mehrspurigen Autobahn. Halbtransparente blaue Bögen symbolisieren die Erfassungsbereiche der Umfeldsensoren, eine grüne Linie die geplante Fahrspur."
+                  fetchpriority="high"
                 />
-                <rect
-                  x="38"
-                  y="10"
-                  width="24"
-                  height="22"
-                  rx="4"
-                  fill="#0B2545"
-                />
-                <!-- Front-Sensorpunkt -->
-                <circle cx="101" cy="21" r="3.5" fill="#93C5FD" />
-              </g>
-
-              <!-- Beschriftungen -->
-              <text
-                x="24"
-                y="36"
-                font-family="JetBrains Mono, monospace"
-                font-size="11"
-                font-weight="600"
-                fill="#0B2545"
-              >
-                SENSE → PLAN → ACT
-              </text>
-              <text
-                x="306"
-                y="96"
-                font-family="JetBrains Mono, monospace"
-                font-size="10"
-                fill="#1C69D4"
-              >
-                Kamera + LiDAR
-              </text>
-              <text
-                x="286"
-                y="214"
-                font-family="JetBrains Mono, monospace"
-                font-size="10"
-                fill="#0B2545"
-              >
-                77 GHz Front-Radar
-              </text>
-              <text
-                x="96"
-                y="268"
-                font-family="JetBrains Mono, monospace"
-                font-size="10"
-                fill="#52627A"
-              >
-                Ego-Fahrzeug · 360°-Umfeldmodell
-              </text>
-            </svg>
+              </picture>
+              <div class="media-figure__overlay" aria-hidden="true">
+                <span class="media-chip media-chip--sense">360° Umfeldmodell</span>
+                <span class="media-chip media-chip--plan">Geplante Trajektorie</span>
+              </div>
+            </div>
             <figcaption class="hero__visual-caption">
-              <span>Systemmodell: Umfeldwahrnehmung</span>
-              <span>SAE L0 → L5</span>
+              <span>Sense → Plan → Act auf der Autobahn</span>
+              <span>Illustration · KI-generiert</span>
             </figcaption>
           </figure>
         </div>

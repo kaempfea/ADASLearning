@@ -109,6 +109,34 @@
             Automobilentwicklung aufbauen.
           </p>
 
+          <figure class="media-figure media-figure--hero">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/hero-autobahn-800.webp 800w, ../../assets/images/hero-autobahn.webp 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/hero-autobahn-800.jpg"
+                srcset="../../assets/images/hero-autobahn-800.jpg 800w, ../../assets/images/hero-autobahn.jpg 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1344"
+                height="756"
+                alt="Weiße Elektro-Limousine auf einer mehrspurigen Autobahn. Halbtransparente blaue Bögen symbolisieren die Erfassungsbereiche der Umfeldsensoren, eine grüne Linie die geplante Fahrspur."
+                fetchpriority="high"
+              />
+            </picture>
+            <div class="media-figure__overlay" aria-hidden="true">
+              <span class="media-chip media-chip--sense">Sense · Sensor-Sichtfelder</span>
+              <span class="media-chip media-chip--plan">Plan · Trajektorie</span>
+            </div>
+            <figcaption>
+              Ein automatisiertes Fahrzeug „sieht“ sein Umfeld über mehrere Sensoren
+              und plant daraus kontinuierlich seine Bahn.
+              <span class="media-figure__credit">Illustration · KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
+
           <div class="guiding-question">
             <div class="guiding-question__label">Leitfrage dieses Moduls</div>
             <p>
@@ -179,7 +207,40 @@
             </div>
           </div>
 
-          <figure class="figure-card">
+          <figure class="media-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/adas-vs-ads-cockpit-800.webp 800w, ../../assets/images/adas-vs-ads-cockpit.webp 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/adas-vs-ads-cockpit-800.jpg"
+                srcset="../../assets/images/adas-vs-ads-cockpit-800.jpg 800w, ../../assets/images/adas-vs-ads-cockpit.jpg 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+                alt="Geteiltes Bild zweier Cockpits. Links: Fahrer mit Händen am Lenkrad und Blick auf die Straße. Rechts: Person liest im Stau auf einem Tablet, ein türkisfarbener Leuchtring am Lenkrad zeigt den aktiven automatisierten Modus."
+              />
+            </picture>
+            <div class="media-figure__overlay media-figure__overlay--split" aria-hidden="true">
+              <span class="media-chip">L2 · Eyes-on</span>
+              <span class="media-chip media-chip--accent">L3 · Eyes-off im Stau</span>
+            </div>
+            <figcaption>
+              <strong>Links (Level 2):</strong> Das System lenkt und bremst mit – der Mensch
+              überwacht aber dauerhaft die Straße. <strong>Rechts (Level 3):</strong> Innerhalb
+              der ODD darf sich die Person abwenden; eine Lichtsignatur im Cockpit zeigt
+              eindeutig, dass das System verantwortlich ist (<em>Mode Awareness</em>).
+              <span class="media-figure__credit">Illustration · KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card figure-card--diagram">
+            <p class="scroll-hint" aria-hidden="true">← Grafik seitlich wischen →</p>
+            <div class="diagram-scroll">
             <svg
               viewBox="0 0 720 185"
               role="img"
@@ -243,6 +304,7 @@
                 System überwacht das Umfeld (Eyes-off in ODD)
               </text>
             </svg>
+            </div>
             <figcaption>
               Abbildung 1: Der technologische und rechtliche Sprung erfolgt nicht bei Level 1 oder 2, sondern genau zwischen SAE Level 2 und Level 3.
             </figcaption>
@@ -320,6 +382,56 @@
             </div>
           </div>
 
+          <figure class="figure-card level-strip-figure">
+            <div class="level-strip" role="table" aria-label="Was darf der Mensch je SAE-Stufe? Hände, Augen und Aufmerksamkeit">
+              <div class="level-strip__row level-strip__row--head" role="row">
+                <span role="columnheader">Stufe</span>
+                <span role="columnheader">Hände</span>
+                <span role="columnheader">Augen</span>
+                <span role="columnheader">Aufmerksamkeit</span>
+              </div>
+              <div class="level-strip__row" role="row">
+                <span class="level-strip__lvl" role="rowheader">L0–L1</span>
+                <span class="level-chip level-chip--on" role="cell">Hands-on</span>
+                <span class="level-chip level-chip--on" role="cell">Eyes-on</span>
+                <span class="level-chip level-chip--on" role="cell">Mensch fährt</span>
+              </div>
+              <div class="level-strip__row" role="row">
+                <span class="level-strip__lvl" role="rowheader">L2 / L2+</span>
+                <span class="level-chip level-chip--partial" role="cell">Hands-on<small>(L2+: Hands-off, wo freigegeben)</small></span>
+                <span class="level-chip level-chip--on" role="cell">Eyes-on</span>
+                <span class="level-chip level-chip--on" role="cell">Mensch überwacht</span>
+              </div>
+              <div class="level-strip__row level-strip__row--boundary" role="row">
+                <span class="level-strip__lvl" role="rowheader">L3</span>
+                <span class="level-chip level-chip--off" role="cell">Hands-off</span>
+                <span class="level-chip level-chip--off" role="cell">Eyes-off</span>
+                <span class="level-chip level-chip--partial" role="cell">Übernahme&shy;bereit<small>(Mind-on)</small></span>
+              </div>
+              <div class="level-strip__row" role="row">
+                <span class="level-strip__lvl" role="rowheader">L4</span>
+                <span class="level-chip level-chip--off" role="cell">Hands-off</span>
+                <span class="level-chip level-chip--off" role="cell">Eyes-off</span>
+                <span class="level-chip level-chip--off" role="cell">Mind-off<small>(nur in ODD)</small></span>
+              </div>
+              <div class="level-strip__row" role="row">
+                <span class="level-strip__lvl" role="rowheader">L5</span>
+                <span class="level-chip level-chip--off" role="cell">Hands-off</span>
+                <span class="level-chip level-chip--off" role="cell">Eyes-off</span>
+                <span class="level-chip level-chip--off" role="cell">Mind-off<small>(überall)</small></span>
+              </div>
+            </div>
+            <div class="level-legend" aria-hidden="true">
+              <span><i class="level-dot level-dot--on"></i>Mensch gefordert</span>
+              <span><i class="level-dot level-dot--partial"></i>Eingeschränkt / bedingt</span>
+              <span><i class="level-dot level-dot--off"></i>System übernimmt</span>
+            </div>
+            <figcaption>
+              Abbildung 2: Merkhilfe „Hands – Eyes – Mind“. Die markierte Linie zwischen L2 und L3
+              ist die Verantwortungsgrenze: Erst ab Level 3 darf der Blick von der Straße weg.
+            </figcaption>
+          </figure>
+
           <aside class="callout callout--bmw" aria-label="Praxisbeispiel BMW">
             <div class="callout__title">Praxisbeispiel BMW · Warum Level 2+ und Level 3 nebeneinander existieren</div>
             <p>
@@ -373,6 +485,34 @@
             erfasst.
           </p>
 
+          <figure class="media-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/sense-plan-act-800.webp 800w, ../../assets/images/sense-plan-act.webp 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/sense-plan-act-800.jpg"
+                srcset="../../assets/images/sense-plan-act-800.jpg 800w, ../../assets/images/sense-plan-act.jpg 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+                alt="Dunkelblaue Limousine auf der Autobahn. Ein blauer Erfassungskegel reicht nach vorn, ein vorausfahrendes silbernes Auto mit leuchtenden Bremslichtern ist mit einem Erkennungsrahmen markiert, eine grüne Linie zeigt die geplante Bahn mit Sicherheitsabstand."
+              />
+            </picture>
+            <figcaption>
+              <ol class="media-legend">
+                <li><span class="media-legend__num media-legend__num--sense">1</span><span><strong>Sense:</strong> Kamera und Radar erkennen das vorausfahrende Auto (Erkennungsrahmen) samt Bremslichtern.</span></li>
+                <li><span class="media-legend__num media-legend__num--plan">2</span><span><strong>Plan:</strong> Die Software sagt die Verzögerung voraus und plant eine Bahn mit sicherem Abstand (grüne Linie).</span></li>
+                <li><span class="media-legend__num media-legend__num--act">3</span><span><strong>Act:</strong> Bremse und Lenkung setzen den Plan um – im nächsten Takt wird erneut gemessen.</span></li>
+              </ol>
+              <span class="media-figure__credit">Fallbeispiel „Bremsendes Fahrzeug“ · Illustration, KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
+
           <div class="interactive-box" id="pipeline-explorer-widget">
             <div class="interactive-box__header">
               <h3 class="interactive-box__title">Geschlossene Sense → Plan → Act Schleife erkunden</h3>
@@ -380,6 +520,7 @@
             </div>
             <div class="interactive-box__body">
               <!-- Interaktives Closed-Loop SVG -->
+              <p class="scroll-hint" aria-hidden="true">← Diagramm seitlich wischen · Knoten antippen →</p>
               <div class="pipeline-visual">
                 <svg
                   viewBox="0 0 680 154"
@@ -499,6 +640,36 @@
             Sichtverhältnisse und Kartenabdeckung.
           </p>
 
+          <figure class="media-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/odd-baustelle-800.webp 800w, ../../assets/images/odd-baustelle.webp 1094w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/odd-baustelle-800.jpg"
+                srcset="../../assets/images/odd-baustelle-800.jpg 800w, ../../assets/images/odd-baustelle.jpg 1094w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1094"
+                height="696"
+                loading="lazy"
+                decoding="async"
+                alt="Graues Elektroauto fährt auf eine Autobahnbaustelle mit gelben Fahrstreifenmarkierungen, rot-weißen Leitbaken und einem Absperrtafel-Anhänger zu. Eine leuchtend blaue Querlinie auf der Fahrbahn markiert die Grenze der ODD."
+              />
+            </picture>
+            <div class="media-figure__overlay" aria-hidden="true">
+              <span class="media-chip media-chip--warn">ODD-Grenze voraus</span>
+            </div>
+            <figcaption>
+              Typisches ODD-Ende: Gelbe Baustellenmarkierungen, Leitbaken und verengte
+              Fahrstreifen liegen bei vielen Level-3-Systemen außerhalb der freigegebenen
+              Bedingungen. Das System muss die Grenze <em>vorausschauend</em> erkennen und
+              rechtzeitig eine Übernahme anfordern.
+              <span class="media-figure__credit">Illustration · KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
+
           <!-- Interaktives Widget: ODD-Simulator mit Live-Szene -->
           <div class="interactive-box" id="odd-simulator-widget">
             <div class="interactive-box__header">
@@ -507,18 +678,21 @@
             </div>
             <div class="interactive-box__body">
               <div class="odd-stage">
+                <p class="scroll-hint" aria-hidden="true">← Szene seitlich wischen →</p>
                 <div class="odd-cockpit-bar">
                   <span id="odd-cockpit-pill" class="odd-cockpit-pill odd-cockpit-pill--ok">
                     HMI MODE: L3 AKTIV · EYES-OFF ZULÄSSIG
                   </span>
                   <span id="odd-cockpit-speed" class="odd-cockpit-speed">Tempo: 50 km/h</span>
                 </div>
-                <svg
-                  id="odd-scene-svg"
-                  viewBox="0 0 660 168"
-                  role="img"
-                  aria-label="Schematische Live-Fahrszene für die ausgewählten ODD-Bedingungen"
-                ></svg>
+                <div class="diagram-scroll">
+                  <svg
+                    id="odd-scene-svg"
+                    viewBox="0 0 660 168"
+                    role="img"
+                    aria-label="Schematische Live-Fahrszene für die ausgewählten ODD-Bedingungen"
+                  ></svg>
+                </div>
               </div>
 
               <div class="odd-grid">
