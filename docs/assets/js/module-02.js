@@ -9,7 +9,7 @@
       code: 'Kamera',
       badge: 'Passiv optisch · Mono / Stereo / Surround',
       title: 'Kamerasysteme – die „Augen“ des Autos',
-      analogy: 'Wie deine eigenen Augen: erkennt Farben, Texte und Gesichter – aber sieht schlecht bei Blendung oder Nebel.',
+      analogy: 'Wie deine eigenen Augen: erkennt Farben, Texte und Gesichter – sieht aber schlecht bei Blendung oder Nebel. Mono (1 Linse) schätzt Tiefe; Stereo (2 Linsen) misst Tiefe über den Versatz wie zwei Augen.',
       principle:
         'Misst passiv das vorhandene Licht über CMOS-Bildsensoren mit HDR (High Dynamic Range – hoher Kontrastumfang für Tunnelausfahrten und Gegenlicht).',
       range: 'ca. 30–250 m (je nach Linse: Weitwinkel bis Tele)',
@@ -28,19 +28,19 @@
       code: 'Radar',
       badge: 'Aktiv elektromagnetisch · meist 77 GHz',
       title: '77-GHz-Radar – der „Allwetter-Geschwindigkeitsmesser“',
-      analogy: 'Wie eine Taschenlampe aus unsichtbaren Funkwellen: durchdringt Regen und Nebel und merkt sofort, wie schnell sich etwas bewegt.',
+      analogy: 'Wie eine Taschenlampe aus unsichtbaren Funkwellen: durchdringt Regen und Nebel deutlich besser als Licht und merkt sofort, wie schnell sich etwas bewegt.',
       principle:
         'Sendet Funkwellen (FMCW = kontinuierlich frequenzmodulierte Wellen) aus und wertet das Echo aus. Über den Doppler-Effekt wird die Relativgeschwindigkeit direkt gemessen.',
       range: 'ca. 0,5–250 m (Nah-, Mittel- und Fernbereichsradar)',
       strengths: [
-        'Sehr zuverlässig bei Regen, Nebel, Dunkelheit und Gegenlicht',
-        'Misst Abstand und Relativgeschwindigkeit in einem Schritt',
-        'Neuere 4D-Imaging-Radare liefern zusätzlich auch die Objekthöhe'
+        'Sehr robust bei Regen, Nebel, Dunkelheit und Gegenlicht',
+        'Misst Abstand und Relativgeschwindigkeit direkt in einem Schritt',
+        'Neuere 4D-Imaging-Radare erfassen zusätzlich auch die Objekthöhe'
       ],
       limits: [
-        'Geringere Detailschärfe als Kamera oder LiDAR (sieht keine Farben/Texte)',
-        'Nicht-metallische Objekte (z. B. Kartons) reflektieren schwächer',
-        'Klassische Radare tun sich bei komplett stehenden Hindernissen schwerer'
+        'Gröbere Winkelauflösung als Kamera oder LiDAR (auch bei 4D-Radar) – keine Farben/Texte',
+        'Metallteile (Leitplanken, Brücken, Kanaldeckel) erzeugen Fehlechos (Clutter)',
+        'Sehr starker Regen dämpft auch Funkwellen leicht; stehende Hindernisse sind historisch anspruchsvoll'
       ],
       useCases: 'Abstandsregeltempomat (ACC), Notbremsassistent (AEB), Totwinkel- & Querverkehrswarner.'
     },
@@ -48,21 +48,22 @@
       code: 'LiDAR',
       badge: 'Aktiv optisch · Laser (905 / 1550 nm)',
       title: '3D-LiDAR – der „Laser-Zollstock“ für Level 3+',
-      analogy: 'Wie Millionen unsichtbare Maßbänder pro Sekunde: baut ein exaktes 3D-Modell der Straße – selbst bei stockdunkler Nacht.',
+      analogy: 'Wie Millionen unsichtbare Maßbänder pro Sekunde: baut ein exaktes 3D-Modell der Straße – selbst ohne Straßenlaternen.',
       principle:
         'Sendet kurze, augensichere Laserimpulse aus und misst per Laufzeit (ToF = Time-of-Flight), wie lange das Licht bis zum Hindernis und zurück braucht.',
-      range: 'ca. 0,5–200+ m (je nach Leistung & Wellenlänge)',
+      range: 'ca. 0,5–200+ m (stark abhängig von Objektfarbe & Wetter)',
       strengths: [
         'Zentimetergenaue 3D-Punktwolke von Autos, Bordsteinen und Hindernissen',
-        'Funktioniert perfekt bei Dunkelheit (bringt sein eigenes Licht mit)',
-        'Erkennt auch unerwartete Objekte ohne klassisches Aussehen (Freiraumerkennung)'
+        'Unabhängig vom Umgebungslicht (bringt sein eigenes Laserlicht mit)',
+        'Erkennt auch unerwartete Objekte ohne bekanntes Aussehen (Freiraumerkennung)'
       ],
       limits: [
-        'Deutlich teurer und größer zu integrieren als Kameras oder Radar',
-        'Dichter Nebel, Starkregen oder verschmutzte Scheiben dämpfen den Laserstrahl',
+        'Deutlich teurer und anspruchsvoller zu integrieren als Kameras oder Radar',
+        'Dichter Nebel, Starkregen, Schmutz oder Eis dämpfen bzw. streuen den Laserstrahl',
+        'Dunkle/matte Objekte & nasser Asphalt schlucken viel Licht (geringere Reichweite)',
         'Liefert keine Farbinformationen (Ampelfarben müssen Kameras erkennen)'
       ],
-      useCases: 'Hochautomatisiertes Fahren ab SAE Level 3 (z. B. BMW Personal Pilot L3) und Level-4-Robotaxis.'
+      useCases: 'Hochautomatisiertes Fahren ab SAE Level 3 (z. B. erste Generation BMW Personal Pilot L3) und Level-4-Robotaxis.'
     },
     uss: {
       code: 'Ultraschall',
@@ -86,9 +87,9 @@
       code: 'GNSS/IMU',
       badge: 'Ortung & Eigenbewegung (Odometrie)',
       title: 'GNSS, IMU & Raddrehzahl – der „Gleichgewichtssinn“',
-      analogy: 'Wie dein Navi plus dein Innenohr: sagt dem Auto, wo auf der Welt es steht und wie stark es gerade bremst oder abbiegt.',
+      analogy: 'Wie Navi + Lagesensor im Smartphone: Das Navi kennt die Straße, der Bewegungssensor merkt sofort, wie stark sich dein Auto dreht oder bremst.',
       principle:
-        'GNSS (Satellitenortung wie GPS/Galileo) bestimmt die grobe Position; die IMU (Beschleunigungs- & Drehratensensoren) und Raddrehzahlsensoren berechnen jede Bewegung zwischen zwei Satellitensignalen.',
+        'GNSS (Satellitenortung wie GPS/Galileo) bestimmt die grobe Position; die IMU (Beschleunigungs- & Drehratensensoren) und Raddrehzahlsensoren berechnen die Eigenbewegung (Odometrie = „Wegmessung“) zwischen zwei Satellitensignalen.',
       range: 'Global (GNSS) bzw. kontinuierlich im Millisekunden-Takt (IMU)',
       strengths: [
         'Unverzichtbar zum Abgleich der Fahrzeugposition mit HD-Karten',
@@ -96,9 +97,9 @@
       ],
       limits: [
         'GNSS-Signal bricht in Tunneln und Häuserschluchten ab',
-        'Eine IMU allein „driftet“ über längere Strecken leicht weg und braucht Korrekturen'
+        'Eine IMU allein „driftet“ (weicht) über längere Strecken langsam ab und braucht Korrekturen'
       ],
-      useCases: 'Spurgenaue Lokalisierung, Eigenbewegungskompensation (Ego-Motion), Navigation & ODD-Prüfung.'
+      useCases: 'Spurgenaue Lokalisierung, Korrektur der Eigenbewegung (Ego-Motion), Navigation & ODD-Prüfung.'
     }
   };
 
@@ -117,12 +118,12 @@
     },
     nacht: {
       label: 'Nacht / Dunkelheit',
-      summary: 'Kameras verlieren im Dunkeln Kontrast und Reichweite – aktive Sensoren (Radar & LiDAR) gleichen das aus.',
-      fusion: 'Sensorfusion bleibt stabil: LiDAR & Radar „sehen“ aktiv weiter, während die Kamera Scheinwerfer und Bremslichter liest.',
+      summary: 'Kameras verlieren im Dunkeln Kontrast und Reichweite – aktive Sensoren (Radar & LiDAR) gleichen das weitgehend aus.',
+      fusion: 'Sensorfusion bleibt stabil: LiDAR & Radar senden eigene Signale, während die Kamera Scheinwerfer und Bremslichter liest. Dunkle/matte Objekte schlucken allerdings Laserlicht.',
       status: {
         camera: { level: 'warn', text: 'Eingeschränkt – weniger Details im Schatten' },
         radar: { level: 'ok', text: 'Sehr gut – völlig lichtunabhängig' },
-        lidar: { level: 'ok', text: 'Sehr gut – eigenes Laserlicht aktiv' },
+        lidar: { level: 'ok', text: 'Gut – eigenes Laserlicht (schwächer bei dunklen/nassen Zielen)' },
         uss: { level: 'ok', text: 'Gut (nur Nahbereich ≤ 5 m)' },
         gnss: { level: 'ok', text: 'Sehr gut – lichtunabhängig' }
       }
@@ -134,19 +135,19 @@
       status: {
         camera: { level: 'bad', text: 'Stark eingeschränkt – Gefahr von Blendung' },
         radar: { level: 'ok', text: 'Sehr gut – nicht blendbar' },
-        lidar: { level: 'ok', text: 'Gut – kaum anfällig für Sonnenlicht (v. a. 1550 nm)' },
+        lidar: { level: 'ok', text: 'Gut – deutlich weniger blendanfällig als Kameras' },
         uss: { level: 'ok', text: 'Gut (nur Nahbereich ≤ 5 m)' },
         gnss: { level: 'ok', text: 'Sehr gut' }
       }
     },
     regen: {
       label: 'Starkregen & Gischt',
-      summary: 'Regentropfen auf der Scheibe und Spritzwasser von Lkw dämpfen optische Sensoren deutlich.',
-      fusion: 'Das 77-GHz-Radar wird hier zum Lebensretter für Abstand und Tempo. Bei Extremwetter schaltet L3 ggf. die ODD ab.',
+      summary: 'Regentropfen auf der Scheibe, Wasserfilm und Spritzwasser dämpfen optische Sensoren deutlich.',
+      fusion: 'Das 77-GHz-Radar wird hier zum wichtigsten Rückgrat für Abstand und Tempo (auch bei leichter Dämpfung). Erkennt das Auto Schmutz/Wasser, meldet die Selbstüberwachung (Blockage Detection) die Grenze.',
       status: {
         camera: { level: 'warn', text: 'Eingeschränkt – Tropfen, Gischt & Spiegelungen' },
-        radar: { level: 'ok', text: 'Sehr gut – Funkwellen durchdringen Regen' },
-        lidar: { level: 'warn', text: 'Eingeschränkt – Streuung an Gischt/Tropfen' },
+        radar: { level: 'ok', text: 'Robust – leichte Dämpfung nur bei Wolkenbruch' },
+        lidar: { level: 'warn', text: 'Eingeschränkt – Streuung an Gischt & nassem Asphalt' },
         uss: { level: 'warn', text: 'Eingeschränkt bei starkem Wasserfilm' },
         gnss: { level: 'ok', text: 'Gut' }
       }
@@ -157,7 +158,7 @@
       fusion: 'Nur Radar bleibt weitreichend stabil. Weil die doppelte Absicherung (Kamera/LiDAR) fehlt, endet hier typischerweise die Level-3-ODD!',
       status: {
         camera: { level: 'bad', text: 'Stark eingeschränkt – kaum Sichtweite' },
-        radar: { level: 'ok', text: 'Gut – durchdringt Nebel weitgehend' },
+        radar: { level: 'ok', text: 'Robust – durchdringt Nebel weitgehend' },
         lidar: { level: 'bad', text: 'Stark eingeschränkt – Nebel streut Laserstrahl' },
         uss: { level: 'ok', text: 'Gut (nur Nahbereich ≤ 5 m)' },
         gnss: { level: 'ok', text: 'Gut' }
@@ -165,11 +166,11 @@
     },
     tunnel: {
       label: 'Langer Tunnel',
-      summary: 'Im Tunnel fehlt das Satellitensignal (GNSS) und an Ein-/Ausfahrten gibt es extreme Hell-Dunkel-Wechsel.',
-      fusion: 'IMU + Raddrehzahl überbrücken den GNSS-Ausfall (Koppelnavigation), HDR-Kameras & Radar halten sicher die Spur.',
+      summary: 'Im Tunnel fehlt das Satellitensignal (GNSS), Metallwände spiegeln Funkwellen und an Ein-/Ausfahrten gibt es extreme Hell-Dunkel-Wechsel.',
+      fusion: 'IMU + Raddrehzahl rechnen den Weg ohne Satelliten weiter (Odometrie), HDR-Kameras & Radar halten sicher die Spur.',
       status: {
         camera: { level: 'warn', text: 'OK – starker Kontrast an Ein-/Ausfahrt' },
-        radar: { level: 'ok', text: 'Sehr gut (Tunnelwände herausrechnen)' },
+        radar: { level: 'ok', text: 'Gut (Echo von Tunnelwänden muss herausgerechnet werden)' },
         lidar: { level: 'ok', text: 'Sehr gut – exakte Wand- & Spurkonturen' },
         uss: { level: 'ok', text: 'Gut (nur Nahbereich ≤ 5 m)' },
         gnss: { level: 'bad', text: 'Ausgefallen – IMU & Radimpulse übernehmen!' }

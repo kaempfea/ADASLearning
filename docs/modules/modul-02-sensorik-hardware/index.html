@@ -517,6 +517,9 @@
                     </text>
                   </svg>
                 </div>
+                <p class="media-figure__credit" style="padding: 0.45rem 0.75rem 0; margin: 0;">
+                  Hinweis: <strong>„Ego“</strong> bezeichnet in der Fahrzeugtechnik immer das <em>eigene Auto</em> (im Gegensatz zu anderen Verkehrsteilnehmern).
+                </p>
               </div>
 
               <div id="coverage-status-text" class="odd-result odd-result--ok" role="status" aria-live="polite">
@@ -527,23 +530,47 @@
 
           <p>
             Zwei Fachbegriffe sind hier besonders wichtig – sie werden oft verwechselt:
-            <strong>Redundanz</strong> bedeutet <em>„doppelt vorhanden“</em> (z. B. zwei
-            Bremskreise oder zwei Kameras). <strong>Diversität</strong> bedeutet
-            <em>„unterschiedliche Technik“</em> (z. B. Kamera <em>und</em> Radar <em>und</em>
-            LiDAR). Wenn Nebel alle Kameras gleichzeitig blendet, hilft eine zweite
+            <strong>Redundanz</strong> bedeutet <em>„doppelt vorhanden“</em> (wie zwei
+            gleiche Taschenlampen, falls eine ausfällt). <strong>Diversität</strong> bedeutet
+            <em>„unterschiedliche Technik“</em> (wie Taschenlampe <em>und</em> Fledermaus-Echo).
+            Wenn Nebel alle Kameras gleichzeitig blendet, hilft eine zweite
             Kamera wenig – wohl aber ein Radar!
           </p>
+
+          <h3>4 Dinge, die im Alltag oft vergessen werden</h3>
+          <div class="bmw-grid">
+            <article class="bmw-card">
+              <span class="bmw-card__badge">Alltag · Winter &amp; Schmutz</span>
+              <h3>Reinigung &amp; Selbstcheck</h3>
+              <p>Schlamm, Salz, Schnee oder Eis machen jeden Sensor blind. Deshalb brauchen moderne Autos <strong>Heizdrähte, Waschdüsen</strong> oder schmutzabweisende Beschichtungen – und eine Selbstüberwachung (<em>Blockage Detection</em>), die rechtzeitig warnt.</p>
+            </article>
+            <article class="bmw-card">
+              <span class="bmw-card__badge">Physik · Sichtlinie</span>
+              <h3>Verdeckung (Okklusion)</h3>
+              <p>Kein Sensor kann <em>durch</em> einen Lkw oder um eine Häuserecke sehen. Wenn ein parkender Lieferwagen den Blick auf den Zebrastreifen verdeckt, muss auch das beste Fahrzeug vorsichtig abbremsen.</p>
+            </article>
+            <article class="bmw-card">
+              <span class="bmw-card__badge">Werkstatt · Genauigkeit</span>
+              <h3>Kalibrierung</h3>
+              <p>Schon wenige Millimeter Versatz nach einem Parkrempler oder Scheibentausch verschieben die Messung auf 100 m um mehrere Meter. Deshalb müssen Kameras &amp; Radare nach Reparaturen neu <strong>kalibriert</strong> werden.</p>
+            </article>
+            <article class="bmw-card bmw-card--tech">
+              <span class="bmw-card__badge">Brücke zu Modul 03</span>
+              <h3>Enorme Datenflut</h3>
+              <p>Mehrere hochauflösende Kameras, Radare und ggf. LiDAR liefern pro Sekunde enorme Datenmengen – viel mehr als klassische Auto-Kabel verkraften. Wie das gelöst wird, zeigt <strong>Modul 03</strong> (<em>Central Compute &amp; Ethernet</em>).</p>
+            </article>
+          </div>
         </section>
 
         <!-- Lektion 2.5: BMW-Praxisbeispiel -->
         <section class="lesson-section" id="lektion-5">
-          <p class="lesson-section__kicker">Lektion 2.5 · Praxisbeispiel BMW</p>
+          <p class="lesson-section__kicker">Lektion 2.5 · Praxisbeispiel BMW (Stand: Dez. 2026)</p>
           <h2>Welche Sensoren stecken bei BMW in Parken, L2+ und L3?</h2>
 
           <p>
             An echten BMW-Seriensystemen siehst du sofort die <strong>Kausalität
-            zwischen SAE-Level und Hardware</strong>: Je mehr Verantwortung das
-            Auto übernimmt, desto vielfältiger und ausfallsicherer wird die Sensorik.
+            zwischen SAE-Level und Hardware</strong> – und auch, warum Hersteller
+            sehr genau zwischen technischer Machbarkeit und Kosten abwägen:
           </p>
 
           <div class="bmw-grid">
@@ -564,25 +591,25 @@
               <ul>
                 <li><strong>Kameras &amp; Radarsensoren</strong> erfassen Spuren, Schilder, Ampeln und den umgebenden Verkehr.</li>
                 <li><strong>Innenraumkamera (DMS):</strong> Prüft kontinuierlich, ob der Fahrer auf die Straße schaut.</li>
-                <li><strong>Zulassung nach UNECE R171 (DCAS)</strong> – unterstützt durch das neue „Superbrain of Automated Driving“.</li>
+                <li><strong>Zulassung nach UNECE R171 (DCAS)</strong> – wirtschaftlich skalierbar (ca. 1.450 € Paketpreis im iX3 laut Fachpresse).</li>
               </ul>
             </article>
 
             <article class="bmw-card bmw-card--l3">
-              <span class="bmw-card__badge">Level 3 · Echtes „Eyes-off“</span>
-              <h3>BMW Personal Pilot L3 (7er)</h3>
+              <span class="bmw-card__badge">Level 3 · Lehrstück Kosten vs. Nutzen</span>
+              <h3>BMW Personal Pilot L3 (7er, 2024–2026)</h3>
               <p>Verantwortungswechsel im Stau bis 60 km/h (<em>UNECE R157</em>):</p>
               <ul>
-                <li><strong>Zusätzlicher 3D-LiDAR-Sensor</strong> hinter dem Kühlergrill für zentimetergenaue 3D-Tiefenerfassung (auch nachts).</li>
-                <li>Kombiniert mit <strong>Kameras, Radarsensoren, Ultraschall</strong> und hochgenauen <strong>HD-Karten</strong>.</li>
+                <li><strong>3D-LiDAR-Sensor am oberen Rand der Nieren</strong> (hinter einer laserdurchlässigen Abdeckung), kombiniert mit Kameras, Radaren, Ultraschall &amp; HD-Karte.</li>
                 <li><strong>Doppelt abgesicherte Hardware</strong> (Bordnetz, Lenkung, Bremse, Rechner) für Fail-Operational-Sicherheit.</li>
+                <li><strong>Update 2026:</strong> Wegen hoher Kosten (~6.000 € Aufpreis) bei enger Stau-ODD berichten Fachmedien (Feb. 2026), dass BMW die Option mit dem 7er-Facelift (Frühjahr 2026) zugunsten des breiter nutzbaren L2+-Systems auslaufen lässt.</li>
               </ul>
             </article>
 
             <article class="bmw-card bmw-card--tech">
               <span class="bmw-card__badge">Ausblick · Modul 03</span>
               <h3>Wohin fließen die Sensordaten?</h3>
-              <p>All diese Kameras, Radare und der LiDAR erzeugen enorme Datenmengen pro Sekunde:</p>
+              <p>All diese Sensoren speisen moderne Hochleistungsrechner im Fahrzeug:</p>
               <ul>
                 <li>In <strong>Modul 03</strong> schauen wir ins „Gehirn“ und „Nervensystem“: <strong>Central Compute („Superbrains“), SoCs, Automotive Ethernet</strong> und redundante Aktorik.</li>
               </ul>
@@ -590,18 +617,22 @@
           </div>
 
           <div class="sources-box" id="quellen">
-            <h3>Weiterführende offizielle Quellen</h3>
+            <h3>Weiterführende offizielle Quellen &amp; Berichte</h3>
             <p class="sources-box__note">
-              Öffentlich dokumentierte Hersteller- und Normenquellen (Stand: Dezember 2026). Öffnen im neuen Tab.
+              Öffentlich dokumentierte Hersteller-, Normen- und Fachpressequellen (Stand: Dezember 2026). Öffnen im neuen Tab.
             </p>
             <ul class="sources-list">
               <li>
                 <a href="https://www.bmwgroup.com/de/innovation/automatisiertes-fahren.html" target="_blank" rel="noopener noreferrer">BMW Group · Automatisiertes Fahren</a>
-                <span>Überblick zu Sensorik, Autobahnassistent, Personal Pilot L3 &amp; Neue Klasse</span>
+                <span>Überblick zu Sensorik, Autobahnassistent &amp; Neue Klasse</span>
               </li>
               <li>
                 <a href="https://www.bmw.de/de/shop/ls/dp/BMW_Personal_Pilot_de" target="_blank" rel="noopener noreferrer">BMW.de · BMW Personal Pilot L3</a>
-                <span>Seriensystem Level 3 im 7er mit LiDAR, Radar, Kameras &amp; HD-Karte</span>
+                <span>Produktbeschreibung Level 3 im 7er mit LiDAR, Radar, Kameras &amp; HD-Karte</span>
+              </li>
+              <li>
+                <a href="https://www.auto-motor-und-sport.de/tech-zukunft/bmw-streicht-level-3-im-7er-zur-modellpflege-kurskorrektur-im-flaggschiff/" target="_blank" rel="noopener noreferrer">auto motor und sport · 7er-Modellpflege (Feb. 2026)</a>
+                <span>Hintergrund zu Kosten (~6.000 €), enger ODD &amp; Fokus auf Level 2+</span>
               </li>
               <li>
                 <a href="https://www.bmwgroup.com/de/news/allgemein/2025/dcas-zulassung.html" target="_blank" rel="noopener noreferrer">BMW Group · DCAS-Zulassung Neue Klasse (2025)</a>
@@ -659,7 +690,22 @@
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">905 / 1550 nm</span>Wellenlängen beim LiDAR</span></summary>
-              <p>Die zwei gängigen Laser-Wellenlängen. <strong>905 nm</strong> ist günstiger und weit verbreitet; <strong>1550 nm</strong> erlaubt bei gleicher Augensicherheit höhere Sendeleistung und damit oft größere Reichweite.</p>
+              <p><strong>905 nm</strong> nutzt günstige Silizium-Detektoren und ist weit verbreitet. <strong>1550 nm</strong> erlaubt bei gleicher Augensicherheit höhere Sendeleistung (Potenzial für mehr Reichweite) – hat aber Nachteile: <em>stärkere Wasserabsorption bei Regen/Schnee</em>, teurere Detektoren (InGaAs) sowie höheren Strom- und Kühlbedarf.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">Mono / Stereo</span>Ein- vs. Zwei-Linsen-Kamera</span></summary>
+              <p>Eine <strong>Mono-Kamera</strong> (1 Auge) muss Entfernungen per KI aus Objektgrößen schätzen. Eine <strong>Stereo-Kamera</strong> (2 Linsen im Abstand) berechnet Tiefe direkt über den Bildversatz – genau wie unsere beiden Augen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">Redundanz</span>vs. Diversität</span></summary>
+              <p><strong>Redundanz</strong> = doppelt vorhanden (zwei gleiche Taschenlampen). <strong>Diversität</strong> = unterschiedliche Technik (Taschenlampe + Fledermaus-Echo). Gegen Nebel hilft vor allem Diversität.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">Okklusion</span>Verdeckung &amp; Kalibrierung</span></summary>
+              <p><strong>Okklusion</strong> heißt: Ein Hindernis (z. B. Lkw, Hauswand) verdeckt die Sicht – kein Sensor sieht hindurch. <strong>Kalibrierung</strong> ist das exakte Wiederausrichten der Sensoren in der Werkstatt nach Steinschlag oder Parkrempler.</p>
             </details>
 
             <details class="glossary-item">
@@ -674,7 +720,7 @@
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">IMU</span>Inertial Measurement Unit</span></summary>
-              <p>Das „Innenohr“ des Autos: Misst Beschleunigung und Drehraten hundertmal pro Sekunde und überbrückt kurze GPS-Ausfälle (z. B. in Tunneln).</p>
+              <p>Wie der <strong>Lagesensor im Smartphone</strong>: Misst Beschleunigung und Drehraten hundertmal pro Sekunde und überbrückt kurze GPS-Ausfälle (z. B. in Tunneln).</p>
             </details>
 
             <details class="glossary-item">
@@ -691,7 +737,7 @@
           <ol class="summary-list">
             <li>
               <span class="summary-list__num">1</span>
-              <span><strong>Kein Sensor ist perfekt:</strong> Kameras liefern Farben &amp; Schilder, Radar ist wetterfest und misst Tempo direkt, LiDAR erstellt präzise 3D-Formen (auch nachts), Ultraschall deckt den Nahbereich beim Parken ab.</span>
+              <span><strong>Kein Sensor ist perfekt:</strong> Kameras liefern Farben &amp; Schilder, Radar ist wetterrobust und misst Tempo direkt, LiDAR erstellt präzise 3D-Formen (auch nachts), Ultraschall deckt den Nahbereich beim Parken ab.</span>
             </li>
             <li>
               <span class="summary-list__num">2</span>
@@ -703,7 +749,7 @@
             </li>
             <li>
               <span class="summary-list__num">4</span>
-              <span><strong>Level bestimmt Hardware:</strong> Level 2/2+ kommt oft mit Kamera + Radar (+ DMS) aus; für echtes Level 3 (<em>Eyes-off</em>) kommen typischerweise 3D-LiDAR, HD-Karten und doppelt abgesicherte Systeme hinzu.</span>
+              <span><strong>Level bestimmt Hardware (und Preis):</strong> Level 2/2+ kommt oft mit Kamera + Radar (+ DMS) aus; für echtes Level 3 (<em>Eyes-off</em>) kommen teurer 3D-LiDAR, HD-Karten und doppelt abgesicherte Systeme hinzu.</span>
             </li>
           </ol>
         </section>
@@ -745,6 +791,6 @@
     <script src="../../assets/js/progress.js"></script>
     <script src="../../assets/js/quiz-engine.js"></script>
     <script src="../../assets/js/app.js?v=2"></script>
-    <script src="../../assets/js/module-02.js?v=1"></script>
+    <script src="../../assets/js/module-02.js?v=2"></script>
   </body>
 </html>
