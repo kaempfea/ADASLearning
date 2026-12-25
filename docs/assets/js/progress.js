@@ -71,7 +71,7 @@
   }
 
   function getOverallStats() {
-    const modules = window.ADASCurriculum || [];
+    const modules = (window.ADASCurriculum || []).filter((m) => !m.excludeFromProgress);
     const available = modules.filter((m) => m.status === 'available');
     const state = loadState();
 

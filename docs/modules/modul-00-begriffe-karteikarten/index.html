@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modul 00: Begriffstrainer (Karteikarten) – ADASLearning</title>
+    <meta
+      name="description"
+      content="Randomisierte Karteikarten mit allen wichtigen Abkürzungen und Fachbegriffen aus ADASLearning – einfach erklärt mit Alltagsbeispielen, Modul-Filter und Lernstand-Speicherung."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Cpath d='M16 6L7 25L16 21L25 25L16 6Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css?v=7" />
+  </head>
+  <body data-module-id="modul-00">
+    <a class="skip-link" href="#main-content">Direkt zum Karteikarten-Trainer springen</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="../../index.html" aria-label="Zur ADASLearning Kursübersicht">
+          <span class="brand__mark" aria-hidden="true">00</span>
+          <span>ADASLearning</span>
+          <span class="brand__sub">Modul 00 · Karteikarten</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Modulnavigation">
+          <a class="header-nav__link" href="../../index.html">← Kursübersicht</a>
+          <a class="header-nav__link" href="#spickzettel">Alle Begriffe</a>
+          <div class="header-progress" aria-label="Gesamtfortschritt">
+            <span id="header-progress-text">0/6 Module</span>
+            <div class="header-progress__bar">
+              <div class="header-progress__fill" id="header-progress-fill"></div>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-fill" id="reading-progress-fill"></div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container module-layout">
+      <aside class="module-sidebar" aria-label="Inhaltsverzeichnis Modul 00">
+        <nav class="toc-box">
+          <h2 class="toc-box__title">In diesem Modul</h2>
+          <ul class="toc-list">
+            <li><a href="#trainer" class="is-active">Karteikarten-Trainer</a></li>
+            <li><a href="#spickzettel">Alle Begriffe (Liste)</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-status" aria-live="polite">
+          <h2 class="toc-box__title">Dein Lernstand</h2>
+          <div class="sidebar-status__row">
+            <span>Status</span>
+            <strong id="sidebar-module-status">Offen</strong>
+          </div>
+          <div class="sidebar-status__row">
+            <span>Begriffe sitzen</span>
+            <strong id="sidebar-module-score">0 / 46</strong>
+          </div>
+          <div class="sidebar-status__row">
+            <span>Steuerung</span>
+            <strong>Leertaste / ← →</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="module-main">
+        <section class="module-hero" id="trainer">
+          <div class="breadcrumb">
+            <a href="../../index.html">Kursübersicht</a>
+            <span>/</span>
+            <span>Modul 00</span>
+          </div>
+
+          <div class="module-hero__meta">
+            <span class="badge badge--active">Modul 00 · Begriffstrainer</span>
+            <span class="badge badge--planned">46 Begriffe · Modul 01–03</span>
+            <span class="badge badge--planned">Randomisiert &amp; gespeichert</span>
+          </div>
+
+          <h1>Abkürzungen &amp; Begriffe per Karteikarte trainieren</h1>
+          <p class="module-hero__intro">
+            <strong>AEB, ODD, ACC, LiDAR, SoC, CAN-FD?</strong> Alle wichtigen
+            Fachbegriffe aus den Modulen landen hier als kompakte Karteikarten –
+            zufällig gemischt und in einfacher Alltagssprache erklärt. Tippe die
+            Karte an (oder drücke <code>Leertaste</code>), um die Lösung aufzudecken.
+          </p>
+
+          <!-- Filter & Fortschritt -->
+          <div class="fc-toolbar">
+            <div class="fc-filters" role="group" aria-label="Begriffe nach Modul filtern">
+              <button type="button" class="odd-toggle" data-fc-filter="all" aria-pressed="true">Alle</button>
+              <button type="button" class="odd-toggle" data-fc-filter="01" aria-pressed="false">Modul 01</button>
+              <button type="button" class="odd-toggle" data-fc-filter="02" aria-pressed="false">Modul 02</button>
+              <button type="button" class="odd-toggle" data-fc-filter="03" aria-pressed="false">Modul 03</button>
+            </div>
+
+            <div class="fc-toolbar__row">
+              <label class="layer-toggle">
+                <input type="checkbox" id="fc-only-open" />
+                <span>Nur offene Begriffe</span>
+              </label>
+              <button type="button" class="btn btn--secondary" id="fc-shuffle-btn">
+                ↻ Neu mischen
+              </button>
+            </div>
+          </div>
+
+          <div class="fc-progress-box" aria-live="polite">
+            <div class="fc-progress-box__row">
+              <span id="fc-counter">Karte 1 / 46</span>
+              <strong id="fc-mastery-text">0 von 46 Begriffen sitzen (0 %)</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar__fill" id="fc-mastery-fill"></div>
+            </div>
+          </div>
+
+          <!-- 3D Flip-Karteikarte -->
+          <div class="fc-viewport">
+            <button
+              type="button"
+              id="flashcard-stage"
+              class="fc-card"
+              aria-pressed="false"
+              aria-label="Karteikarte umdrehen"
+            >
+              <span class="fc-card__inner">
+                <span class="fc-card__face fc-card__front">
+                  <span class="fc-card__meta" id="fc-front-mod">Modul 01 · Grundlagen</span>
+                  <span class="fc-card__tag" id="fc-front-tag">ODD</span>
+                  <span class="fc-card__hint">Antippen oder Leertaste zum Umdrehen →</span>
+                </span>
+                <span class="fc-card__face fc-card__back">
+                  <span class="fc-card__meta" id="fc-back-tag">ODD · Modul 01</span>
+                  <strong class="fc-card__title" id="fc-back-title">Operational Design Domain</strong>
+                  <span class="fc-card__simple" id="fc-back-simple"></span>
+                  <span class="fc-card__example" id="fc-back-example"></span>
+                </span>
+              </span>
+            </button>
+
+            <div id="fc-empty" class="callout callout--note" hidden>
+              <div class="callout__title">Stark – alle Karten in dieser Auswahl sitzen!</div>
+              <p>
+                Deaktiviere <em>„Nur offene Begriffe“</em> oder wähle ein anderes
+                Modul, um weiter zu trainieren.
+              </p>
+            </div>
+          </div>
+
+          <!-- Steuerung -->
+          <div class="fc-controls" id="fc-controls">
+            <div class="fc-rate-row">
+              <button type="button" class="btn fc-btn--again" id="fc-again-btn">
+                ↺ Nochmal üben
+              </button>
+              <button type="button" class="btn fc-btn--know" id="fc-know-btn">
+                ✓ Sitzt!
+              </button>
+            </div>
+            <div class="fc-nav-row">
+              <button type="button" class="btn btn--secondary" id="fc-prev-btn">← Zurück</button>
+              <button type="button" class="btn btn--ghost" id="fc-flip-btn">Umdrehen</button>
+              <button type="button" class="btn btn--secondary" id="fc-next-btn">Weiter →</button>
+            </div>
+          </div>
+
+          <div class="fc-reset-row">
+            <button type="button" class="btn btn--ghost" id="fc-reset-btn">
+              Karteikarten-Fortschritt zurücksetzen
+            </button>
+          </div>
+        </section>
+
+        <!-- Kompletter Spickzettel -->
+        <section class="lesson-section" id="spickzettel">
+          <p class="lesson-section__kicker">Zum schnellen Nachschlagen</p>
+          <h2>Alle Begriffe als Spickzettel</h2>
+          <p>
+            Passt sich automatisch deinem Modul-Filter oben an. Klicke auf einen
+            Eintrag für die Alltags-Erklärung und das konkrete Beispiel.
+          </p>
+          <div class="glossary-grid" id="fc-cheatsheet">
+            <!-- Wird durch flashcards.js gerendert -->
+          </div>
+        </section>
+
+        <nav class="module-pager" aria-label="Weiterführende Modulnavigation">
+          <a class="btn btn--secondary" href="../../index.html">
+            ← Zur Kursübersicht
+          </a>
+          <a class="btn btn--primary" href="../modul-01-grundlagen-sae/index.html">
+            Zu Modul 01: Grundlagen &amp; SAE →
+          </a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>ADASLearning · Modul 00: Randomisierter Begriffstrainer</span>
+        <span>Wächst automatisch mit jedem neuen Modul.</span>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/curriculum.js?v=2"></script>
+    <script src="../../assets/js/progress.js?v=2"></script>
+    <script src="../../assets/js/app.js?v=2"></script>
+    <script src="../../assets/js/flashcards.js?v=1"></script>
+  </body>
+</html>

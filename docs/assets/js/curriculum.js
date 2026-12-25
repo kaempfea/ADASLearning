@@ -4,6 +4,25 @@
  */
 window.ADASCurriculum = [
   {
+    id: 'modul-00',
+    number: '00',
+    slug: 'modul-00-begriffe-karteikarten',
+    title: 'Begriffstrainer (Karteikarten)',
+    subtitle: 'Alle Abkürzungen & Fachbegriffe randomisiert üben',
+    duration: 'Flexibel',
+    level: 'Trainer',
+    status: 'available',
+    excludeFromProgress: true,
+    description:
+      '46 zentrale Begriffe (AEB, ODD, ACC, LiDAR, SoC, CAN-FD u. v. m.) aus den Modulen 1–3 als gemischte 3D-Karteikarten mit Alltagsbeispielen und eigenem Lernstand.',
+    topics: [
+      'Zufällig gemischte Karteikarten zum Umdrehen',
+      'Filter nach Modul & „Nur offene Begriffe“',
+      'Alltagsbeispiele statt trockenem Fachjargon',
+      'Spickzettel-Liste zum schnellen Nachschlagen'
+    ]
+  },
+  {
     id: 'modul-01',
     number: '01',
     slug: 'modul-01-grundlagen-sae',
