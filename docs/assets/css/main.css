@@ -2330,6 +2330,235 @@ section[id],
 }
 
 /* ==========================================================================
+   Vergleichstabelle: Level 2 vs. Level 2+
+   ========================================================================== */
+
+.diff-card {
+  margin: var(--space-5) 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.diff-card__header {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-elevated);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.diff-card__header h3 {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-lg);
+  color: var(--color-navy);
+}
+
+.diff-card__header p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.diff-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.diff-table th,
+.diff-table td {
+  padding: 0.78rem 0.95rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.diff-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+}
+
+.diff-table thead th.is-highlight {
+  color: var(--color-accent-dark);
+  background: var(--color-accent-soft);
+}
+
+.diff-table tbody th {
+  width: 24%;
+  font-weight: 700;
+  color: var(--color-navy);
+  background: var(--color-surface-elevated);
+}
+
+.diff-table tbody tr:last-child th,
+.diff-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.diff-table td.is-highlight {
+  background: rgba(232, 241, 253, 0.45);
+}
+
+.diff-table .diff-same {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
+}
+
+/* ==========================================================================
+   BMW-Überblicks-Karten (Lektion 1.5) & Quellenliste
+   ========================================================================== */
+
+.bmw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+.bmw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.bmw-card--l2plus {
+  border-top-color: var(--color-accent);
+}
+
+.bmw-card--l3 {
+  border-top-color: var(--color-success);
+}
+
+.bmw-card--tech {
+  border-top-color: var(--color-accent-dark);
+  background: var(--color-surface-elevated);
+}
+
+.bmw-card__badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
+  color: var(--color-navy);
+}
+
+.bmw-card--l2plus .bmw-card__badge {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+}
+
+.bmw-card--l3 .bmw-card__badge {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.bmw-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-navy);
+}
+
+.bmw-card p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.bmw-card ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.15rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sources-box {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.sources-box h3 {
+  margin: 0 0 0.35rem;
+  font-size: var(--text-base);
+  color: var(--color-navy);
+}
+
+.sources-box__note {
+  margin: 0 0 0.85rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.sources-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.sources-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.sources-list a {
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.sources-list span {
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -2498,8 +2727,19 @@ section[id],
   .timeline-steps,
   .timeline-branch,
   .glossary-grid,
-  .media-legend {
+  .media-legend,
+  .bmw-grid,
+  .sources-list {
     grid-template-columns: 1fr;
+  }
+
+  .diff-card__header {
+    padding: var(--space-4);
+  }
+
+  .diff-table {
+    min-width: 520px;
+    font-size: var(--text-xs);
   }
 
   .sae-tabs {

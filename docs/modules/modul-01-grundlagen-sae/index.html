@@ -20,7 +20,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
-    <link rel="stylesheet" href="../../assets/css/main.css?v=3" />
+    <link rel="stylesheet" href="../../assets/css/main.css?v=4" />
   </head>
   <body data-module-id="modul-01">
     <a class="skip-link" href="#main-content">Direkt zum Lerninhalt springen</a>
@@ -61,7 +61,8 @@
             <li><a href="#lektion-2">1.2 Die 6 SAE-Stufen (J3016)</a></li>
             <li><a href="#lektion-3">1.3 Sense → Plan → Act</a></li>
             <li><a href="#lektion-4">1.4 Einsatzbereich (ODD) &amp; MRM</a></li>
-            <li><a href="#glossar">Fachbegriffe (Glossar)</a></li>
+            <li><a href="#lektion-5">1.5 BMW aktuell (für Dummies)</a></li>
+            <li><a href="#glossar">Abkürzungen &amp; Glossar</a></li>
             <li><a href="#zusammenfassung">Kompakt-Zusammenfassung</a></li>
             <li><a href="#wissenscheck">Abschluss-Wissenscheck</a></li>
           </ul>
@@ -154,7 +155,8 @@
               </li>
               <li>
                 reale Fahrzeugfunktionen sicher in die <strong>6 Stufen der Norm SAE J3016</strong>
-                (Level 0 bis Level 5) einordnen.
+                (Level 0 bis Level 5) einordnen – inklusive der Abgrenzung von
+                <strong>Level 2 und Level 2+</strong>.
               </li>
               <li>
                 die geschlossene Schleife <strong>Sense → Plan → Act</strong> beschreiben
@@ -432,18 +434,85 @@
             </figcaption>
           </figure>
 
+          <div class="diff-card" id="l2-vs-l2plus">
+            <div class="diff-card__header">
+              <h3>Level 2 vs. Level 2+ – der feine Unterschied (für Laien erklärt)</h3>
+              <p>
+                Wichtig vorab: <strong>„Level 2+“ ist KEINE offizielle Stufe der Norm SAE J3016</strong>,
+                sondern ein Branchenbegriff für besonders komfortable Level-2-Systeme.
+                <strong>Merkspruch:</strong> „L2+ = mehr Komfort für deine Hände – null weniger Verantwortung für deine Augen.“
+              </p>
+            </div>
+            <p class="scroll-hint" aria-hidden="true">← Tabelle seitlich wischen →</p>
+            <div class="diff-table-wrap">
+              <table class="diff-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Merkmal</th>
+                    <th scope="col">Klassisches Level 2</th>
+                    <th scope="col" class="is-highlight">Level 2+ („Hands-off“)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Offizieller Status</th>
+                    <td>SAE Level 2 (Fahrerassistenz / ADAS)</td>
+                    <td class="is-highlight">
+                      <span class="diff-same">Gleich</span><br />
+                      Weiterhin <strong>SAE Level 2</strong> – kein automatisiertes Fahren (ADS)!
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hände am Lenkrad</th>
+                    <td>Dauerhaft <strong>Hands-on</strong>: Hände müssen das Lenkrad leicht berühren, sonst kommt nach wenigen Sekunden eine Warnung.</td>
+                    <td class="is-highlight"><strong>Hands-off</strong> auf freigegebenen Strecken möglich (z. B. bis 130 km/h auf Autobahnen).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Blick &amp; Haftung</th>
+                    <td><strong>Eyes-on</strong>: Mensch überwacht dauerhaft den Verkehr und haftet.</td>
+                    <td class="is-highlight">
+                      <span class="diff-same">Gleich</span><br />
+                      <strong>Eyes-on</strong>: Eine Innenraumkamera prüft deinen Blick. Du haftest weiterhin zu 100 %.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Technik &amp; Karten</th>
+                    <td>Meist Frontkamera + Frontradar, einfache Spurführung.</td>
+                    <td class="is-highlight">Mehr Sensorik (360°-Sicht), hochgenaue <strong>HD-Karten</strong> (3D-Straßenkarten) &amp; stärkere Rechenchips.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Komfort-Extras</th>
+                    <td>Hält Abstand (<strong>ACC</strong> = Abstandsregeltempomat) und Spur.</td>
+                    <td class="is-highlight">Zusätzlich z. B. assistierte Spurwechsel (Bestätigung per Blick in den Seitenspiegel) oder Stopp an roten Ampeln (je nach System).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Typisches BMW-Beispiel</th>
+                    <td><strong>Driving Assistant Plus</strong> (klassische Spur- und Abstandsführung).</td>
+                    <td class="is-highlight"><strong>BMW Autobahnassistent</strong> bzw. <strong>Autobahn- &amp; City-Assistent</strong> (im neuen BMW iX3).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">EU-Regelwerk</th>
+                    <td>Klassische Assistenz-Zulassung.</td>
+                    <td class="is-highlight">Seit 2025/2026 u. a. über <strong>UNECE R171 (DCAS)</strong> – die neue EU-Sicherheitsregel für erweiterte Assistenten.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <aside class="callout callout--bmw" aria-label="Praxisbeispiel BMW">
             <div class="callout__title">Praxisbeispiel BMW · Warum Level 2+ und Level 3 nebeneinander existieren</div>
             <p>
               Im aktuellen BMW-Portfolio lässt sich der Unterschied ideal
-              beobachten: Der <strong>BMW Autobahnassistent</strong> (z. B. im 5er
-              und 7er) erlaubt komfortables <em>Hands-off</em> bis 130 km/h auf
+              beobachten: Der <strong>BMW Autobahnassistent</strong> (z. B. im 5er,
+              7er und iX3) erlaubt komfortables <em>Hands-off</em> bis 130 km/h auf
               langen Strecken, bleibt aber <strong>Level 2/L2+</strong> (du schaust
               weiter auf die Straße). Der <strong>BMW Personal Pilot L3</strong>
               hingegen ist ein echtes <strong>Level-3-System</strong> bis 60 km/h
-              im Stau – dafür sind ein zusätzlicher 3D-LiDAR, HD-Karten,
-              redundante Hardware und eine behördliche Zulassung nach
-              <code>UNECE R157</code> nötig.
+              im Stau – dafür sind ein zusätzlicher 3D-LiDAR (Laserscanner),
+              HD-Karten (zentimetergenaue 3D-Straßenkarten), doppelt abgesicherte
+              Hardware und eine Zulassung nach <code>UNECE R157</code>
+              (europäische L3-Stauassistenten-Regel) nötig.
             </p>
           </aside>
 
@@ -792,54 +861,190 @@
           </div>
         </section>
 
+        <!-- Lektion 1.5: BMW aktuell für Dummies + Quellen -->
+        <section class="lesson-section" id="lektion-5">
+          <p class="lesson-section__kicker">Lektion 1.5 · Praxis-Überblick (Stand: Dezember 2026)</p>
+          <h2>Für Dummies: Wie BMW beim automatisierten Fahren aktuell aufgestellt ist</h2>
+
+          <p>
+            Viele Hersteller werben mit großen Versprechen – bei BMW lohnt sich
+            ein nüchterner Blick auf das, was <strong>heute wirklich auf der Straße</strong>
+            fährt. BMW arbeitet nach dem Motto <strong>„Smart, Symbiotic, Safe“</strong>:
+            Assistenzsysteme sollen sich wie ein ruhiger, mitdenkender Beifahrer
+            anfühlen, nicht nervig piepsen oder ruckartig gegen dich lenken
+            (<em>BMW Symbiotic Drive</em>).
+          </p>
+
+          <div class="bmw-grid">
+            <article class="bmw-card">
+              <span class="bmw-card__badge">Level 0–1 · Basis</span>
+              <h3>Die Alltags-Helfer</h3>
+              <p>In fast jedem neuen BMW als Serien- oder Basisausstattung drin:</p>
+              <ul>
+                <li><strong>Notbrems- &amp; Spurverlassenswarnung</strong> (Level 0: warnt oder bremst nur im Notfall).</li>
+                <li><strong>ACC</strong> (<em>Abstandsregeltempomat</em>, Level 1: hält automatisch Tempo &amp; Abstand, du lenkst selbst).</li>
+                <li><strong>Symbiotic Active Safety:</strong> Erkennt über Lenkbewegung und Blick, ob du die Gefahr schon siehst – und greift nur ein, wenn es wirklich brenzlig wird.</li>
+              </ul>
+            </article>
+
+            <article class="bmw-card bmw-card--l2plus">
+              <span class="bmw-card__badge">Level 2 / L2+ · Langstrecke &amp; City</span>
+              <h3>Autobahnassistent &amp; City-Assistent</h3>
+              <p>Das Aushängeschild für entspanntes Reisen – <strong>weiterhin mit Blick auf die Straße (Eyes-on)</strong>:</p>
+              <ul>
+                <li><strong>Freihändig bis 130 km/h</strong> auf freigegebenen Autobahnen (Ende 2026 in 21 Ländern verfügbar; über 200 Mio. freihändig gefahrene Kundenkilometer).</li>
+                <li><strong>Spurwechsel per Blick:</strong> Schlägt das Auto einen Überholvorgang vor, reicht ein Blick in den Seitenspiegel zur Bestätigung.</li>
+                <li><strong>Autobahn- &amp; City-Assistent</strong> (im neuen <strong>BMW iX3</strong>): Basiert auf der ersten deutschen Zulassung nach <strong>UNECE R171 (DCAS)</strong> und bremst in der Stadt u. a. an roten Ampeln.</li>
+              </ul>
+            </article>
+
+            <article class="bmw-card bmw-card--l3">
+              <span class="bmw-card__badge">Level 3 · Echtes „Eyes-off“</span>
+              <h3>BMW Personal Pilot L3</h3>
+              <p>Hier darfst du erstmals legal den Blick von der Straße abwenden:</p>
+              <ul>
+                <li>Verfügbar im <strong>BMW 7er</strong> auf baulich getrennten Autobahnen in Deutschland.</li>
+                <li><strong>Funktioniert im Stau bis 60 km/h</strong> (zugelassen nach der EU-Regel <strong>UNECE R157</strong>).</li>
+                <li><strong>Weltweit erste Kombi-Zulassung:</strong> Derselbe 7er bietet sowohl <em>Autobahnassistent (Level 2, bis 130 km/h)</em> als auch <em>Personal Pilot (Level 3, bis 60 km/h im Stau)</em>.</li>
+              </ul>
+            </article>
+
+            <article class="bmw-card bmw-card--tech">
+              <span class="bmw-card__badge">Technik-Basis · Neue Klasse</span>
+              <h3>„Superbrains“ statt Kabelsalat</h3>
+              <p>Mit dem neuen <strong>BMW iX3</strong> stellt BMW die Computer im Auto komplett neu auf:</p>
+              <ul>
+                <li>Statt dutzender kleiner Einzel-Steuergeräte gibt es <strong>vier zentrale Hochleistungsrechner („Superbrains“)</strong>.</li>
+                <li>Das <strong>„Superbrain of Automated Driving“</strong> bietet laut BMW die <strong>20-fache Rechenleistung</strong> der Vorgängergeneration.</li>
+                <li>Die Software-Plattform (<strong>Snapdragon Ride Pilot</strong>) wurde gemeinsam mit <strong>Qualcomm</strong> entwickelt und lässt sich per Internet-Update (<em>Over-the-Air</em>) weiterentwickeln.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="sources-box" id="quellen">
+            <h3>Offizielle Quellen &amp; weiterführende Links</h3>
+            <p class="sources-box__note">
+              Redaktionelle Einordnung auf Basis öffentlich zugänglicher Quellen (Stand: Dezember 2026). Alle Links öffnen in einem neuen Tab.
+            </p>
+            <ul class="sources-list">
+              <li>
+                <a href="https://www.bmwgroup.com/de/innovation/automatisiertes-fahren.html" target="_blank" rel="noopener noreferrer">BMW Group · Automatisiertes Fahren</a>
+                <span>Strategie „Smart, Symbiotic, Safe“, 21 Länder, Superbrain</span>
+              </li>
+              <li>
+                <a href="https://www.bmwgroup.com/de/news/allgemein/2026/autobahnassistent.html" target="_blank" rel="noopener noreferrer">BMW Group · Autobahnassistent im Alltag (2026)</a>
+                <span>Über 200 Mio. freihändige km, Sicherheit &amp; Europa-Start</span>
+              </li>
+              <li>
+                <a href="https://www.bmwgroup.com/de/news/allgemein/2025/dcas-zulassung.html" target="_blank" rel="noopener noreferrer">BMW Group · Erste DCAS-Zulassung (2025)</a>
+                <span>Hands-off-Zulassung nach UNECE R171 für die Neue Klasse</span>
+              </li>
+              <li>
+                <a href="https://www.bmwgroup.com/de/news/allgemein/2025/superbrains.html" target="_blank" rel="noopener noreferrer">BMW Group · Vier „Superbrains“ (2025)</a>
+                <span>Neue E/E-Rechnerarchitektur mit 20× mehr Rechenleistung</span>
+              </li>
+              <li>
+                <a href="https://www.bmw.de/de/shop/ls/dp/BMW_Personal_Pilot_de" target="_blank" rel="noopener noreferrer">BMW.de · Personal Pilot L3 (Produktseite)</a>
+                <span>Level 3 bis 60 km/h im Stau auf deutschen Autobahnen</span>
+              </li>
+              <li>
+                <a href="https://newsroom.bmwgroup.com/emea/de-at/auf-dem-weg-zum-autonomen-fahren-bmw-erhaelt-als-erster-automobilhersteller-die-zulassung-fuer-die-kombination-von-level-2-und-level-3/" target="_blank" rel="noopener noreferrer">BMW Newsroom · Kombi Level 2 + Level 3 (2024)</a>
+                <span>Gleichzeitige Zulassung beider Systeme im BMW 7er</span>
+              </li>
+              <li>
+                <a href="https://www.qualcomm.com/news/releases/2025/09/qualcomm-and-bmw-group-unveil-groundbreaking-automated-driving-s" target="_blank" rel="noopener noreferrer">Qualcomm · Snapdragon Ride Pilot (2025)</a>
+                <span>Kooperation mit BMW Group im neuen BMW iX3</span>
+              </li>
+              <li>
+                <a href="https://www.sae.org/standards/j3016_202104-taxonomy-definitions-terms-related-driving-automation-systems-road-motor-vehicles" target="_blank" rel="noopener noreferrer">SAE International · Norm J3016</a>
+                <span>Offizielle weltweite Definition der Stufen 0 bis 5</span>
+              </li>
+              <li>
+                <a href="https://unece.org/sites/default/files/2025-03/R171e.pdf" target="_blank" rel="noopener noreferrer">UNECE · Regelung R171 (DCAS, PDF)</a>
+                <span>Europäischer Rechtsrahmen für erweiterte Level-2-Assistenten</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
         <!-- Kompaktes Fachbegriffe-Glossar -->
         <section class="lesson-section" id="glossar">
           <p class="lesson-section__kicker">Nachschlagewerk Modul 01</p>
-          <h2>Wichtige Fachbegriffe auf einen Blick</h2>
+          <h2>Abkürzungen &amp; Fachbegriffe einfach erklärt</h2>
           <p>
-            Unsicher bei einer Abkürzung? Klicke auf einen Begriff für eine
-            klare Einsteiger-Erklärung.
+            Im autonomen Fahren wimmelt es von englischen Abkürzungen. Klicke auf
+            einen Begriff für eine verständliche Alltags-Erklärung ohne Jargon.
           </p>
 
           <div class="glossary-grid">
             <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">ACC</span>Adaptive / Active Cruise Control</span></summary>
+              <p><strong>Auf Deutsch: Abstandsregeltempomat.</strong> Du stellst dein Wunschtempo ein – das Auto hält es automatisch und bremst von selbst ab, wenn vor dir jemand langsamer fährt (SAE Level 1).</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">AEB / LKA</span>Notbrems- &amp; Spurhalteassistent</span></summary>
+              <p><strong>AEB</strong> (<em>Autonomous Emergency Braking</em>) bremst automatisch, wenn ein Aufprall droht. <strong>LKA</strong> (<em>Lane Keeping Assist</em>) lenkt sanft zurück, falls du unbeabsichtigt eine Spurmarkierung überfährst.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">L2 vs. L2+</span>Teilautomatisierung mit Komfort-Plus</span></summary>
+              <p><strong>Level 2+</strong> ist <em>keine</em> offizielle SAE-Stufe, sondern bezeichnet komfortable Level-2-Systeme (z. B. freihändig bis 130 km/h + Spurwechsel per Blick). Rechtlich bleibt es Level 2: <strong>Augen auf die Straße, du haftest!</strong></p>
+            </details>
+
+            <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">ADAS</span>Advanced Driver Assistance Systems</span></summary>
-              <p>Fahrerassistenzsysteme (SAE Level 0–2), die unterstützen, aber die dauerhafte Verantwortung beim Menschen lassen (z. B. ACC, Spurführung, Autobahnassistent).</p>
+              <p><strong>Fahrerassistenzsysteme</strong> (SAE Level 0–2). Sie helfen dir wie ein Co-Pilot, aber die dauerhafte Verantwortung bleibt jederzeit bei dir am Steuer.</p>
             </details>
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">ADS</span>Automated Driving System</span></summary>
-              <p>Automatisiertes Fahrsystem (SAE Level 3–5), das innerhalb seiner ODD die vollständige Fahraufgabe inklusive Umfeldüberwachung übernimmt.</p>
+              <p><strong>Automatisiertes Fahrsystem</strong> (SAE Level 3–5). Übernimmt innerhalb seiner erlaubten Bedingungen die gesamte Fahraufgabe inklusive Verkehrsbeobachtung.</p>
             </details>
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">OEDR</span>Object &amp; Event Detection and Response</span></summary>
-              <p>Erkennen von Objekten und Ereignissen (z. B. bremsende Autos, Hindernisse) und angemessenes Reagieren darauf – die Kernaufgabe, die ab Level 3 ans System wechselt.</p>
+              <p>Sperriger Fachbegriff für: <em>„Auto erkennt Hindernisse/Ereignisse und reagiert richtig darauf.“</em> Genau diese Aufgabe wechselt ab Level 3 vom Menschen auf das Auto.</p>
             </details>
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">ODD</span>Operational Design Domain</span></summary>
-              <p>Exakt definierte Betriebsbedingungen (Straße, Tempo, Wetter, Verkehr, Karte), unter denen ein automatisiertes System sicher arbeiten darf.</p>
+              <p>Der erlaubte <strong>Einsatzbereich</strong> eines Systems (z. B. „nur Autobahn, nur Stau, maximal 60 km/h, kein dichter Nebel“). Außerhalb davon darf es nicht allein fahren.</p>
             </details>
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">MRM</span>Minimal Risk Maneuver</span></summary>
-              <p>Kontrolliertes Sicherheitsmanöver (z. B. Abbremsen bis zum Stillstand mit Warnblinker), wenn ein Level-3/4-System seine ODD verlässt und keine Übernahme erfolgt.</p>
+              <p>Das <strong>Sicherheits-Notmanöver</strong>: Reagiert der Mensch im Level 3 nicht auf die Aufforderung zum Übernehmen, bremst das Auto kontrolliert bis zum Stillstand mit Warnblinker ab.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">LiDAR</span>Light Detection and Ranging</span></summary>
+              <p>Ein <strong>Laserscanner</strong>: Sendet unsichtbare Lichtimpulse aus und misst, wie schnell sie zurückkommen. So entsteht ein zentimetergenaues 3D-Bild der Umgebung (wichtig z. B. für Level 3).</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">HD-Karte</span>High-Definition Map</span></summary>
+              <p>Eine extrem genaue <strong>3D-Straßenkarte</strong>. Anders als normale Navi-Karten kennt sie jede einzelne Spur, Baustellen, Leitplanken und Schilder auf wenige Zentimeter genau.</p>
             </details>
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">Fail-Op</span>Fail-Safe vs. Fail-Operational</span></summary>
-              <p><strong>Fail-Safe</strong> (L0–L2): Abschalten bei Fehler reicht, Mensch übernimmt. <strong>Fail-Operational</strong> (L3+): Fahrzeug muss trotz Einzelfehler über redundante Systeme weiter sicher lenken und bremsen.</p>
+              <p><strong>Fail-Safe</strong> (L0–L2): Bei einem Fehler schaltet das System ab, du fährst weiter. <strong>Fail-Operational</strong> (L3+): Wichtige Teile sind doppelt verbaut, damit das Auto trotz Defekt sicher weiterlenken und bremsen kann.</p>
             </details>
 
             <details class="glossary-item">
               <summary><span><span class="glossary-item__tag">R157</span>UNECE R157 (ALKS)</span></summary>
-              <p>Internationale Typgenehmigungs-Regelung für automatisierte Spurhaltesysteme (Level 3 auf Autobahnen), auf deren Basis z. B. der BMW Personal Pilot L3 zugelassen ist.</p>
+              <p>Die <strong>europäische Zulassungsregel für Level-3-Stauassistenten</strong> (engl. <em>Automated Lane Keeping Systems</em>). Auf dieser Basis ist z. B. der BMW Personal Pilot L3 erlaubt.</p>
             </details>
 
             <details class="glossary-item">
-              <summary><span><span class="glossary-item__tag">HMI</span>Mode Awareness (Zustandsbewusstsein)</span></summary>
-              <p>Klare Anzeige im Cockpit (Display, Lenkrad-LEDs, Akustik), damit jederzeit zweifelsfrei erkennbar ist, ob der Mensch oder das Fahrzeug gerade verantwortlich ist.</p>
+              <summary><span><span class="glossary-item__tag">DCAS</span>UNECE R171 (Driver Control Assistance)</span></summary>
+              <p>Die neuere <strong>europäische Sicherheitsregel für schlaue Level-2/2+-Assistenten</strong> (z. B. freihändiges Fahren bis 130 km/h). Der Fahrer muss aber immer aufmerksam bleiben.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">SDV / HMI</span>Software-Auto &amp; Cockpit-Anzeige</span></summary>
+              <p><strong>SDV</strong> (<em>Software-Defined Vehicle</em>): Ein Auto, das wie ein Smartphone per Software-Update neue Funktionen bekommt. <strong>HMI</strong> (<em>Human-Machine Interface</em>): Alle Anzeigen, Töne und Lichtsignale im Cockpit, die klar zeigen, wer gerade fährt.</p>
             </details>
           </div>
         </section>
@@ -855,11 +1060,11 @@
             </li>
             <li>
               <span class="summary-list__num">2</span>
-              <span><strong>Hands-off ≠ Autonom:</strong> Komfortsysteme wie der BMW Autobahnassistent (L2+) erlauben zwar Hände vom Lenkrad, verlangen aber dauerhaft <em>Eyes-on</em> und volle Fahrer-Verantwortung.</span>
+              <span><strong>Level 2 vs. Level 2+:</strong> „L2+“ ist keine eigene SAE-Stufe. Komfortfunktionen wie der BMW Autobahnassistent erlauben <em>Hands-off</em> bis 130 km/h, verlangen aber weiterhin <em>Eyes-on</em> und volle Fahrer-Verantwortung.</span>
             </li>
             <li>
               <span class="summary-list__num">3</span>
-              <span><strong>Sense → Plan → Act:</strong> Jedes automatisierte Fahrzeug läuft in einer geschlossenen Regelschleife – es nimmt wahr, plant eine sichere Trajektorie und setzt sie über Lenkung, Bremse und Antrieb um.</span>
+              <span><strong>Sense → Plan → Act:</strong> Jedes automatisierte Fahrzeug läuft in einer geschlossenen Regelschleife – es nimmt wahr, plant eine sichere Fahrkurve und setzt sie über Lenkung, Bremse und Antrieb um.</span>
             </li>
             <li>
               <span class="summary-list__num">4</span>
@@ -873,10 +1078,10 @@
           <p class="lesson-section__kicker">Wissen überprüfen</p>
           <h2>Abschluss-Wissenscheck: Modul 01</h2>
           <p>
-            Beantworte die folgenden 5 Fragen, um dein Verständnis zu testen. Zu
+            Beantworte die folgenden 6 Fragen, um dein Verständnis zu testen. Zu
             jeder Antwort erhältst du eine direkte Erklärung – und am Ende eine
             Lernziel-Auswertung mit Direktlinks zu den passenden Lektionen. Ab
-            80 % (4 von 5) gilt Modul 01 als bestanden.
+            80 % (5 von 6) gilt Modul 01 als bestanden.
           </p>
 
           <div id="modul-01-quiz" class="quiz-shell" data-module-id="modul-01">
@@ -907,6 +1112,6 @@
     <script src="../../assets/js/progress.js"></script>
     <script src="../../assets/js/quiz-engine.js"></script>
     <script src="../../assets/js/app.js?v=2"></script>
-    <script src="../../assets/js/module-01.js"></script>
+    <script src="../../assets/js/module-01.js?v=2"></script>
   </body>
 </html>

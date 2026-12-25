@@ -43,7 +43,7 @@
       fallback: 'Mensch (sofort) · Fail-Safe',
       odd: 'Begrenzt (z. B. Autobahn/Landstraße)',
       bmwExample:
-        'Active Cruise Control (ACC) mit Stop&Go-Funktion: Hält Abstand und Geschwindigkeit automatisch, während du selbst lenkst.'
+        'Active Cruise Control (ACC – der Abstandsregeltempomat) mit Stop&Go: Hält automatisch Abstand und Tempo, während du selbst lenkst.'
     },
     {
       level: 2,
@@ -54,7 +54,7 @@
       summary:
         'Das System steuert gleichzeitig Tempo/Abstand und hält die Spur. Entscheidend: Trotz hohem Komfort bleibt ausschließlich der Mensch für die Verkehrsbeobachtung verantwortlich.',
       chips: [
-        { label: 'Hands-on (oder L2+ Hands-off)', state: 'on' },
+        { label: 'Hands-on (L2+ oft Hands-off)', state: 'on' },
         { label: 'Eyes-on (zwingend!)', state: 'on' },
         { label: 'Mind-on (zwingend!)', state: 'on' }
       ],
@@ -63,7 +63,7 @@
       fallback: 'Mensch (jederzeit sofort) · Fail-Safe',
       odd: 'Definierte Straßen (z. B. markierte Autobahn)',
       bmwExample:
-        'BMW Driving Assistant Professional inkl. Autobahnassistent (Hands-off bis 130 km/h + Blickbestätigung beim Spurwechsel): Komfortables Level 2/L2+, überwacht per Aufmerksamkeitskamera – der Fahrer bleibt verantwortlich.'
+        'BMW Driving Assistant Professional inkl. Autobahnassistent (Hands-off bis 130 km/h + Blickbestätigung beim Spurwechsel): Komfortables Level 2/L2+ (offiziell weiter Level 2), überwacht per Aufmerksamkeitskamera – der Fahrer bleibt verantwortlich.'
     },
     {
       level: 3,
@@ -72,7 +72,7 @@
       category: 'Automatisiertes Fahren (ADS)',
       title: 'Level 3 – Bedingungsautomatisierung (Der Verantwortungswechsel)',
       summary:
-        'Innerhalb einer klar definierten ODD übernimmt das Fahrzeug erstmals auch die Umfeldüberwachung. Du darfst den Blick abwenden (z. B. lesen), musst aber nach einer Vorwarnung innerhalb von Sekunden übernehmen.',
+        'Innerhalb einer klar definierten Einsatzbedingung (ODD) übernimmt das Fahrzeug erstmals auch die Umfeldüberwachung. Du darfst den Blick abwenden (z. B. lesen), musst aber nach einer Vorwarnung innerhalb von Sekunden übernehmen.',
       chips: [
         { label: 'Hands-off (in ODD)', state: 'off' },
         { label: 'Eyes-off (in ODD)', state: 'off' },
@@ -83,7 +83,7 @@
       fallback: 'Mensch nach Vorwarnung (sonst MRM) · Fail-Operational',
       odd: 'Streng begrenzt (z. B. Stau auf Autobahn ≤ 60 km/h)',
       bmwExample:
-        'BMW Personal Pilot L3 (z. B. im 7er, Zulassung nach UNECE R157): Fährt im Stau auf baulich getrennten Autobahnen bis 60 km/h hochautomatisiert – mit 3D-LiDAR, Radar, Kameras, HD-Karte und redundanter Hardware.'
+        'BMW Personal Pilot L3 (im 7er, Zulassung nach UNECE R157 – der EU-Stauassistenten-Regel): Fährt im Stau auf baulich getrennten Autobahnen bis 60 km/h hochautomatisiert – mit 3D-LiDAR (Laserscanner), Radar, Kameras, HD-Karte (hochgenaue 3D-Karte) und doppelt abgesicherter Hardware.'
     },
     {
       level: 4,
@@ -103,7 +103,7 @@
       fallback: 'System (selbstständiges MRM) · Fail-Operational',
       odd: 'Definierte Zonen (z. B. Stadtgebiet, Parkhaus, Shuttle-Route)',
       bmwExample:
-        'Beispiele aus Industrie & Forschung: Automated Valet Parking in ausgerüsteten Parkhäusern oder Robotaxis/Shuttles in abgegrenzten Stadtzonen (Geofencing).'
+        'Beispiele aus Industrie & Forschung: Automatisiertes Parken in ausgerüsteten Parkhäusern oder Robotaxis/Shuttles in fest abgesteckten Stadtzonen (Geofencing).'
     },
     {
       level: 5,
@@ -123,7 +123,7 @@
       fallback: 'System · Vollständig Fail-Operational',
       odd: 'Unbegrenzt (alle Straßen, jedes Wetter)',
       bmwExample:
-        'Heute weltweit noch Gegenstand von Forschung und Visionen – im Serienbetrieb liegt der industrielle Fokus auf robusten Level-2+-, Level-3- und zielgerichteten Level-4-Systemen.'
+        'Heute weltweit noch Gegenstand von Forschung und Visionen – im Serienbetrieb liegt der Fokus auf robusten Level-2+-, Level-3- und zielgerichteten Level-4-Systemen.'
     }
   ];
 
@@ -132,20 +132,20 @@
       title: '1. Sense – Wahrnehmen & Verstehen',
       analogy: 'Wie Augen, Ohren und Gleichgewichtssinn eines Menschen.',
       hardware:
-        'Kameras, 77-GHz-Radar, 3D-LiDAR, Ultraschall sowie GNSS/IMU liefern kontinuierlich Rohdaten über Umgebung und Eigenbewegung.',
+        'Kameras, 77-GHz-Radar, 3D-LiDAR (Laserscanner), Ultraschall (Nahbereich) sowie GNSS/IMU (Satelliten-Ortung wie GPS + Bewegungssensoren) liefern Rohdaten über Umgebung und Eigenbewegung.',
       software:
-        'Perception-Netze erkennen Fahrzeuge, Spuren und Schilder; Sensorfusion kombiniert alle Quellen zu einem stabilen 360°-Umfeldmodell; Lokalisierung bestimmt die genaue Spurposition.',
+        'KI-Erkennung (Perception) findet Fahrzeuge, Spuren und Schilder; Sensorfusion kombiniert alle Quellen zu einem stabilen 360°-Umfeldmodell; Lokalisierung bestimmt die genaue Spurposition.',
       scenarioLabel: 'Fallbeispiel (t ≈ 0–40 ms) · Vorausfahrendes Auto bremst plötzlich',
       scenarioText:
-        'Das 77-GHz-Radar misst sofort die stark sinkende Relativgeschwindigkeit (Doppler), während die Frontkamera die aufleuchtenden Bremslichter erkennt und den Abstand präzise bestätigt.'
+        'Das 77-GHz-Radar misst sofort die stark sinkende Relativgeschwindigkeit (Doppler-Effekt wie bei der Sirene), während die Frontkamera die Bremslichter erkennt und den Abstand bestätigt.'
     },
     plan: {
       title: '2. Plan – Vorhersagen & Entscheiden',
       analogy: 'Wie das Gehirn, das vorausschaut und Fahrmanöver plant.',
       hardware:
-        'Hochleistungsrechner (Central Compute / SoC mit CPU & KI-Beschleunigern) verarbeiten die Umfeldmodelle in Millisekunden unter Echtzeitbedingungen.',
+        'Hochleistungsrechner (Central Compute / SoC – ein Spezial-Computerchip mit Prozessor [CPU] & KI-Einheit) verarbeiten die Umfeldmodelle in Millisekunden.',
       software:
-        'Prediction schätzt das Verhalten anderer Verkehrsteilnehmer ab; Verhaltens- und Trajektorienplanung berechnen eine kollisionsfreie, komfortable und gesetzeskonforme Fahrbahnkurve.',
+        'Prediction (Vorhersage) schätzt das Verhalten anderer Verkehrsteilnehmer ab; Verhaltens- und Trajektorienplanung berechnen eine kollisionsfreie, komfortable Fahrbahnkurve.',
       scenarioLabel: 'Fallbeispiel (t ≈ 40–90 ms) · Bremskurve statt hektischem Ausweichen',
       scenarioText:
         'Die Prediction erkennt, dass die Nebenspur belegt ist. Der Planer berechnet deshalb eine sanfte, aber sichere Verzögerungstrajektorie in der eigenen Spur mit ausreichend Sicherheitsabstand.'
@@ -154,9 +154,9 @@
       title: '3. Act – Präzise Ausführen',
       analogy: 'Wie Hände am Lenkrad und Füße auf Gas- und Bremspedal.',
       hardware:
-        'Elektrische Servolenkung (Steer-by-Wire), elektronisches Bremssystem und Antriebssteuerung – bei SAE Level 3+ redundant abgesichert (Fail-Operational).',
+        'Elektrische Servolenkung (teils Steer-by-Wire = Lenken per Signal statt nur Stange), elektronische Bremse und Antrieb – ab Level 3 doppelt abgesichert (Fail-Operational).',
       software:
-        'Regelungsalgorithmen (Control, z. B. PID oder MPC) übersetzen die geplante Soll-Trajektorie hundertmal pro Sekunde in exakte Lenkwinkel-, Brems- und Beschleunigungsbefehle.',
+        'Regelungsalgorithmen (Control, z. B. klassische Regler wie PID oder vorausschauende wie MPC) übersetzen die geplante Fahrkurve hundertmal pro Sekunde in exakte Lenk-, Brems- und Gasbefehle.',
       scenarioLabel: 'Fallbeispiel (t ≈ 90–120 ms) · Geschlossene Regelschleife',
       scenarioText:
         'Der Regler baut kontrolliert Bremsdruck auf und hält das Fahrzeug mittig in der Spur. Im nächsten Takt prüft „Sense“ sofort den neuen Abstand – die Schleife beginnt von vorn.'
@@ -812,6 +812,37 @@
               text: 'Es leitet eigenständig ein Minimal Risk Maneuver (MRM) ein und bringt das Fahrzeug kontrolliert in einen sicheren Zustand (z. B. Stillstand mit Warnblinker).',
               feedback:
                 'Exakt! Wenn die Übernahmeaufforderung unbeantwortet bleibt, überführt das Fahrzeug sich selbstständig per Minimal Risk Maneuver (MRM) in einen risikominimalen Zustand.'
+            }
+          ]
+        },
+        {
+          id: 'm1-q6',
+          category: 'Lernziel 2 · Level 2 vs. Level 2+',
+          reviewAnchor: '#l2-vs-l2plus',
+          reviewLabel: 'Vergleich L2 vs. L2+ ansehen',
+          prompt:
+            'Was unterscheidet ein „Level-2+“-System (z. B. mit freihändigem Fahren und Spurwechsel per Blickbestätigung) rechtlich und nach der Norm SAE J3016 von einem klassischen Level-2-System?',
+          correctIndex: 2,
+          options: [
+            {
+              text: 'Level 2+ ist eine eigene offizielle SAE-Stufe zwischen Level 2 und Level 3, bei der das Auto die Haftung übernimmt.',
+              feedback:
+                'Nein – „Level 2+“ ist ein Branchen- und Marketingbegriff, aber keine eigene offizielle Stufe in der Norm SAE J3016. Die Haftung bleibt beim Menschen.'
+            },
+            {
+              text: 'Bei Level 2+ darfst du auf der Autobahn dauerhaft Filme schauen, weil es wie Level 3 funktioniert.',
+              feedback:
+                'Falsch: „Eyes-off“ (den Blick von der Straße abwenden) ist erst ab echtem Level 3 erlaubt. Bei Level 2+ überwacht eine Kamera dauerhaft deine Aufmerksamkeit.'
+            },
+            {
+              text: 'Rechtlich ist beides SAE Level 2 – Level 2+ bietet aber deutlich mehr Komfort (z. B. Hands-off mit Blicküberwachung, HD-Karte, assistierter Spurwechsel).',
+              feedback:
+                'Genau! Merkregel: „L2+ = mehr Komfort für die Hände, null weniger Verantwortung für die Augen.“ Beides bleibt Fahrerassistenz (ADAS) unter deiner Aufsicht.'
+            },
+            {
+              text: 'Level 2+ funktioniert im Gegensatz zu Level 2 ausschließlich beim Einparken im Parkhaus.',
+              feedback:
+                'Level 2+ bezeichnet vor allem fortschrittliche Assistenz auf Langstrecken (z. B. Autobahnen), teils ergänzt um Funktionen im Stadtverkehr – nicht bloß Parken.'
             }
           ]
         }
