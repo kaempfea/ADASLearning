@@ -9,14 +9,14 @@ window.ADASCurriculum = [
     slug: 'modul-01-grundlagen-sae',
     title: 'Grundlagen & SAE-Stufen 0–5',
     subtitle: 'Von der Fahrerassistenz (ADAS) zum automatisierten Fahren (AD)',
-    duration: '15–20 Min.',
+    duration: '20–25 Min.',
     level: 'Einstieg',
     status: 'available',
     description:
-      'Verstehe den zentralen Unterschied zwischen Assistenz und Automatisierung, die sechs SAE-Stufen, die Sense–Plan–Act-Logik und das Konzept der ODD.',
+      'Verstehe den zentralen Unterschied zwischen Assistenz und Automatisierung, die sechs SAE-Stufen, Level 2 vs. 2+, Sense–Plan–Act, ODD und den aktuellen Stand bei BMW.',
     topics: [
       'ADAS vs. Autonomes Fahren & Verantwortungswechsel',
-      'SAE J3016 (Level 0–5) mit BMW-Praxisbeispielen',
+      'SAE J3016 (Level 0–5), Level 2 vs. 2+ & BMW-Überblick',
       'Sense → Plan → Act als System-Überblick',
       'ODD (Operational Design Domain) & Wissenscheck'
     ]
@@ -27,9 +27,9 @@ window.ADASCurriculum = [
     slug: 'modul-02-sensorik-hardware',
     title: 'Umfeldsensorik & Hardware-Basis',
     subtitle: 'Wie ein Fahrzeug seine Umgebung „sieht“',
-    duration: '20 Min.',
+    duration: '20–25 Min.',
     level: 'Grundlagen',
-    status: 'planned',
+    status: 'available',
     description:
       'Kamera, 77-GHz-Radar, 3D-LiDAR, Ultraschall und GNSS/IMU im direkten Vergleich: Messprinzipien, Stärken, Wettergrenzen und warum Kombination Pflicht ist.',
     topics: [

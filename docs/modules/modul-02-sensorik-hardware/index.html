@@ -6,57 +6,745 @@
     <title>Modul 02: Umfeldsensorik &amp; Hardware-Basis – ADASLearning</title>
     <meta
       name="description"
-      content="Geplante Modulstruktur für Modul 02: Kamera, 77-GHz-Radar, LiDAR, Ultraschall und GNSS/IMU im automatisierten Fahrzeug."
+      content="Modul 02 der ADASLearning-Schulung: Kamera, 77-GHz-Radar, 3D-LiDAR, Ultraschall und GNSS/IMU einfach erklärt – inkl. Wetter-Simulator, 360°-Sensor-Abdeckung, BMW-Praxisbeispiel, Glossar und 6-Fragen-Wissenscheck."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Cpath d='M16 6L7 25L16 21L25 25L16 6Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css?v=5" />
   </head>
   <body data-module-id="modul-02">
+    <a class="skip-link" href="#main-content">Direkt zum Lerninhalt springen</a>
+
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="../../index.html">
+        <a class="brand" href="../../index.html" aria-label="Zur ADASLearning Kursübersicht">
           <span class="brand__mark" aria-hidden="true">02</span>
           <span>ADASLearning</span>
-          <span class="brand__sub">Modul 02</span>
+          <span class="brand__sub">Modul 02 · Sensorik</span>
         </a>
+
         <nav class="header-nav" aria-label="Modulnavigation">
           <a class="header-nav__link" href="../../index.html">← Kursübersicht</a>
+          <a class="header-nav__link" href="#glossar">Glossar</a>
+          <a class="header-nav__link" href="#wissenscheck">Wissenscheck</a>
+          <div class="header-progress" aria-label="Gesamtfortschritt">
+            <span id="header-progress-text">0/6 Module</span>
+            <div class="header-progress__bar">
+              <div class="header-progress__fill" id="header-progress-fill"></div>
+            </div>
+          </div>
         </nav>
+      </div>
+      <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-fill" id="reading-progress-fill"></div>
       </div>
     </header>
 
-    <main class="section">
-      <div class="container">
-        <article class="skeleton-card">
-          <div class="module-hero__meta">
-            <span class="badge badge--planned">In Vorbereitung</span>
-            <span class="badge badge--active">Modul 02 · ca. 20 Min.</span>
+    <main id="main-content" class="container module-layout">
+      <!-- Linke Sticky-Sidebar (auf Smartphone: sticky horizontale Chip-Leiste) -->
+      <aside class="module-sidebar" aria-label="Inhaltsverzeichnis Modul 02">
+        <nav class="toc-box">
+          <h2 class="toc-box__title">In diesem Modul</h2>
+          <ul class="toc-list">
+            <li><a href="#ueberblick" class="is-active">Start &amp; Lernziele</a></li>
+            <li><a href="#lektion-1">2.1 Die 5 Sinnesorgane</a></li>
+            <li><a href="#lektion-2">2.2 Sensoren im Vergleich</a></li>
+            <li><a href="#lektion-3">2.3 Wetter, Nacht &amp; Grenzen</a></li>
+            <li><a href="#lektion-4">2.4 Sensorfusion &amp; 360°-Sicht</a></li>
+            <li><a href="#lektion-5">2.5 BMW-Sensorik (L2+ vs. L3)</a></li>
+            <li><a href="#glossar">Abkürzungen &amp; Glossar</a></li>
+            <li><a href="#zusammenfassung">Kompakt-Zusammenfassung</a></li>
+            <li><a href="#wissenscheck">Abschluss-Wissenscheck</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-status" aria-live="polite">
+          <h2 class="toc-box__title">Dein Modulstatus</h2>
+          <div class="sidebar-status__row">
+            <span>Status</span>
+            <strong id="sidebar-module-status">Offen</strong>
           </div>
+          <div class="sidebar-status__row">
+            <span>Bestes Quiz-Ergebnis</span>
+            <strong id="sidebar-module-score">—</strong>
+          </div>
+          <div class="sidebar-status__row">
+            <span>Lerndauer</span>
+            <strong>20–25 Min.</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Rechte Hauptspalte: Modul-Inhalt -->
+      <div class="module-main">
+        <!-- Modul-Header & Lernziele -->
+        <section class="module-hero" id="ueberblick">
+          <div class="breadcrumb">
+            <a href="../../index.html">Kursübersicht</a>
+            <span>/</span>
+            <span>Modul 02</span>
+          </div>
+
+          <div class="module-hero__meta">
+            <span class="badge badge--active">Modul 02 · Grundlagen</span>
+            <span class="badge badge--planned">ca. 20–25 Min.</span>
+            <span class="badge badge--planned">3 Interaktionen · 6 Quiz-Fragen</span>
+          </div>
+
           <h1>Umfeldsensorik &amp; Hardware-Basis</h1>
           <p class="module-hero__intro">
-            Wie nimmt ein automatisiertes Fahrzeug seine Umwelt bei Sonne,
-            Nacht, Regen und Nebel wahr – und warum braucht es dafür mehrere
-            physikalische Messprinzipien?
+            Ein automatisiertes Fahrzeug kann nur so gut fahren, wie es seine
+            Umgebung „sieht“. In diesem Modul lernst du ohne Physikstudium, wie
+            <strong>Kamera, Radar, 3D-LiDAR, Ultraschall und GNSS/IMU</strong>
+            funktionieren – und warum erst ihr Zusammenspiel echte Sicherheit schafft.
           </p>
 
-          <h2>Geplante Lektionen</h2>
-          <ul class="skeleton-roadmap">
-            <li><strong>2.1 Kamerasysteme:</strong> Mono-, Stereo- und Surround-Kameras, HDR, Stärken bei Verkehrszeichen und Grenzen bei Gegenlicht.</li>
-            <li><strong>2.2 77-GHz-Radar:</strong> Funkwellen, Doppler-Effekt zur direkten Geschwindigkeitsmessung, Wetterrobustheit und 4D-Imaging-Radar.</li>
-            <li><strong>2.3 3D-LiDAR &amp; Ultraschall:</strong> Laser-Punktwolken für Level 3+, Kosten/Integration sowie Nahbereich beim Parken.</li>
-            <li><strong>2.4 Interaktiver Sensor-Vergleich &amp; Wissenscheck:</strong> Welcher Sensor versagt in welcher Wettersituation – und wie schließt Sensorfusion die Lücke?</li>
-          </ul>
+          <figure class="media-figure media-figure--hero">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/sensor-suite-800.webp 800w, ../../assets/images/sensor-suite.webp 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/sensor-suite-800.jpg"
+                srcset="../../assets/images/sensor-suite-800.jpg 800w, ../../assets/images/sensor-suite.jpg 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1344"
+                height="756"
+                alt="Weiße Elektro-Limousine aus erhöhter Schrägansicht mit farbigen, halbtransparenten Sensorkegeln: blau für Kameras, orange für Radar, türkis für 3D-LiDAR und violett für Ultraschall-Parksensoren."
+                fetchpriority="high"
+              />
+            </picture>
+            <div class="media-figure__overlay" aria-hidden="true">
+              <span class="media-chip media-chip--sense">Kamera</span>
+              <span class="media-chip media-chip--warn">Radar</span>
+              <span class="media-chip media-chip--accent">LiDAR</span>
+              <span class="media-chip media-chip--uss">Ultraschall</span>
+            </div>
+            <figcaption>
+              Moderne Fahrzeuge kombinieren mehrere unterschiedliche Messprinzipien
+              (Optik, Funk, Laser, Schall), damit rund um das Auto kein toter Winkel bleibt.
+              <span class="media-figure__credit">Illustration · KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
 
-          <div class="module-pager">
-            <a class="btn btn--secondary" href="../modul-01-grundlagen-sae/index.html">
-              ← Zurück zu Modul 01
-            </a>
-            <a class="btn btn--primary" href="../../index.html">
-              Zur Kursübersicht
-            </a>
+          <div class="guiding-question">
+            <div class="guiding-question__label">Leitfrage dieses Moduls</div>
+            <p>
+              Wie erkennt ein Auto bei Regen, Nacht und Gegenlicht zuverlässig
+              einen bremsenden Lkw – und warum reicht eine einzige Kamera dafür nicht?
+            </p>
           </div>
-        </article>
+
+          <div class="objectives-box">
+            <h2>Nach diesem Modul kannst du …</h2>
+            <ul class="objectives-list">
+              <li>
+                die <strong>5 wichtigsten Fahrzeugsensoren</strong> (Kamera, Radar, LiDAR,
+                Ultraschall, GNSS/IMU) mit einfachen Alltags-Analogien und Messprinzipien erklären.
+              </li>
+              <li>
+                einschätzen, <strong>welcher Sensor bei Sonne, Nacht, Gegenlicht, Regen oder Nebel</strong>
+                glänzt – und wo seine physikalischen Grenzen liegen.
+              </li>
+              <li>
+                begründen, warum erst <strong>Sensorfusion &amp; Diversität</strong> ein sicheres
+                360°-Umfeldmodell ergeben.
+              </li>
+              <li>
+                erklären, <strong>warum Level-3-Systeme</strong> (wie der BMW Personal Pilot L3)
+                meist mehr und vielfältigere Hardware brauchen als Level-2-Assistenten.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Lektion 2.1 -->
+        <section class="lesson-section" id="lektion-1">
+          <p class="lesson-section__kicker">Lektion 2.1 · Messprinzipien einfach erklärt</p>
+          <h2>Die 5 Sinnesorgane eines automatisierten Autos</h2>
+
+          <p>
+            Aus <strong>Modul 01</strong> kennst du die Phase <strong>Sense</strong>
+            (Wahrnehmen). Dafür nutzt ein modernes Auto keine „Super-Kamera“,
+            sondern ein ganzes Team aus spezialisierten Sensoren – ähnlich wie
+            wir Menschen Augen, Ohren und Gleichgewichtssinn kombinieren.
+          </p>
+
+          <div class="interactive-box" id="sensor-explorer-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">Interaktiver Sensor-Explorer</h3>
+              <span class="interactive-box__hint">Tippe oder nutze ← / →, um alle 5 Sensoren zu vergleichen</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="sensor-tabs" role="tablist" aria-label="Fahrzeugsensoren">
+                <button type="button" class="sae-tab" role="tab" data-sensor-key="camera" aria-selected="true" tabindex="0">
+                  <span class="sae-tab__code">Kamera</span>
+                  <span class="sae-tab__short">Optisch</span>
+                </button>
+                <button type="button" class="sae-tab" role="tab" data-sensor-key="radar" aria-selected="false" tabindex="-1">
+                  <span class="sae-tab__code">Radar</span>
+                  <span class="sae-tab__short">Funk</span>
+                </button>
+                <button type="button" class="sae-tab" role="tab" data-sensor-key="lidar" aria-selected="false" tabindex="-1">
+                  <span class="sae-tab__code">LiDAR</span>
+                  <span class="sae-tab__short">Laser</span>
+                </button>
+                <button type="button" class="sae-tab" role="tab" data-sensor-key="uss" aria-selected="false" tabindex="-1">
+                  <span class="sae-tab__code">USS</span>
+                  <span class="sae-tab__short">Schall</span>
+                </button>
+                <button type="button" class="sae-tab" role="tab" data-sensor-key="gnss" aria-selected="false" tabindex="-1">
+                  <span class="sae-tab__code">GNSS/IMU</span>
+                  <span class="sae-tab__short">Ortung</span>
+                </button>
+              </div>
+
+              <div class="sae-detail" id="sensor-detail-panel" role="tabpanel" aria-live="polite">
+                <!-- Wird durch module-02.js gerendert -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="callout callout--note" aria-label="Merke">
+            <div class="callout__title">Merke · Passiv vs. Aktiv</div>
+            <p>
+              <strong>Passive Sensoren</strong> (wie eine normale Kamera) brauchen
+              fremdes Licht (Sonne oder Scheinwerfer) – ist es stockdunkel, sehen
+              sie kaum noch etwas. <strong>Aktive Sensoren</strong> (Radar, LiDAR,
+              Ultraschall) senden ihr eigenes Signal aus und messen das Echo.
+              Deshalb funktionieren sie auch bei kompletter Dunkelheit.
+            </p>
+          </aside>
+        </section>
+
+        <!-- Lektion 2.2 -->
+        <section class="lesson-section" id="lektion-2">
+          <p class="lesson-section__kicker">Lektion 2.2 · Stärken &amp; Schwächen im Überblick</p>
+          <h2>Kamera, Radar, LiDAR &amp; Ultraschall im direkten Vergleich</h2>
+
+          <p>
+            Jedes Messprinzip bezahlt seine Stärken mit einer klaren
+            physikalischen Schwäche. Die folgende Übersicht hilft dir, sofort
+            einzuordnen, wofür welcher Sensor im Alltag zuständig ist.
+          </p>
+
+          <div class="diff-card">
+            <div class="diff-card__header">
+              <h3>Spickzettel: Welcher Sensor kann was?</h3>
+              <p>Merksatz: Kein einziger Sensor beherrscht alle Spalten perfekt – genau deshalb braucht man eine Kombination.</p>
+            </div>
+            <p class="scroll-hint" aria-hidden="true">← Tabelle seitlich wischen →</p>
+            <div class="diff-table-wrap">
+              <table class="diff-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Eigenschaft</th>
+                    <th scope="col">Kamera</th>
+                    <th scope="col">77-GHz-Radar</th>
+                    <th scope="col" class="is-highlight">3D-LiDAR</th>
+                    <th scope="col">Ultraschall (USS)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Messprinzip</th>
+                    <td>Licht (passiv)</td>
+                    <td>Funkwellen (aktiv)</td>
+                    <td class="is-highlight">Laserlicht (aktiv)</td>
+                    <td>Schallwellen (aktiv)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Farben &amp; Schilder</th>
+                    <td><strong>Sehr gut</strong> (Ampeln, Text)</td>
+                    <td>Nein</td>
+                    <td class="is-highlight">Nein</td>
+                    <td>Nein</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3D-Tiefe / Form</th>
+                    <td>Geschätzt (Mono) / gut (Stereo)</td>
+                    <td>Mittel (gut bei 4D-Radar)</td>
+                    <td class="is-highlight"><strong>Sehr gut</strong> (cm-genau)</td>
+                    <td>Nur Abstand (kein Bild)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tempo-Messung</th>
+                    <td>Indirekt (über Bildfolge)</td>
+                    <td><strong>Direkt</strong> (Doppler)</td>
+                    <td class="is-highlight">Aus Punktwolken</td>
+                    <td>Nur sehr langsam</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Regen / Nebel</th>
+                    <td>Eingeschränkt</td>
+                    <td><strong>Sehr robust</strong></td>
+                    <td class="is-highlight">Eingeschränkt (Nebel)</td>
+                    <td>Meist robust (nah)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reichweite</th>
+                    <td>ca. 30–250 m</td>
+                    <td>ca. 0,5–250 m</td>
+                    <td class="is-highlight">ca. 0,5–200+ m</td>
+                    <td>ca. 0,1–5 m</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Kosten</th>
+                    <td>Günstig</td>
+                    <td>Günstig bis mittel</td>
+                    <td class="is-highlight">Hoch</td>
+                    <td>Sehr günstig</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="callout callout--warning" aria-label="Häufiger Irrtum">
+            <div class="callout__title">Häufiger Irrtum: „Menschen fahren doch auch nur mit zwei Augen – also reicht eine Kamera!“</div>
+            <p>
+              Dieser Vergleich hinkt: Ein Mensch bringt jahrzehntelange
+              Lebenserfahrung, ein enorm flexibles Gehirn und zwei bewegliche
+              Augen mit. Wenn wir im Nebel oder bei tiefstehender Sonne nichts
+              sehen, verlangsamen wir instinktiv. In einem <strong>Level-3+-Auto</strong>,
+              das Verantwortung übernimmt, will man die Schwächen von Kameras
+              gezielt durch <em>andere Physik</em> (Radar + LiDAR) absichern.
+            </p>
+          </aside>
+
+          <!-- Kurzer Quick-Check -->
+          <div class="quick-check" aria-label="Quick-Check zwischendurch">
+            <div class="quick-check__label">Quick-Check zwischendurch</div>
+            <p class="quick-check__question">
+              Du fährst bei Starkregen und dichter Lkw-Gischt auf der Autobahn.
+              Welcher Sensor misst jetzt am zuverlässigsten, wie schnell der
+              vorausfahrende Lkw abbremst?
+            </p>
+            <div class="quick-check__options">
+              <button type="button" class="btn btn--secondary" data-m2-qc="camera">
+                Mono-Frontkamera
+              </button>
+              <button type="button" class="btn btn--secondary" data-m2-qc="radar">
+                77-GHz-Radar
+              </button>
+              <button type="button" class="btn btn--secondary" data-m2-qc="uss">
+                Ultraschall (USS)
+              </button>
+            </div>
+            <div id="qc-sensor-feedback" class="quick-check__feedback" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Lektion 2.3 -->
+        <section class="lesson-section" id="lektion-3">
+          <p class="lesson-section__kicker">Lektion 2.3 · Physik im Alltag</p>
+          <h2>Wetter, Nacht &amp; Gegenlicht: Wer sieht noch was?</h2>
+
+          <p>
+            Auf einer sonnigen Autobahn sieht fast jedes Assistenzsystem
+            beeindruckend aus. Die wahre Bewährungsprobe kommt bei
+            <strong>Starkregen, Nacht, tiefstehender Sonne, Nebel oder im Tunnel</strong>.
+            Schau dir das Vergleichsbild an und teste anschließend alle 6 Szenarien
+            im Wetter-Simulator.
+          </p>
+
+          <figure class="media-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/sensor-wetter-800.webp 800w, ../../assets/images/sensor-wetter.webp 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/sensor-wetter-800.jpg"
+                srcset="../../assets/images/sensor-wetter-800.jpg 800w, ../../assets/images/sensor-wetter.jpg 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+                alt="Geteilte Autobahnansicht bei starkem Regen und Dämmerung: Links verschwommene Kamerasicht mit Regentropfen und Gegenlicht, rechts klare Erkennung des vorausfahrenden Autos durch orange Radarwellen und eine türkise 3D-LiDAR-Punktwolke."
+              />
+            </picture>
+            <div class="media-figure__overlay media-figure__overlay--split" aria-hidden="true">
+              <span class="media-chip">Kamera · Regen &amp; Blendung</span>
+              <span class="media-chip media-chip--accent">Radar + LiDAR · Aktive Sicht</span>
+            </div>
+            <figcaption>
+              <strong>Links:</strong> Tropfen und Gegenlicht schwächen optische Kameras deutlich.
+              <strong>Rechts:</strong> Aktive Sensoren senden Funkwellen (Radar, orange) und
+              Laserimpulse (LiDAR, türkis) aus, um Form und Abstand des Vordermanns trotz
+              Dämmerung und Regen sauber zu erfassen.
+              <span class="media-figure__credit">Illustration · KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
+
+          <div class="interactive-box" id="weather-simulator-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">Interaktiver Wetter- &amp; Sicht-Simulator</h3>
+              <span class="interactive-box__hint">Wähle eine Alltagssituation und beobachte alle 5 Sensortypen</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="weather-buttons" role="group" aria-label="Wetterszenario wählen">
+                <button type="button" class="odd-toggle" data-weather="sonne" aria-pressed="true">Sonnenschein</button>
+                <button type="button" class="odd-toggle" data-weather="nacht" aria-pressed="false">Nacht</button>
+                <button type="button" class="odd-toggle" data-weather="gegenlicht" aria-pressed="false">Gegenlicht</button>
+                <button type="button" class="odd-toggle" data-weather="regen" aria-pressed="false">Starkregen</button>
+                <button type="button" class="odd-toggle" data-weather="nebel" aria-pressed="false">Dichter Nebel</button>
+                <button type="button" class="odd-toggle" data-weather="tunnel" aria-pressed="false">Tunnel</button>
+              </div>
+
+              <div class="weather-matrix" id="weather-matrix-body" aria-live="polite">
+                <!-- Wird durch module-02.js gerendert -->
+              </div>
+
+              <div class="pipeline-scenario-bar" id="weather-summary" aria-live="polite">
+                <!-- Wird durch module-02.js gerendert -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lektion 2.4 -->
+        <section class="lesson-section" id="lektion-4">
+          <p class="lesson-section__kicker">Lektion 2.4 · Zusammenspiel &amp; Redundanz</p>
+          <h2>Sensorfusion: Warum 1 + 1 mehr als 2 ist</h2>
+
+          <p>
+            Wenn eine Kamera einen dunklen Schatten sieht, könnte das ein
+            liegendes Hindernis oder nur ein Brückenschatten sein. Erst wenn
+            <strong>Radar</strong> oder <strong>LiDAR</strong> bestätigen:
+            <em>„Dort steht wirklich etwas Solides in 42 m Entfernung“</em>,
+            entsteht ein verlässliches Gesamtbild. Dieses Zusammenführen heißt
+            <strong>Sensorfusion</strong>.
+          </p>
+
+          <div class="interactive-box" id="coverage-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">360°-Sensor-Abdeckung selbst zusammenstellen</h3>
+              <span class="interactive-box__hint">Schalte Sensorschichten ein und aus – achte auf tote Winkel!</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="layer-toggles" role="group" aria-label="Sensorschichten ein- und ausblenden">
+                <label class="layer-toggle layer-toggle--camera">
+                  <input type="checkbox" data-layer-toggle="camera" checked />
+                  <span>Kameras (360°)</span>
+                </label>
+                <label class="layer-toggle layer-toggle--radar">
+                  <input type="checkbox" data-layer-toggle="radar" checked />
+                  <span>77-GHz-Radar</span>
+                </label>
+                <label class="layer-toggle layer-toggle--lidar">
+                  <input type="checkbox" data-layer-toggle="lidar" checked />
+                  <span>3D-LiDAR (vorn)</span>
+                </label>
+                <label class="layer-toggle layer-toggle--uss">
+                  <input type="checkbox" data-layer-toggle="uss" checked />
+                  <span>Ultraschall (Parken)</span>
+                </label>
+              </div>
+
+              <p class="scroll-hint" aria-hidden="true">← Grafik seitlich wischen →</p>
+              <div class="odd-stage">
+                <div class="diagram-scroll">
+                  <svg
+                    viewBox="0 0 680 310"
+                    role="img"
+                    aria-label="Schematische Draufsicht eines Fahrzeugs mit zuschaltbaren Sensor-Erfassungsbereichen"
+                  >
+                    <!-- Hintergrund / Straße -->
+                    <rect x="0" y="0" width="680" height="310" rx="10" fill="#F1F5F9" />
+                    <line x1="0" y1="68" x2="680" y2="68" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="12 10" />
+                    <line x1="0" y1="242" x2="680" y2="242" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="12 10" />
+
+                    <!-- Schicht: Ultraschall (Nahbereich) -->
+                    <g id="layer-uss" style="transition: opacity 220ms ease;">
+                      <ellipse cx="424" cy="155" rx="46" ry="52" fill="rgba(124, 58, 237, 0.14)" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4 4" />
+                      <ellipse cx="256" cy="155" rx="46" ry="52" fill="rgba(124, 58, 237, 0.14)" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4 4" />
+                      <text x="340" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#6D28D9">
+                        Ultraschall: Nahbereich (ca. 0,1–5 m)
+                      </text>
+                    </g>
+
+                    <!-- Schicht: Radar (Fern + Ecken) -->
+                    <g id="layer-radar" style="transition: opacity 220ms ease;">
+                      <path d="M 412 155 L 664 95 A 260 260 0 0 1 664 215 Z" fill="rgba(217, 119, 6, 0.16)" stroke="#D97706" stroke-width="1.5" />
+                      <path d="M 278 128 L 105 32 A 200 200 0 0 0 105 148 Z" fill="rgba(217, 119, 6, 0.12)" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5 4" />
+                      <path d="M 278 182 L 105 162 A 200 200 0 0 0 105 278 Z" fill="rgba(217, 119, 6, 0.12)" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5 4" />
+                      <text x="582" y="138" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#B45309">Radar</text>
+                    </g>
+
+                    <!-- Schicht: Kameras (360°) -->
+                    <g id="layer-camera" style="transition: opacity 220ms ease;">
+                      <path d="M 366 155 L 615 48 A 270 270 0 0 1 615 262 Z" fill="rgba(28, 105, 212, 0.11)" stroke="#1C69D4" stroke-width="1.5" />
+                      <path d="M 314 128 L 220 14 L 445 14 Z" fill="rgba(28, 105, 212, 0.1)" stroke="#1C69D4" stroke-width="1.2" />
+                      <path d="M 314 182 L 220 296 L 445 296 Z" fill="rgba(28, 105, 212, 0.1)" stroke="#1C69D4" stroke-width="1.2" />
+                      <path d="M 270 155 L 72 86 A 210 210 0 0 0 72 224 Z" fill="rgba(28, 105, 212, 0.1)" stroke="#1C69D4" stroke-width="1.2" />
+                      <text x="115" y="159" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#124DA3">Kamera</text>
+                    </g>
+
+                    <!-- Schicht: 3D-LiDAR (vorn) -->
+                    <g id="layer-lidar" style="transition: opacity 220ms ease;">
+                      <path d="M 412 155 L 642 78 A 240 240 0 0 1 642 232 Z" fill="rgba(13, 148, 136, 0.16)" stroke="#0F766E" stroke-width="2" />
+                      <path d="M 412 155 L 598 100" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 4" opacity="0.6" />
+                      <path d="M 412 155 L 598 210" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 4" opacity="0.6" />
+                      <text x="530" y="182" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0F766E">3D-LiDAR</text>
+                    </g>
+
+                    <!-- Ego-Fahrzeug (rechts = Fahrtrichtung) -->
+                    <rect x="266" y="124" width="148" height="62" rx="14" fill="#0B2545" />
+                    <rect x="306" y="132" width="66" height="46" rx="8" fill="#1E3A5F" stroke="#60A5FA" stroke-width="1" />
+                    <!-- Scheinwerfer rechts -->
+                    <rect x="408" y="132" width="6" height="10" rx="2" fill="#FDE68A" />
+                    <rect x="408" y="168" width="6" height="10" rx="2" fill="#FDE68A" />
+                    <!-- Rücklichter links -->
+                    <rect x="266" y="132" width="5" height="10" rx="2" fill="#F87171" />
+                    <rect x="266" y="168" width="5" height="10" rx="2" fill="#F87171" />
+                    <text x="339" y="159" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">
+                      EGO →
+                    </text>
+                  </svg>
+                </div>
+              </div>
+
+              <div id="coverage-status-text" class="odd-result odd-result--ok" role="status" aria-live="polite">
+                <!-- Wird durch module-02.js aktualisiert -->
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Zwei Fachbegriffe sind hier besonders wichtig – sie werden oft verwechselt:
+            <strong>Redundanz</strong> bedeutet <em>„doppelt vorhanden“</em> (z. B. zwei
+            Bremskreise oder zwei Kameras). <strong>Diversität</strong> bedeutet
+            <em>„unterschiedliche Technik“</em> (z. B. Kamera <em>und</em> Radar <em>und</em>
+            LiDAR). Wenn Nebel alle Kameras gleichzeitig blendet, hilft eine zweite
+            Kamera wenig – wohl aber ein Radar!
+          </p>
+        </section>
+
+        <!-- Lektion 2.5: BMW-Praxisbeispiel -->
+        <section class="lesson-section" id="lektion-5">
+          <p class="lesson-section__kicker">Lektion 2.5 · Praxisbeispiel BMW</p>
+          <h2>Welche Sensoren stecken bei BMW in Parken, L2+ und L3?</h2>
+
+          <p>
+            An echten BMW-Seriensystemen siehst du sofort die <strong>Kausalität
+            zwischen SAE-Level und Hardware</strong>: Je mehr Verantwortung das
+            Auto übernimmt, desto vielfältiger und ausfallsicherer wird die Sensorik.
+          </p>
+
+          <div class="bmw-grid">
+            <article class="bmw-card">
+              <span class="bmw-card__badge">Nahbereich · Parken</span>
+              <h3>Parking Assistant Professional</h3>
+              <p>Für langsames Rangieren und automatisches Einparken:</p>
+              <ul>
+                <li><strong>Ultraschallsensoren (USS)</strong> in den Stoßfängern messen Abstände auf den Zentimeter genau.</li>
+                <li><strong>Surround-View-Kameras</strong> (4 Weitwinkel-Kameras) zeigen ein 360°-Bild und erkennen Parklinien.</li>
+              </ul>
+            </article>
+
+            <article class="bmw-card bmw-card--l2plus">
+              <span class="bmw-card__badge">Level 2 / L2+ · Autobahn &amp; City</span>
+              <h3>Autobahnassistent &amp; Neue Klasse (iX3)</h3>
+              <p>Komfortable Assistenz mit menschlicher Blicküberwachung (<em>Eyes-on</em>):</p>
+              <ul>
+                <li><strong>Kameras &amp; Radarsensoren</strong> erfassen Spuren, Schilder, Ampeln und den umgebenden Verkehr.</li>
+                <li><strong>Innenraumkamera (DMS):</strong> Prüft kontinuierlich, ob der Fahrer auf die Straße schaut.</li>
+                <li><strong>Zulassung nach UNECE R171 (DCAS)</strong> – unterstützt durch das neue „Superbrain of Automated Driving“.</li>
+              </ul>
+            </article>
+
+            <article class="bmw-card bmw-card--l3">
+              <span class="bmw-card__badge">Level 3 · Echtes „Eyes-off“</span>
+              <h3>BMW Personal Pilot L3 (7er)</h3>
+              <p>Verantwortungswechsel im Stau bis 60 km/h (<em>UNECE R157</em>):</p>
+              <ul>
+                <li><strong>Zusätzlicher 3D-LiDAR-Sensor</strong> hinter dem Kühlergrill für zentimetergenaue 3D-Tiefenerfassung (auch nachts).</li>
+                <li>Kombiniert mit <strong>Kameras, Radarsensoren, Ultraschall</strong> und hochgenauen <strong>HD-Karten</strong>.</li>
+                <li><strong>Doppelt abgesicherte Hardware</strong> (Bordnetz, Lenkung, Bremse, Rechner) für Fail-Operational-Sicherheit.</li>
+              </ul>
+            </article>
+
+            <article class="bmw-card bmw-card--tech">
+              <span class="bmw-card__badge">Ausblick · Modul 03</span>
+              <h3>Wohin fließen die Sensordaten?</h3>
+              <p>All diese Kameras, Radare und der LiDAR erzeugen enorme Datenmengen pro Sekunde:</p>
+              <ul>
+                <li>In <strong>Modul 03</strong> schauen wir ins „Gehirn“ und „Nervensystem“: <strong>Central Compute („Superbrains“), SoCs, Automotive Ethernet</strong> und redundante Aktorik.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="sources-box" id="quellen">
+            <h3>Weiterführende offizielle Quellen</h3>
+            <p class="sources-box__note">
+              Öffentlich dokumentierte Hersteller- und Normenquellen (Stand: Dezember 2026). Öffnen im neuen Tab.
+            </p>
+            <ul class="sources-list">
+              <li>
+                <a href="https://www.bmwgroup.com/de/innovation/automatisiertes-fahren.html" target="_blank" rel="noopener noreferrer">BMW Group · Automatisiertes Fahren</a>
+                <span>Überblick zu Sensorik, Autobahnassistent, Personal Pilot L3 &amp; Neue Klasse</span>
+              </li>
+              <li>
+                <a href="https://www.bmw.de/de/shop/ls/dp/BMW_Personal_Pilot_de" target="_blank" rel="noopener noreferrer">BMW.de · BMW Personal Pilot L3</a>
+                <span>Seriensystem Level 3 im 7er mit LiDAR, Radar, Kameras &amp; HD-Karte</span>
+              </li>
+              <li>
+                <a href="https://www.bmwgroup.com/de/news/allgemein/2025/dcas-zulassung.html" target="_blank" rel="noopener noreferrer">BMW Group · DCAS-Zulassung Neue Klasse (2025)</a>
+                <span>Kamera- und radarbasierte Assistenz der neuen Generation (UNECE R171)</span>
+              </li>
+              <li>
+                <a href="https://www.qualcomm.com/news/releases/2025/09/qualcomm-and-bmw-group-unveil-groundbreaking-automated-driving-s" target="_blank" rel="noopener noreferrer">Qualcomm · Snapdragon Ride Pilot (2025)</a>
+                <span>Hardware- und Softwareplattform für den neuen BMW iX3</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Glossar -->
+        <section class="lesson-section" id="glossar">
+          <p class="lesson-section__kicker">Nachschlagewerk Modul 02</p>
+          <h2>Abkürzungen &amp; Fachbegriffe einfach erklärt</h2>
+          <p>Klicke auf einen Begriff für eine klare Einsteiger-Erklärung ohne Formel-Ballast.</p>
+
+          <div class="glossary-grid">
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">CMOS / HDR</span>Bildsensor &amp; Kontrastumfang</span></summary>
+              <p><strong>CMOS</strong> ist der Licht-Chip in fast jeder Digitalkamera. <strong>HDR</strong> (<em>High Dynamic Range</em>) verhindert, dass das Bild an Tunnelausfahrten komplett weiß überblendet oder im Schatten schwarz absäuft.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">77 GHz</span>Standard-Frequenz für Pkw-Radar</span></summary>
+              <p>Bezeichnet die Funkfrequenz moderner Autoradare (Milliwellenbereich). Diese Wellen sind kurz genug für gute Genauigkeit, aber lang genug, um Regen und Nebel zuverlässig zu durchdringen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">FMCW</span>Frequency-Modulated Continuous Wave</span></summary>
+              <p>Das Messverfahren moderner Autoradare: Es sendet eine stetig veränderte Funkwelle aus und berechnet aus dem Echo gleichzeitig <strong>Abstand</strong> und <strong>Geschwindigkeit</strong>.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">Doppler</span>Doppler-Effekt</span></summary>
+              <p>Kennst du vom Krankenwagen: Kommt er auf dich zu, klingt die Sirene höher; fährt er weg, tiefer. Genau diese Frequenzverschiebung nutzt Radar, um Geschwindigkeiten direkt zu messen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">4D-Radar</span>Imaging Radar mit Höheninfo</span></summary>
+              <p>Klassisches Radar misst Abstand, Winkel und Tempo (3D). <strong>4D-Imaging-Radar</strong> ergänzt zusätzlich die <strong>Höhe</strong> (z. B. Brücke vs. stehendes Auto darunter).</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">LiDAR</span>Light Detection and Ranging</span></summary>
+              <p>Ein <strong>Laserscanner</strong>, der hunderttausende Lichtimpulse pro Sekunde aussendet und daraus eine zentimetergenaue 3D-Punktwolke der Umgebung baut.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">ToF</span>Time-of-Flight (Laufzeitmessung)</span></summary>
+              <p>Die Stoppuhr-Methode bei LiDAR und Ultraschall: Misst die Zeit, die ein Licht- oder Schallimpuls bis zum Hindernis und zurück braucht – daraus folgt exakt die Entfernung.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">905 / 1550 nm</span>Wellenlängen beim LiDAR</span></summary>
+              <p>Die zwei gängigen Laser-Wellenlängen. <strong>905 nm</strong> ist günstiger und weit verbreitet; <strong>1550 nm</strong> erlaubt bei gleicher Augensicherheit höhere Sendeleistung und damit oft größere Reichweite.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">USS</span>Ultrasonic Sensor (Ultraschall)</span></summary>
+              <p>Die runden „Knöpfe“ in Stoßfängern. Arbeiten mit unhörbarem Schall bis ca. 5 m – perfekt zum Einparken, aber ungeeignet für Autobahn-Tempo.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">GNSS</span>Global Navigation Satellite System</span></summary>
+              <p>Sammelbegriff für Satellitenortungssysteme wie GPS (USA), Galileo (EU) oder BeiDou (China). Bestimmt die grobe Position des Autos auf der Weltkarte.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">IMU</span>Inertial Measurement Unit</span></summary>
+              <p>Das „Innenohr“ des Autos: Misst Beschleunigung und Drehraten hundertmal pro Sekunde und überbrückt kurze GPS-Ausfälle (z. B. in Tunneln).</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">DMS</span>Driver Monitoring System</span></summary>
+              <p>Die <strong>Innenraumkamera</strong>, die bei Level-2+-Systemen prüft, ob du aufmerksam auf die Straße schaust – und beim Blick in den Seitenspiegel deinen Spurwechsel-Wunsch erkennt.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Kompakte Zusammenfassung -->
+        <section class="lesson-section" id="zusammenfassung">
+          <p class="lesson-section__kicker">Das Wichtigste in 60 Sekunden</p>
+          <h2>Kompakt-Zusammenfassung Modul 02</h2>
+          <ol class="summary-list">
+            <li>
+              <span class="summary-list__num">1</span>
+              <span><strong>Kein Sensor ist perfekt:</strong> Kameras liefern Farben &amp; Schilder, Radar ist wetterfest und misst Tempo direkt, LiDAR erstellt präzise 3D-Formen (auch nachts), Ultraschall deckt den Nahbereich beim Parken ab.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">2</span>
+              <span><strong>Passiv vs. Aktiv:</strong> Kameras brauchen fremdes Licht und sind blendanfällig; Radar, LiDAR und Ultraschall senden eigene Signale aus und funktionieren auch bei Dunkelheit.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">3</span>
+              <span><strong>Diversität schlägt bloße Kopien:</strong> Sensorfusion kombiniert unterschiedliche physikalische Prinzipien (Optik + Funk + Laser), damit Wetter- oder Blendfehler aufgefangen werden.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">4</span>
+              <span><strong>Level bestimmt Hardware:</strong> Level 2/2+ kommt oft mit Kamera + Radar (+ DMS) aus; für echtes Level 3 (<em>Eyes-off</em>) kommen typischerweise 3D-LiDAR, HD-Karten und doppelt abgesicherte Systeme hinzu.</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Abschluss-Wissenscheck -->
+        <section class="lesson-section" id="wissenscheck">
+          <p class="lesson-section__kicker">Wissen überprüfen</p>
+          <h2>Abschluss-Wissenscheck: Modul 02</h2>
+          <p>
+            Beantworte die folgenden 6 Fragen rund um Kamera, Radar, LiDAR,
+            Ultraschall und Sensorfusion. Ab 80 % (5 von 6) gilt Modul 02 als bestanden.
+          </p>
+
+          <div id="modul-02-quiz" class="quiz-shell" data-module-id="modul-02">
+            <!-- Wird von quiz-engine.js gerendert -->
+          </div>
+        </section>
+
+        <!-- Modul-Navigation unten -->
+        <nav class="module-pager" aria-label="Weiterführende Modulnavigation">
+          <a class="btn btn--secondary" href="../modul-01-grundlagen-sae/index.html">
+            ← Zurück zu Modul 01
+          </a>
+          <a class="btn btn--primary" href="../modul-03-compute-architektur/index.html">
+            Vorschau Modul 03: Compute &amp; Architektur →
+          </a>
+        </nav>
       </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>ADASLearning · Modul 02: Umfeldsensorik &amp; Hardware-Basis</span>
+        <span>Alle Inhalte dienen der technischen Aus- und Weiterbildung.</span>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/curriculum.js"></script>
+    <script src="../../assets/js/progress.js"></script>
+    <script src="../../assets/js/quiz-engine.js"></script>
+    <script src="../../assets/js/app.js?v=2"></script>
+    <script src="../../assets/js/module-02.js?v=1"></script>
   </body>
 </html>
