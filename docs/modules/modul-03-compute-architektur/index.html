@@ -6,57 +6,641 @@
     <title>Modul 03: Compute, E/E-Architektur &amp; Aktorik – ADASLearning</title>
     <meta
       name="description"
-      content="Geplante Modulstruktur für Modul 03: Zonenarchitektur, zentrale Hochleistungsrechner, SoCs, Automotive Ethernet und Redundanz."
+      content="Modul 03 der ADASLearning-Schulung: E/E-Architektur (Steuergeräte bis Zonen + Superbrains), SoC-Aufbau, CAN vs. Automotive Ethernet, Fail-Safe vs. Fail-Operational, BMW Neue Klasse, Glossar & 6-Fragen-Quiz."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Cpath d='M16 6L7 25L16 21L25 25L16 6Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css?v=6" />
   </head>
   <body data-module-id="modul-03">
+    <a class="skip-link" href="#main-content">Direkt zum Lerninhalt springen</a>
+
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="../../index.html">
+        <a class="brand" href="../../index.html" aria-label="Zur ADASLearning Kursübersicht">
           <span class="brand__mark" aria-hidden="true">03</span>
           <span>ADASLearning</span>
-          <span class="brand__sub">Modul 03</span>
+          <span class="brand__sub">Modul 03 · Compute</span>
         </a>
+
         <nav class="header-nav" aria-label="Modulnavigation">
           <a class="header-nav__link" href="../../index.html">← Kursübersicht</a>
+          <a class="header-nav__link" href="#glossar">Glossar</a>
+          <a class="header-nav__link" href="#wissenscheck">Wissenscheck</a>
+          <div class="header-progress" aria-label="Gesamtfortschritt">
+            <span id="header-progress-text">0/6 Module</span>
+            <div class="header-progress__bar">
+              <div class="header-progress__fill" id="header-progress-fill"></div>
+            </div>
+          </div>
         </nav>
+      </div>
+      <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-fill" id="reading-progress-fill"></div>
       </div>
     </header>
 
-    <main class="section">
-      <div class="container">
-        <article class="skeleton-card">
-          <div class="module-hero__meta">
-            <span class="badge badge--planned">In Vorbereitung</span>
-            <span class="badge badge--active">Modul 03 · ca. 20 Min.</span>
+    <main id="main-content" class="container module-layout">
+      <!-- Linke Sticky-Sidebar (auf Smartphone: sticky horizontale Chip-Leiste) -->
+      <aside class="module-sidebar" aria-label="Inhaltsverzeichnis Modul 03">
+        <nav class="toc-box">
+          <h2 class="toc-box__title">In diesem Modul</h2>
+          <ul class="toc-list">
+            <li><a href="#ueberblick" class="is-active">Start &amp; Lernziele</a></li>
+            <li><a href="#lektion-1">3.1 E/E-Architektur</a></li>
+            <li><a href="#lektion-2">3.2 Blick ins AD-SoC</a></li>
+            <li><a href="#lektion-3">3.3 Daten-Autobahnen</a></li>
+            <li><a href="#lektion-4">3.4 Aktorik &amp; Redundanz</a></li>
+            <li><a href="#lektion-5">3.5 BMW Neue Klasse</a></li>
+            <li><a href="#glossar">Abkürzungen &amp; Glossar</a></li>
+            <li><a href="#zusammenfassung">Kompakt-Zusammenfassung</a></li>
+            <li><a href="#wissenscheck">Abschluss-Wissenscheck</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-status" aria-live="polite">
+          <h2 class="toc-box__title">Dein Modulstatus</h2>
+          <div class="sidebar-status__row">
+            <span>Status</span>
+            <strong id="sidebar-module-status">Offen</strong>
           </div>
+          <div class="sidebar-status__row">
+            <span>Bestes Quiz-Ergebnis</span>
+            <strong id="sidebar-module-score">—</strong>
+          </div>
+          <div class="sidebar-status__row">
+            <span>Lerndauer</span>
+            <strong>20–25 Min.</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Rechte Hauptspalte: Modul-Inhalt -->
+      <div class="module-main">
+        <!-- Modul-Header & Lernziele -->
+        <section class="module-hero" id="ueberblick">
+          <div class="breadcrumb">
+            <a href="../../index.html">Kursübersicht</a>
+            <span>/</span>
+            <span>Modul 03</span>
+          </div>
+
+          <div class="module-hero__meta">
+            <span class="badge badge--active">Modul 03 · Grundlagen</span>
+            <span class="badge badge--planned">ca. 20–25 Min.</span>
+            <span class="badge badge--planned">3 Interaktionen · 6 Quiz-Fragen</span>
+          </div>
+
           <h1>Compute, E/E-Architektur &amp; Aktorik</h1>
           <p class="module-hero__intro">
-            Vom klassischen Steuergeräte-Verbund zu zentralen Hochleistungsrechnern:
-            Wie fließen Gigabyte an Sensordaten sicher durch das Fahrzeug bis zu
-            Lenkung und Bremse?
+            In <strong>Modul 02</strong> haben wir gesehen, wie Kameras, Radar
+            und 3D-LiDAR (Laserscanner) riesige Datenmengen liefern. Jetzt schauen
+            wir ins <strong>Gehirn, Nervensystem und die Muskeln</strong> des
+            Autos: Wie kommen diese Daten in Millisekunden zum Rechner – und wie
+            bleiben Lenkung und Bremse selbst bei einem Defekt sicher?
           </p>
 
-          <h2>Geplante Lektionen</h2>
-          <ul class="skeleton-roadmap">
-            <li><strong>3.1 Evolution der E/E-Architektur:</strong> Verteilte ECUs → Domänen → Zonenarchitektur mit zentralen „Superbrains“ (Praxisbezug BMW Neue Klasse).</li>
-            <li><strong>3.2 Blick in ein AD-SoC:</strong> Zusammenspiel von CPU, GPU/NPU, ISP und ASIL-D Safety Island unter thermischen Fahrzeug-Grenzen.</li>
-            <li><strong>3.3 Fahrzeugvernetzung:</strong> CAN-FD vs. Automotive Ethernet (TSN) und Kamera-SerDes-Links.</li>
-            <li><strong>3.4 Fail-Safe vs. Fail-Operational:</strong> Warum SAE Level 3+ redundante Stromversorgung, Lenkung und Bremse erzwingt.</li>
-          </ul>
+          <figure class="media-figure media-figure--hero">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/ee-zonen-800.webp 800w, ../../assets/images/ee-zonen.webp 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/ee-zonen-800.jpg"
+                srcset="../../assets/images/ee-zonen-800.jpg 800w, ../../assets/images/ee-zonen.jpg 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1344"
+                height="756"
+                alt="Halbtransparente Darstellung einer modernen Elektro-Limousine: Ein zentraler Hochleistungsrechner in der Fahrzeugmitte ist über blaue Datenleitungen mit vier kompakten Zonen-Knoten an den Fahrzeugecken verbunden."
+                fetchpriority="high"
+              />
+            </picture>
+            <div class="media-figure__overlay" aria-hidden="true">
+              <span class="media-chip media-chip--sense">Central Compute („Superbrain“)</span>
+              <span class="media-chip media-chip--accent">4 Zonen-Knoten</span>
+            </div>
+            <figcaption>
+              Statt dutzender verstreuter Einzel-Boxen verbinden moderne Fahrzeuge
+              kompakte Zonen-Knoten über schnelle Datenleitungen mit zentralen
+              Hochleistungsrechnern.
+              <span class="media-figure__credit">Illustration · KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
 
-          <div class="module-pager">
-            <a class="btn btn--secondary" href="../modul-02-sensorik-hardware/index.html">
-              ← Modul 02
-            </a>
-            <a class="btn btn--primary" href="../../index.html">
-              Zur Kursübersicht
-            </a>
+          <div class="guiding-question">
+            <div class="guiding-question__label">Leitfrage dieses Moduls</div>
+            <p>
+              Wie schafft es ein Auto, Millionen Sensordaten pro Sekunde in
+              Millisekunden zu verarbeiten – und trotzdem sicher weiterzulenken,
+              falls ein Computer oder Stromkreis ausfällt?
+            </p>
           </div>
-        </article>
+
+          <div class="objectives-box">
+            <h2>Nach diesem Modul kannst du …</h2>
+            <ul class="objectives-list">
+              <li>
+                die Entwicklung der <strong>E/E-Architektur</strong> (Elektrik/Elektronik)
+                von vielen Steuergeräten bis zur <strong>Zonenarchitektur mit „Superbrains“</strong> erklären.
+              </li>
+              <li>
+                die vier wichtigsten Bausteine eines Auto-Computerchips (<strong>SoC</strong>:
+                CPU, GPU/NPU, ISP und Safety Island) alltagsnah unterscheiden.
+              </li>
+              <li>
+                begründen, warum moderne Kameras und LiDAR <strong>Automotive Ethernet &amp; SerDes</strong>
+                statt des klassischen CAN-Bus benötigen.
+              </li>
+              <li>
+                anhand eines Ausfall-Szenarios erklären, warum <strong>Level 3+</strong>
+                zwingend <em>Fail-Operational</em> (doppelt abgesicherte Technik) braucht.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Lektion 3.1 -->
+        <section class="lesson-section" id="lektion-1">
+          <p class="lesson-section__kicker">Lektion 3.1 · Evolution im Fahrzeug</p>
+          <h2>Von 100 Einzelboxen zur Zonenarchitektur</h2>
+
+          <p>
+            Früher galt im Autobau eine simple Regel: <em>„Eine neue Funktion
+            bekommt ein eigenes kleines Kästchen“</em> – ein sogenanntes
+            <strong>Steuergerät</strong> (<strong>ECU</strong> = <em>Electronic Control Unit</em>).
+            Mit Assistenzsystemen, großen Bildschirmen und Software-Updates stößt
+            dieser Kabelsalat an seine Grenzen. Klicke dich durch alle drei Generationen
+            der <strong>E/E-Architektur</strong> (Elektrik/Elektronik-Aufbau):
+          </p>
+
+          <div class="interactive-box" id="arch-explorer-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">Interaktive E/E-Architektur-Zeitreise</h3>
+              <span class="interactive-box__hint">Klicke oder nutze ← / →, um alle 3 Generationen zu vergleichen</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="arch-tabs" role="tablist" aria-label="E/E-Architektur-Generationen">
+                <button type="button" class="sae-tab" role="tab" data-arch-key="distributed" aria-selected="false" tabindex="-1">
+                  <span class="sae-tab__code">1. ECUs</span>
+                  <span class="sae-tab__short">Verteilt</span>
+                </button>
+                <button type="button" class="sae-tab" role="tab" data-arch-key="domain" aria-selected="false" tabindex="-1">
+                  <span class="sae-tab__code">2. Domänen</span>
+                  <span class="sae-tab__short">Nach Thema</span>
+                </button>
+                <button type="button" class="sae-tab" role="tab" data-arch-key="zonal" aria-selected="true" tabindex="0">
+                  <span class="sae-tab__code">3. Zonen</span>
+                  <span class="sae-tab__short">Superbrains</span>
+                </button>
+              </div>
+
+              <div class="sae-detail" id="arch-detail-panel" role="tabpanel" aria-live="polite">
+                <!-- Wird durch module-03.js gerendert -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="callout callout--note" aria-label="Merke">
+            <div class="callout__title">Merke · Warum Kabelbaum-Gewicht so wichtig ist</div>
+            <p>
+              In klassischen Autos wiegt der Kabelbaum oft über <strong>50 kg</strong>
+              und misst mehrere Kilometer. Weniger und kürzere Kabel in der
+              Zonenarchitektur sparen nicht nur Gewicht und Kupfer, sondern machen
+              auch die Montage einfacher und <strong>Internet-Updates (OTA = Over-the-Air)</strong>
+              erst richtig beherrschbar.
+            </p>
+          </aside>
+        </section>
+
+        <!-- Lektion 3.2 -->
+        <section class="lesson-section" id="lektion-2">
+          <p class="lesson-section__kicker">Lektion 3.2 · Das digitale Gehirn</p>
+          <h2>Blick ins Innere: Was steckt in einem Auto-Chip (SoC)?</h2>
+
+          <p>
+            Ein <strong>SoC</strong> (<em>System-on-Chip</em>) ist ein ganzer
+            Spezialcomputer auf einem einzigen Silizium-Chip – ähnlich wie im
+            Smartphone, aber gebaut für extreme Auto-Bedingungen:
+            <strong>von −40 °C im Winter bis +85 °C/+125 °C im Motorraum</strong>,
+            Erschütterungen, minimale Verzögerung (<em>Latenz</em>) und viele
+            Jahre Dauerbetrieb.
+          </p>
+
+          <figure class="media-figure">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="../../assets/images/central-soc-800.webp 800w, ../../assets/images/central-soc.webp 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+              />
+              <img
+                src="../../assets/images/central-soc-800.jpg"
+                srcset="../../assets/images/central-soc-800.jpg 800w, ../../assets/images/central-soc.jpg 1344w"
+                sizes="(max-width: 1024px) 100vw, 860px"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+                alt="Nahaufnahme eines modernen Fahrzeug-Hochleistungsprozessors (System-on-Chip) auf einer dunkelblauen Platine mit Aluminium-Kühlgehäuse und feinen blau leuchtenden Datenbahnen."
+              />
+            </picture>
+            <div class="media-figure__overlay" aria-hidden="true">
+              <span class="media-chip">System-on-Chip (SoC)</span>
+              <span class="media-chip media-chip--sense">Kühlung &amp; Echtzeit</span>
+            </div>
+            <figcaption>
+              Im Gehäuse eines Zentralrechners sitzen Spezialchips mit aktiver
+              Kühlung (Luft oder Flüssigkeit), weil KI-Berechnungen viel Strom
+              verbrauchen und Abwärme erzeugen.
+              <span class="media-figure__credit">Illustration · KI-generiert, markenneutral</span>
+            </figcaption>
+          </figure>
+
+          <div class="interactive-box" id="soc-explorer-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">Interaktives SoC-Schaltbild (4 Spezial-Abteilungen)</h3>
+              <span class="interactive-box__hint">Wähle einen Chip-Block aus, um seine Aufgabe zu entdecken</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="soc-grid" role="group" aria-label="Bausteine eines ADAS-SoCs">
+                <button type="button" class="soc-block" data-soc-key="cpu" aria-pressed="false">
+                  <span class="soc-block__code">CPU</span>
+                  <span class="soc-block__sub">Chef-Planer</span>
+                </button>
+                <button type="button" class="soc-block" data-soc-key="npu" aria-pressed="true">
+                  <span class="soc-block__code">GPU / NPU</span>
+                  <span class="soc-block__sub">KI-Fließband</span>
+                </button>
+                <button type="button" class="soc-block" data-soc-key="isp" aria-pressed="false">
+                  <span class="soc-block__code">ISP</span>
+                  <span class="soc-block__sub">Kamera-Labor</span>
+                </button>
+                <button type="button" class="soc-block soc-block--safety" data-soc-key="safety" aria-pressed="false">
+                  <span class="soc-block__code">Safety Island</span>
+                  <span class="soc-block__sub">ASIL-D Schutzengel</span>
+                </button>
+              </div>
+
+              <div class="sae-detail" id="soc-detail-panel" aria-live="polite">
+                <!-- Wird durch module-03.js gerendert -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="callout callout--warning" aria-label="Häufiger Irrtum">
+            <div class="callout__title">Häufiger Irrtum: „Warum baut man nicht einfach eine Gaming-Grafikkarte ins Auto?“</div>
+            <p>
+              Eine normale PC-Grafikkarte ist schnell, aber nicht für
+              <strong>−40 °C bis +125 °C</strong>, Schlaglöcher, 15 Jahre
+              Lebensdauer, knappe Energiebudgets (Elektro-Reichweite!) und strenge
+              Sicherheitsprüfungen (<strong>ASIL-D</strong> = höchste
+              Sicherheitsstufe im Auto) gebaut. Deshalb braucht es echte
+              Automotive-Chips.
+            </p>
+          </aside>
+        </section>
+
+        <!-- Lektion 3.3 -->
+        <section class="lesson-section" id="lektion-3">
+          <p class="lesson-section__kicker">Lektion 3.3 · Das Nervensystem</p>
+          <h2>Daten-Autobahnen: CAN-Bus vs. Automotive Ethernet &amp; SerDes</h2>
+
+          <p>
+            Ein einfaches „Blinker an“-Signal braucht nur wenige Bits. Ein
+            einzelnes HD-Kamerabild dagegen ist tausendfach größer – und davon
+            laufen gleich mehrere gleichzeitig mit 30+ Bildern pro Sekunde.
+            Deshalb kombiniert das Auto <strong>verschiedene Datenleitungen</strong>
+            wie Feldweg, Landstraße und Autobahn:
+          </p>
+
+          <div class="diff-card">
+            <div class="diff-card__header">
+              <h3>Spickzettel: Welche Leitung transportiert was?</h3>
+              <p>Merksatz: Robust und einfach für kleine Befehle – pfeilschnell für Kameras und Zentralrechner.</p>
+            </div>
+            <p class="scroll-hint" aria-hidden="true">← Tabelle seitlich wischen →</p>
+            <div class="diff-table-wrap">
+              <table class="diff-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Datenbus / Link</th>
+                    <th scope="col">Alltags-Vergleich</th>
+                    <th scope="col">Tempo (Größenordnung)</th>
+                    <th scope="col" class="is-highlight">Typischer Einsatz</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">LIN</th>
+                    <td>Briefkasten-Zettel</td>
+                    <td>sehr langsam (~20 kbit/s)</td>
+                    <td class="is-highlight">Einfache Extras: Sitzverstellung, Regensensor, Fenster</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CAN / CAN-FD</th>
+                    <td>Zuverlässige Landstraße</td>
+                    <td>niedrig–mittel (~0,5–8 Mbit/s)</td>
+                    <td class="is-highlight">Steuersignale: Bremspedal, Lenkwinkel, Blinker, Status</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Automotive Ethernet</th>
+                    <td>Mehrspurige Daten-Autobahn</td>
+                    <td>schnell (100 Mbit/s bis Multi-Gigabit)</td>
+                    <td class="is-highlight">Rückgrat zwischen Zonen-Knoten &amp; „Superbrains“ (inkl. <strong>TSN</strong> für exaktes Timing)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SerDes (z. B. GMSL)</th>
+                    <td>Direktes Glasfaser-Rohr</td>
+                    <td>extrem schnell &amp; verzögerungsarm</td>
+                    <td class="is-highlight">Punkt-zu-Punkt: rohe Kamera- &amp; LiDAR-Bilder direkt zum Rechner</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick-Check -->
+          <div class="quick-check" aria-label="Quick-Check zwischendurch">
+            <div class="quick-check__label">Quick-Check zwischendurch</div>
+            <p class="quick-check__question">
+              Eine hochauflösende Frontkamera muss ihre Live-Bilder praktisch
+              verzögerungsfrei zum Zentralrechner übertragen. Welche Verbindung
+              ist dafür gedacht?
+            </p>
+            <div class="quick-check__options">
+              <button type="button" class="btn btn--secondary" data-m3-qc="lin">
+                LIN-Bus
+              </button>
+              <button type="button" class="btn btn--secondary" data-m3-qc="can">
+                Klassischer CAN-Bus
+              </button>
+              <button type="button" class="btn btn--secondary" data-m3-qc="ethernet">
+                Automotive Ethernet / SerDes
+              </button>
+            </div>
+            <div id="qc-bus-feedback" class="quick-check__feedback" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Lektion 3.4 -->
+        <section class="lesson-section" id="lektion-4">
+          <p class="lesson-section__kicker">Lektion 3.4 · Muskeln &amp; Ausfallsicherheit</p>
+          <h2>Aktorik &amp; Redundanz: Fail-Safe vs. Fail-Operational</h2>
+
+          <p>
+            Alle Berechnung nützt nichts, wenn die <strong>Aktoren</strong>
+            (die „Muskeln“: Lenkung, Bremse, Antrieb) den Plan nicht sicher
+            umsetzen. Entscheidend ist, was bei einem <strong>technischen Defekt</strong>
+            passiert – teste es selbst im Ausfall-Simulator:
+          </p>
+
+          <div class="interactive-box" id="failure-sim-widget">
+            <div class="interactive-box__header">
+              <h3 class="interactive-box__title">Ausfall-Simulator: Was passiert bei einem Defekt?</h3>
+              <span class="interactive-box__hint">Wähle eine Störung und vergleiche Level 2 vs. Level 3+</span>
+            </div>
+            <div class="interactive-box__body">
+              <div class="weather-buttons" role="group" aria-label="Störfall wählen">
+                <button type="button" class="odd-toggle" data-fault-key="ok" aria-pressed="false">Normalbetrieb</button>
+                <button type="button" class="odd-toggle" data-fault-key="compute" aria-pressed="true">Rechner fällt aus</button>
+                <button type="button" class="odd-toggle" data-fault-key="power" aria-pressed="false">Strom-/Bremskreis gestört</button>
+              </div>
+
+              <div id="failure-sim-output" aria-live="polite">
+                <!-- Wird durch module-03.js gerendert -->
+              </div>
+            </div>
+          </div>
+
+          <aside class="callout callout--note" aria-label="Steer-by-Wire kurz erklärt">
+            <div class="callout__title">Ausblick: Was bedeutet „Steer-by-Wire“ &amp; „Brake-by-Wire“?</div>
+            <p>
+              Statt dass eine durchgehende Lenkstange oder Hydraulikleitung das
+              Rad direkt bewegt, werden Lenk- und Bremswünsche <strong>elektronisch
+              per Kabel</strong> übertragen. Vorteil: viel feinfühligere Assistenz
+              und weniger Bauraum. Bedingung: extrem hohe Sicherheit mit
+              doppelter Stromversorgung, doppelten Motoren und doppelten
+              Signalwegen (<em>Fail-Operational</em>).
+            </p>
+          </aside>
+        </section>
+
+        <!-- Lektion 3.5: BMW Neue Klasse -->
+        <section class="lesson-section" id="lektion-5">
+          <p class="lesson-section__kicker">Lektion 3.5 · Praxisbeispiel BMW (Stand: Dez. 2026)</p>
+          <h2>Wie die BMW Neue Klasse „Superbrains“ einsetzt</h2>
+
+          <p>
+            Mit der <strong>Neuen Klasse</strong> (gestartet mit dem neuen
+            <strong>BMW iX3</strong>) zeigt BMW genau den Architektur-Sprung,
+            den du in diesem Modul gelernt hast – hin zum
+            <strong>Software-Defined Vehicle (SDV)</strong>, einem Auto, das
+            sich wie ein Smartphone per Software-Update weiterentwickeln lässt.
+          </p>
+
+          <div class="bmw-grid">
+            <article class="bmw-card bmw-card--l2plus">
+              <span class="bmw-card__badge">4 „Superbrains“</span>
+              <h3>Zentrale Hochleistungsrechner</h3>
+              <p>Statt dutzender verstreuter Einzel-ECUs bündelt BMW die Rechenleistung auf vier zentrale Computer:</p>
+              <ul>
+                <li><strong>Automated Driving</strong> (Assistenz &amp; Parken)</li>
+                <li><strong>Heart of Joy</strong> (Antrieb &amp; Fahrdynamik)</li>
+                <li><strong>Infotainment</strong> (Bedienung &amp; Displays)</li>
+                <li><strong>Basisfunktionen</strong> (Klima, Zugang, Komfort)</li>
+              </ul>
+            </article>
+
+            <article class="bmw-card bmw-card--tech">
+              <span class="bmw-card__badge">20× Rechenleistung</span>
+              <h3>Superbrain of Automated Driving</h3>
+              <p>Für Assistenz und Parken im neuen BMW iX3:</p>
+              <ul>
+                <li>Laut BMW über <strong>20-fache Rechenleistung</strong> gegenüber der Vorgängergeneration.</li>
+                <li>Entwickelt auf Basis von <strong>Qualcomm Snapdragon Ride Pilot</strong> (SoC-Plattform + Software-Stack).</li>
+                <li>Grundlage für <strong>UNECE R171 (DCAS)</strong> und zukünftige Over-the-Air-Erweiterungen.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="sources-box" id="quellen">
+            <h3>Offizielle Quellen &amp; weiterführende Links</h3>
+            <p class="sources-box__note">
+              Öffentlich dokumentierte Hersteller- und Partnerquellen (Stand: Dezember 2026). Alle Links öffnen im neuen Tab.
+            </p>
+            <ul class="sources-list">
+              <li>
+                <a href="https://www.bmwgroup.com/de/news/allgemein/2025/superbrains.html" target="_blank" rel="noopener noreferrer">BMW Group · Vier „Superbrains“ für die Neue Klasse (2025)</a>
+                <span>Zonenarchitektur, 20× Rechenleistung, Heart of Joy &amp; SDV</span>
+              </li>
+              <li>
+                <a href="https://www.bmwgroup.com/de/innovation/automatisiertes-fahren.html" target="_blank" rel="noopener noreferrer">BMW Group · Automatisiertes Fahren</a>
+                <span>Überblick zum Superbrain of Automated Driving &amp; Strategie</span>
+              </li>
+              <li>
+                <a href="https://www.qualcomm.com/news/releases/2025/09/qualcomm-and-bmw-group-unveil-groundbreaking-automated-driving-s" target="_blank" rel="noopener noreferrer">Qualcomm · Snapdragon Ride Pilot (2025)</a>
+                <span>Offizielle Vorstellung der AD-Plattform im neuen BMW iX3</span>
+              </li>
+              <li>
+                <a href="https://www.bmwgroup.com/de/news/allgemein/2025/dcas-zulassung.html" target="_blank" rel="noopener noreferrer">BMW Group · Erste DCAS-Zulassung (2025)</a>
+                <span>Zulassung der neuen Assistenz-Generation nach UNECE R171</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Glossar -->
+        <section class="lesson-section" id="glossar">
+          <p class="lesson-section__kicker">Nachschlagewerk Modul 03</p>
+          <h2>Abkürzungen &amp; Fachbegriffe einfach erklärt</h2>
+          <p>Klicke auf einen Begriff für eine klare Einsteiger-Erklärung ohne Jargon.</p>
+
+          <div class="glossary-grid">
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">ECU</span>Electronic Control Unit</span></summary>
+              <p>Ein klassisches <strong>Steuergerät</strong> – also ein kleiner Einzelcomputer im Auto, der genau eine Aufgabe erledigt (z. B. Fensterheber oder Airbag).</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">E/E</span>Elektrik-/Elektronik-Architektur</span></summary>
+              <p>Der gesamte „Schaltplan“ des Fahrzeugs: Wie Steuergeräte, Hochleistungsrechner, Kabel, Stromversorgung und Datenleitungen zusammenspielen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">HPC</span>High-Performance Computer</span></summary>
+              <p>Ein zentraler <strong>Hochleistungsrechner</strong> im Auto (bei BMW „Superbrain“ genannt), der die Aufgaben dutzender früherer Einzel-ECUs bündelt.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">SDV</span>Software-Defined Vehicle</span></summary>
+              <p>Ein Auto, dessen Funktionen und Verbesserungen – ähnlich wie beim Smartphone – maßgeblich über <strong>Software-Updates</strong> statt nur über neue Hardware entstehen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">SoC</span>System-on-Chip</span></summary>
+              <p>Ein kompakter Spezialchip, der Prozessor (CPU), KI-Einheit (GPU/NPU), Bildprozessor (ISP) und Sicherheitsüberwachung auf einem einzigen Baustein vereint.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">NPU / GPU</span>KI-Beschleuniger</span></summary>
+              <p><em>Neural Processing Unit</em> bzw. <em>Graphics Processing Unit</em>: Rechenkerne, die tausende parallele Berechnungen für künstliche Intelligenz (z. B. Auto-Erkennung) blitzschnell erledigen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">ISP</span>Image Signal Processor</span></summary>
+              <p>Spezieller Chip-Bereich, der rohe Kamerabilder direkt aufbereitet (Gegenlicht ausgleichen, Rauschen entfernen, Linsenkrümmung korrigieren).</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">ASIL-D</span>Sicherheitsstufe nach ISO 26262</span></summary>
+              <p><em>Automotive Safety Integrity Level D</em> ist die <strong>höchste Sicherheitsklasse</strong> im Auto (z. B. für Lenkung und Bremse), um gefährliche Elektronikfehler extrem unwahrscheinlich zu machen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">CAN-FD</span>Controller Area Network (Flexible Data)</span></summary>
+              <p>Der bewährte, sehr robuste „Standard-Funk“ im Auto für kompakte Steuersignale (z. B. Bremspedal, Blinker, Motordrehzahl) – aber zu schmalbandig für Live-Videoströme.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">Ethernet</span>Automotive Ethernet (mit TSN)</span></summary>
+              <p>Die schnelle, auto-taugliche Version deines Heimnetzwerk-Kabels. <strong>TSN</strong> (<em>Time-Sensitive Networking</em>) sorgt dafür, dass wichtige Pakete garantiert pünktlich ankommen.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">SerDes</span>Serializer / Deserializer</span></summary>
+              <p>Spezielle Direktverbindung (z. B. GMSL), die riesige unkomprimierte Kamerabilder praktisch ohne Verzögerung vom Sensor zum Zentralrechner leitet.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">Latenz</span>Verzögerungszeit</span></summary>
+              <p>Die Zeit vom Eintreffen eines Signals (z. B. Bremslicht vorn) bis zur Reaktion am eigenen Rad. Im Auto zählt jede Millisekunde!</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">OTA</span>Over-the-Air-Update</span></summary>
+              <p>Drahtlose Software-Updates über das Mobilfunknetz – genau wie beim Smartphone, ohne Werkstattbesuch.</p>
+            </details>
+
+            <details class="glossary-item">
+              <summary><span><span class="glossary-item__tag">By-Wire</span>Steer- / Brake-by-Wire</span></summary>
+              <p>Lenken und Bremsen per elektronischem Signal statt durchgehender mechanischer Stange oder Hydraulikleitung – erfordert doppelte Absicherung.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Kompakte Zusammenfassung -->
+        <section class="lesson-section" id="zusammenfassung">
+          <p class="lesson-section__kicker">Das Wichtigste in 60 Sekunden</p>
+          <h2>Kompakt-Zusammenfassung Modul 03</h2>
+          <ol class="summary-list">
+            <li>
+              <span class="summary-list__num">1</span>
+              <span><strong>Zonen statt Kabelsalat:</strong> Moderne Autos wechseln von vielen Einzel-Steuergeräten auf lokale Zonen-Knoten und wenige zentrale Hochleistungsrechner („Superbrains“).</span>
+            </li>
+            <li>
+              <span class="summary-list__num">2</span>
+              <span><strong>Teamwork auf dem Chip (SoC):</strong> CPU plant, GPU/NPU rechnet KI parallel, ISP bereitet Kamerabilder auf und die Safety Island (ASIL-D) wacht als Schutzengel über Fehler.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">3</span>
+              <span><strong>Passende Daten-Autobahn:</strong> CAN-FD bleibt stark für kleine Steuersignale; hochauflösende Sensordaten und Zentralrechner brauchen Automotive Ethernet (TSN) und SerDes.</span>
+            </li>
+            <li>
+              <span class="summary-list__num">4</span>
+              <span><strong>Fail-Operational rettet Leben:</strong> Sobald das Auto ab Level 3 die Aufsicht übernimmt, reicht bloßes Abschalten nicht – Stromversorgung, Rechner, Lenkung und Bremse müssen doppelt abgesichert sein.</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Abschluss-Wissenscheck -->
+        <section class="lesson-section" id="wissenscheck">
+          <p class="lesson-section__kicker">Wissen überprüfen</p>
+          <h2>Abschluss-Wissenscheck: Modul 03</h2>
+          <p>
+            Beantworte die folgenden 6 Fragen zu Zonenarchitektur, SoCs,
+            Datenleitungen und Redundanz. Ab 80 % (5 von 6) gilt Modul 03 als bestanden.
+          </p>
+
+          <div id="modul-03-quiz" class="quiz-shell" data-module-id="modul-03">
+            <!-- Wird von quiz-engine.js gerendert -->
+          </div>
+        </section>
+
+        <!-- Modul-Navigation unten -->
+        <nav class="module-pager" aria-label="Weiterführende Modulnavigation">
+          <a class="btn btn--secondary" href="../modul-02-sensorik-hardware/index.html">
+            ← Zurück zu Modul 02
+          </a>
+          <a class="btn btn--primary" href="../modul-04-software-stack/index.html">
+            Vorschau Modul 04: Software-Stack →
+          </a>
+        </nav>
       </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>ADASLearning · Modul 03: Compute, E/E-Architektur &amp; Aktorik</span>
+        <span>Alle Inhalte dienen der technischen Aus- und Weiterbildung.</span>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/curriculum.js"></script>
+    <script src="../../assets/js/progress.js"></script>
+    <script src="../../assets/js/quiz-engine.js"></script>
+    <script src="../../assets/js/app.js?v=2"></script>
+    <script src="../../assets/js/module-03.js?v=1"></script>
   </body>
 </html>

@@ -45,9 +45,9 @@ window.ADASCurriculum = [
     slug: 'modul-03-compute-architektur',
     title: 'Compute, E/E-Architektur & Aktorik',
     subtitle: 'Das digitale Gehirn und Nervensystem im Fahrzeug',
-    duration: '20 Min.',
+    duration: '20–25 Min.',
     level: 'Grundlagen',
-    status: 'planned',
+    status: 'available',
     description:
       'Vom verteilten Steuergerät zur Zonenarchitektur mit zentralen „Superbrains“ (z. B. Neue Klasse), Automotive Ethernet, SoC-Bausteinen und Fail-Operational-Redundanz.',
     topics: [

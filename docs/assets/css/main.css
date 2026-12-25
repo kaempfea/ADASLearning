@@ -2696,6 +2696,81 @@ section[id],
 .layer-toggle--uss { border-color: #c4b5fd; }
 
 /* ==========================================================================
+   Modul 03 Widgets: Architektur-Zeitreise, SoC-Explorer & Ausfall-Simulator
+   ========================================================================== */
+
+.arch-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: var(--space-4);
+}
+
+.soc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: var(--space-4);
+}
+
+.soc-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 68px;
+  padding: 0.75rem 0.65rem;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.soc-block:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.soc-block[aria-pressed='true'] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #ffffff;
+}
+
+.soc-block--safety {
+  border-color: var(--color-success-border);
+}
+
+.soc-block--safety[aria-pressed='true'] {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.soc-block__code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.soc-block__sub {
+  font-size: var(--text-xs);
+  opacity: 0.82;
+}
+
+.fault-panel--warn {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-bg);
+}
+
+.fault-panel--ok {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
