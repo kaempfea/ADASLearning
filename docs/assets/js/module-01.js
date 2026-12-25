@@ -12,7 +12,7 @@
       category: 'Fahrerassistenz (ADAS)',
       title: 'Level 0 – Keine Fahrautomatisierung',
       summary:
-        'Du führst das Fahrzeug vollständig selbst. Warn- und punktuelle Notbremssysteme (AEB) zählen laut Norm eigentlich als aktive Sicherheit – sie greifen nur im Akutfall ein und übernehmen keine dauerhafte Fahraufgabe.',
+        'Du fährst komplett selbst. Punktuelle Helfer wie die automatische Notbremse (AEB = Autonomous Emergency Braking – tritt kurz voll auf die Bremse, wenn du abgelenkt bist und es sonst knallt) zählen laut Norm als aktive Sicherheit, nicht als dauerhafte Fahrautomatisierung.',
       chips: [
         { label: 'Hands-on (Pflicht)', state: 'on' },
         { label: 'Eyes-on (Pflicht)', state: 'on' },
@@ -72,7 +72,7 @@
       category: 'Automatisiertes Fahren (ADS)',
       title: 'Level 3 – Bedingungsautomatisierung (Der Verantwortungswechsel)',
       summary:
-        'Innerhalb einer klar definierten Einsatzbedingung (ODD) übernimmt das Fahrzeug erstmals auch die Umfeldüberwachung. Du darfst den Blick abwenden (z. B. lesen), musst aber nach einer Vorwarnung innerhalb von Sekunden übernehmen.',
+        'Innerhalb seines erlaubten Einsatzbereichs (ODD – quasi die „Spielregeln“ des Autos, z. B. nur Stau auf der Autobahn) übernimmt das Fahrzeug erstmals auch die Verkehrsbeobachtung. Du darfst den Blick abwenden (z. B. lesen), musst aber nach einer Vorwarnung wieder übernehmen.',
       chips: [
         { label: 'Hands-off (in ODD)', state: 'off' },
         { label: 'Eyes-off (in ODD)', state: 'off' },
