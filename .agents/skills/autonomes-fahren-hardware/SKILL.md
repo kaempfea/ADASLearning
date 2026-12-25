@@ -22,13 +22,20 @@ Erkläre Sensoren für Einsteiger stets entlang von **Messprinzip → Stärke �
 
 | Sensor | Messprinzip | Hauptstärken | Physikalische Grenzen | Typischer Einsatz |
 | :--- | :--- | :--- | :--- | :--- |
-| **Kamera** (Mono, Stereo, Surround) | Passiv optisch (CMOS, HDR) | Hohe Auflösung, Farben, Text/Schilder, Spurmarkierungen, günstig | Blendung (Gegenlicht), Dunkelheit, Nebel/Starkregen, keine direkte Tiefenmessung bei Mono | Verkehrszeichen, Ampeln, Spuren, Objektklassifikation |
-| **Radar** (meist 77 GHz FMCW, 4D Imaging) | Aktiv elektromagnetisch (Funkwellen) | Direkte Geschwindigkeitsmessung (Doppler), wetterfest (Regen/Nebel), hohe Reichweite | Geringere Winkelauflösung als LiDAR/Kamera, schwache Reflexion bei nicht-metallischen Objekten, stehende Objekte historisch anspruchsvoll | ACC, Notbremsassistent (AEB), Totwinkel, Querverkehr |
-| **LiDAR** (ToF / FMCW, 905 nm / 1550 nm) | Aktiv optisch (Laserimpulse) | Sehr präzise 3D-Punktwolke (cm-Genauigkeit), funktioniert bei Dunkelheit | Kosten, Bauraum/Integration, Dämpfung bei dichtem Nebel/Gischt, keine Farbinformation | SAE L3+ Umfeldmodell, exakte Freiraum- & Hinderniserkennung |
-| **Ultraschall (USS)** | Aktiv akustisch (Schallwellen) | Sehr robust im Nahbereich (ca. 0,1–5 m), kostengünstig | Sehr kurze Reichweite, geringe Geschwindigkeit, empfindlich bei Schmutz/Eis | Einparkhilfen, Manövrierassistent |
-| **GNSS + IMU + Raddrehzahl** | Satellitenortung + Inertialmessung (Beschleunigung/Drehrate) | Kontinuierliche Eigenbewegung (Odometrie), globale Positionierung | GNSS-Ausfall in Tunneln/Häuserschluchten (Mehrwegeeffekte), IMU driftet ohne Korrektur | Lokalisierung, Eigenbewegungskompensation (Ego-Motion) |
+| **Kamera** (Mono, Stereo, Surround) | Passiv optisch (CMOS, HDR) | Hohe Auflösung, Farben, Text/Schilder, Spurmarkierungen, günstig | Blendung (Gegenlicht), Dunkelheit, Nebel/Starkregen; Mono schätzt Tiefe per KI, Stereo misst sie über den Versatz (wie zwei Augen) | Verkehrszeichen, Ampeln, Spuren, Objektklassifikation |
+| **Radar** (meist 77 GHz FMCW, 4D Imaging) | Aktiv elektromagnetisch (Funkwellen) | Direkte Geschwindigkeitsmessung (Doppler), sehr wetterrobust, hohe Reichweite | Gröbere Winkelauflösung als LiDAR/Kamera (auch bei 4D-Radar), Fehlechos durch Metall (*Clutter*), leichte Dämpfung bei extremem Starkregen, stehende Objekte historisch anspruchsvoll | ACC, Notbremsassistent (AEB), Totwinkel, Querverkehr |
+| **LiDAR** (ToF / FMCW, 905 nm / 1550 nm) | Aktiv optisch (Laserimpulse) | Sehr präzise 3D-Punktwolke (cm-Genauigkeit), unabhängig vom Umgebungslicht | Hohe Kosten/Integration; Dämpfung bei Nebel/Gischt; dunkle/matte Ziele & nasser Asphalt senken Reichweite; keine Farben. *905 nm*: günstiges Silizium. *1550 nm*: höhere Augensicherheit/Reichweite, aber stärkere Wasserabsorption, teurere InGaAs-Detektoren & mehr Strom/Wärme | SAE L3+ Umfeldmodell, exakte Freiraum- & Hinderniserkennung |
+| **Ultraschall (USS)** | Aktiv akustisch (Schallwellen) | Sehr robust im Nahbereich (ca. 0,1–5 m), kostengünstig | Sehr kurze Reichweite, geringe Geschwindigkeit, empfindlich bei Schmutz/Eis/starkem Wasserfilm | Einparkhilfen, Manövrierassistent |
+| **GNSS + IMU + Raddrehzahl** | Satellitenortung + Inertialmessung (*wie Lagesensor im Smartphone*) | Kontinuierliche Eigenbewegung (*Odometrie* = Wegmessung), globale Positionierung | GNSS-Ausfall in Tunneln/Häuserschluchten; IMU driftet ohne Korrektur langsam ab | Lokalisierung, Eigenbewegungskompensation (*Ego-Motion*) |
 
-> **Didaktischer Kernpunkt**: Kein einzelner Sensor ist perfekt. Erst die **Komplementarität** (physikalisch unterschiedliche Prinzipien wie Optik + Funk + Laser) ermöglicht hohe Sicherheit und Redundanz (*Sensorfusion*).
+> **Didaktischer Kernpunkt**: Kein einzelner Sensor ist perfekt. Unterscheide sauber zwischen **Redundanz** (*doppelt vorhanden*, z. B. zwei gleiche Taschenlampen) und **Diversität** (*unterschiedliche Physik*, z. B. Taschenlampe + Fledermaus-Echo). Erst die **Sensorfusion** physikalisch verschiedener Prinzipien fängt Wetter- und Blendgrenzen ab.
+
+**Wichtige Alltags-Faktoren (nicht vergessen!):**
+- **Verschmutzung & Eis:** Heizdrähte, Waschdüsen, hydrophobe Beschichtungen und Selbstüberwachung (*Blockage Detection*).
+- **Verdeckung (*Okklusion*):** Kein Sensor sieht durch Lkw oder um Häuserecken.
+- **Kalibrierung:** Schon minimaler Versatz nach Parkrempler oder Scheibentausch verschiebt die Messung um Meter → Werkstatt-Kalibrierung nötig.
+- **Einbaulage hinter Abdeckungen:** Ein LiDAR sitzt nicht hinter geschlossenem Metall/Kunststoff, sondern hinter einer *laserdurchlässigen* Abdeckung (z. B. am oberen Nierenrand beim BMW 7er G70 mit Personal Pilot L3).
+- **Wirtschaftlichkeit:** Kosten-Nutzen-Abwägung bestimmt oft, ob 3D-LiDAR (L3) oder skalierbare Kamera+Radar-Pakete (L2+) in Serie eingesetzt werden.
 
 ### 1.2 Compute & E/E-Architektur (Elektrik/Elektronik)
 

@@ -47,16 +47,17 @@ ADASLearning/
     ├── assets/
     │   ├── css/
     │   │   ├── tokens.css           # Design-System-Tokens (Farben, Typografie, Abstände)
-    │   │   └── main.css             # Globales Layout, Lernmodule, Widgets, Quiz-UI
+    │   │   └── main.css             # Globales Layout, Lernmodule, Widgets, Quiz-UI, Mobile
+    │   ├── images/                  # Optimierte, markenneutrale Illustrationen (WebP + JPG, 800px & full)
     │   └── js/
     │       ├── curriculum.js        # Zentrale Modul-Metadaten (Module 1–6)
     │       ├── progress.js          # Persistenz (localStorage) für Fortschritt & Ergebnisse
-    │       ├── app.js               # Navigation, Fortschrittsbalken, Inhaltsverzeichnis
+    │       ├── app.js               # Navigation, Fortschrittsbalken, Chip-TOC Scroll-Spy
     │       ├── quiz-engine.js       # Wiederverwendbare Quiz-Engine mit Sofort-Feedback
     │       └── module-XX.js         # Modulspezifische interaktive Explorations-Widgets
     └── modules/
-        ├── modul-01-grundlagen-sae/ # Modul 1 (vollständig ausgebaut)
-        ├── modul-02-sensorik-hardware/
+        ├── modul-01-grundlagen-sae/ # Modul 1 (vollständig ausgebaut & geprüft)
+        ├── modul-02-sensorik-hardware/ # Modul 2 (vollständig ausgebaut & geprüft)
         ├── modul-03-compute-architektur/
         ├── modul-04-software-stack/
         ├── modul-05-sicherheit-odd-sotif/
@@ -72,26 +73,34 @@ Gehe bei der Entwicklung oder Überarbeitung eines Lernmoduls immer in fünf Sch
 1. **Didaktisches Konzept** (`didaktik-elearning`):
    - Definiere 3–5 messbare Lernziele (Bloom-Taxonomie, Stufe *Verstehen* bis *Anwenden*).
    - Formuliere eine greifbare **Leitfrage** als Einstieg.
-   - Plane pro Modul 3–5 kurze Lektionen (je 3–5 Min. Lese-/Interaktionszeit) und mindestens **eine interaktive Exploration** sowie einen **Abschluss-Wissenscheck** (mind. 4–5 Fragen).
-2. **Fachliche Ausarbeitung** (`autonomes-fahren-hardware` / `autonomes-fahren-software`):
-   - Prüfe technische Begriffe, Normen (SAE J3016, ISO 26262, ISO 21448, UNECE R157) und physikalische Zusammenhänge.
-   - Erkläre typische Fehlvorstellungen (*„Häufiger Irrtum“*) aktiv.
-3. **Praxisbezug einbauen** (`bmw-automotive-kontext`):
-   - Verankere abstrakte Konzepte an realen, öffentlich dokumentierten Beispielen aus dem BMW-Umfeld.
-   - Keine erfundenen internen Kennzahlen, keine nicht-öffentlichen Details, keine unautorisierten Markenlogos.
-4. **UI- & Code-Umsetzung** (`ui-online-schulungen`):
-   - Nutze konsequent die bestehenden CSS-Tokens (`docs/assets/css/tokens.css`), Komponentenklassen (`main.css`) und die `quiz-engine.js`.
+   - Plane pro Modul 3–5 kurze Lektionen (je 3–5 Min.), mindestens **eine interaktive Exploration**, ein **erweitertes Laien-Glossar** sowie einen **Abschluss-Wissenscheck** (mind. 5–6 Fragen).
+2. **Fachliche Ausarbeitung & Fakten-Check** (`autonomes-fahren-hardware` / `autonomes-fahren-software`):
+   - Prüfe technische Begriffe, aktuelle Normen-Revisionen (z. B. **SAE J3016_202609**, **UNECE R157** inkl. 130-km/h-Update & 4 s / 10 s-Timing, **UNECE R171 DCAS**, ISO 26262, ISO 21448) und physikalische Grenzen (keine absoluten Aussagen wie „völlig immun“).
+   - Erkläre typische Fehlvorstellungen (*„Häufiger Irrtum“*) und **Alltags-Faktoren** (Schmutz, Verdeckung, Kalibrierung, Kosten-Nutzen).
+   - Erkläre **jede Abkürzung** bereits bei der ersten Erwähnung für Laien (z. B. *ACC = Abstandsregeltempomat*).
+   - Vermerke bei rechtlichen Einordnungen kurz *„technische Einordnung, keine Rechtsberatung“*.
+3. **Praxisbezug & Quellen** (`bmw-automotive-kontext`):
+   - Verankere abstrakte Konzepte an aktuellen, öffentlich dokumentierten Beispielen aus dem BMW-Umfeld (Stand immer explizit angeben, z. B. *„Stand: Dez. 2026“*).
+   - Belege Aussagen in einer **Quellen- & Linkbox** mit geprüften, offiziellen URLs (Hersteller, Normung, Fachpresse).
+   - Keine erfundenen internen Kennzahlen, keine veralteten Verfügbarkeitsangaben im Präsens, keine unautorisierten Markenlogos.
+4. **UI-, Bild- & Code-Umsetzung** (`ui-online-schulungen`):
+   - Nutze konsequent die bestehenden CSS-Tokens (`tokens.css`), Komponentenklassen (`main.css`) und `quiz-engine.js`.
+   - Erzeuge bei Bedarf markenneutrale Illustrationen in `docs/assets/images/` (WebP + JPG, `800px` & volle Breite) mit klaren Bildlegenden.
    - Kein Build-Schritt erforderlich: Reines semantisches HTML5, Vanilla CSS und Vanilla ES6-JavaScript.
+   - Bei CSS/JS-Änderungen **Cache-Busting (`?v=N`)** erhöhen (GitHub Pages cached 10 Min.!).
    - Aktualisiere bei Modul-Freischaltung den Status in `docs/assets/js/curriculum.js`.
-5. **Qualitätssicherung**:
-   - Prüfe Responsivität (Desktop & Mobile), Tastaturbedienbarkeit, Kontrast, fehlerfreie Konsole und funktionierende Fortschrittsspeicherung.
+5. **Qualitätssicherung (3-Perspektiven-Check + Mobile QA)**:
+   - **Laien-Check:** Ist jede Abkürzung, jedes Diagramm-Label (z. B. *Ego*) und jeder Fachbegriff ohne Vorwissen verständlich?
+   - **Wissenschafts- & Aktualitäts-Check:** Sind alle physikalischen Aussagen, Normen-Zahlen und Produkt-Infos sauber belegbar und aktuell?
+   - **Lücken-Check:** Fehlt eine naheliegende Alltagsfrage (z. B. *„Wer beweist, wer gefahren ist?“* → DSSAD, *„Was passiert bei Matsch/Eis?“* → Blockage Detection)?
+   - **Technik- & Mobile-Check:** `node --check` auf JS, 0 Konsolenfehler, kein horizontaler Überlauf bei `375 px`, `figure { margin: 0; }`, `img { height: auto; }`, `minmax(0, 1fr)` / `min-width: 0`.
 
 ---
 
 ## 5. Qualitätskriterien (Definition of Done)
 
-- [ ] **Verständlich für Einsteiger**: Jeder Fachbegriff wird im Kontext eingeführt.
-- [ ] **Fachlich präzise**: Klare Trennung zwischen ADAS (L0–L2) und ADS (L3–L5), korrekte Hardware-/Software-Begriffe.
-- [ ] **Interaktiv & aktivierend**: Mindestens ein exploratives Element + formativer Wissenscheck mit erklärendem Feedback zu *jeder* Antwortoption.
-- [ ] **Konsistentes Design**: Einheitliche Navigation, Typografie, Callouts und Progress-Anbindung.
+- [ ] **Verständlich für Einsteiger**: Jeder Fachbegriff und jede Abkürzung wird beim ersten Auftreten alltagsnah erklärt; Glossar enthält alle Schlüsselbegriffe.
+- [ ] **Fachlich präzise & aktuell**: Klare Trennung ADAS (L0–L2/L2+) vs. ADS (L3–L5), aktuelle Normen-Revisionen, keine übertriebenen Absolut-Aussagen, geprüfte Quellen mit Stand-Datum.
+- [ ] **Interaktiv & aktivierend**: Mindestens ein exploratives Widget + formativer Wissenscheck mit erklärendem Feedback zu *jeder* Antwortoption und Rücksprung-Links.
+- [ ] **Konsistentes Design & Mobile-First**: Einheitliche Navigation (sticky Chip-TOC auf Mobile), optimierte Bilder mit natürlichem Seitenverhältnis, Cache-Busting und Progress-Anbindung.
 - [ ] **Wartbar & modular**: Saubere Trennung von Struktur (HTML), Design (CSS), Daten (`curriculum.js`) und Logik (`js/`).

@@ -61,4 +61,20 @@ Jedes vollständig ausgebaute Modul folgt dieser bewährten Dramaturgie:
 - **Einheitliche Länge & Grammatik**: Die richtige Antwort darf nicht systematisch länger oder detaillierter sein als die falschen Optionen.
 - **Szenario-Fokus**: Mindestens die Hälfte der Fragen sollte reale Fahrsituationen beschreiben (*„Ein System hält Spur und Tempo auf der Autobahn …“*), statt bloße Definitionen auswendig abzufragen.
 
+---
+
+## 4. Laien-Sprache, Quellen & 3-Perspektiven-Quality-Check
+
+1. **Abkürzungs- & Jargon-Pflicht**:
+   - **Keine** nackten Abkürzungen im Einstiegstext: Beim ersten Auftreten immer kurz auf Deutsch übersetzen (z. B. *ACC = Abstandsregeltempomat*, *DDT = eigentliche Fahraufgabe*, *DSSAD = „Black Box“*).
+   - Auch grafische Kürzel (z. B. *„Ego“* im Fahrzeug-SVG) kurz erläutern (*„Ego = dein eigenes Auto“*).
+   - Jedes Modul enthält ein **klappbares Glossar** (`<details class="glossary-item">`) mit alltagsnahen Erklärungen.
+2. **Alltags-Realität & Quellenpflicht**:
+   - Zeige nicht nur den Schönwetter-Idealfall, sondern auch **Grenzen & Kosten-Nutzen** (z. B. Schmutz/Eis, Verdeckung, Kalibrierung, Preis vs. ODD).
+   - Jede Praxis- oder Normen-Einordnung enthält eine **Quellen- & Linkbox** mit geprüftem Stand-Datum (z. B. *„Stand: Dezember 2026“*) und `target="_blank" rel="noopener noreferrer"`.
+3. **Verbindlicher 3-Perspektiven-Quality-Check vor Abschluss**:
+   - *Verständlichkeit:* Würde ein kompletter Neuling ohne Vorwissen jede Zeile, Analogie und Grafik verstehen?
+   - *Wissenschaftlichkeit & Aktualität:* Sind alle Zahlen, Normen-Stände und Produkt-Status aktuell und belegbar (keine übertriebenen Absolut-Aussagen wie „völlig immun“ oder „perfekt“)?
+   - *Lücken-Check:* Welche erste Rückfrage stellt ein Laie typischerweise (z. B. *„Wer beweist nach einem Unfall, wer gefahren ist?“*, *„Was ist bei Schnee auf der Kamera?“*) – und ist sie beantwortet?
+
 Weitere Vorlagen für Lernziel-Verben (Bloom) und Fragetypen findest du in [bloom-und-fragetypen.md](./references/bloom-und-fragetypen.md).

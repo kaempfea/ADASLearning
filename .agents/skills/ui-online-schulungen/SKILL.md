@@ -50,12 +50,43 @@ Dieser Skill definiert die gestalterischen und technischen Standards für alle H
 
 ---
 
-## 4. Barrierefreiheit & Responsivität (Checkliste)
+## 4. Medien-Assets, Mobile-First & Cache-Busting (Pflicht!)
+
+- **Bild-Assets (`docs/assets/images/`)**:
+  - Nur markenneutrale, lizenzfreie bzw. KI-generierte Illustrationen (keine Logos, kein eingebetteter Text im Bild).
+  - Immer **WebP + JPG-Fallback** in zwei Größen (`<name>.webp/.jpg` + `<name>-800.webp/.jpg`) per `<picture>` und `srcset`/`sizes` einbinden.
+  - **Natürliches Seitenverhältnis erhalten**: `figure { margin: 0; }` und `img { height: auto; }` im globalen CSS-Reset; **kein** erzwungenes `aspect-ratio: 16 / 9`, das beschnittene Bilder verzerrt oder beschneidet.
+- **Mobile-First & Grid-Schutz (`≤ 1024 px` / `≤ 720 px`)**:
+  - Einspaltiges `.module-layout` immer mit **`minmax(0, 1fr)`** (niemals bare `1fr`!), plus **`min-width: 0`** auf `.module-main` und `.toc-box`, damit breite SVGs/Tabellen das Grid nicht sprengen.
+  - **Sticky horizontale Chip-TOC** auf `≤ 1024 px` (`app.js` scrollt den aktiven Chip automatisch in den sichtbaren Bereich).
+  - **Einzeiliger Mobile-Header** (`white-space: nowrap`, `#`-Ankerlinks im Header auf `≤ 720 px` ausblenden – sie liegen in der Chip-TOC).
+  - **Tipphöhe ≥ `44 px`** für alle Buttons, Tabs, Toggles und Quiz-Antworten.
+  - **Breite Diagramme/Tabellen**: In `.diagram-scroll` / `.diff-table-wrap` einwickeln (`overflow-x: auto`, SVG auf Mobile `max-width: none; width: 580px;`) + `.scroll-hint` darüber.
+  - **Lange deutsche Wörter** in schmalen Chips: `overflow-wrap: anywhere; hyphens: auto;` (ggf. `&shy;`).
+  - `prefers-reduced-motion` respektieren.
+- **GitHub Pages Cache-Busting**:
+  - GitHub Pages liefert CSS/JS mit **`cache-control: max-age=600`**. Nach jeder Änderung an `main.css`, `app.js` oder `module-XX.js` den Query-Parameter erhöhen (z. B. `main.css?v=5`, `module-02.js?v=2`), damit wiederkehrende Smartphones sofort die neue Version laden!
+
+---
+
+## 5. Wiederverwendbare CSS-Komponenten (`main.css`)
+
+- `.media-figure`, `.media-chip`, `.media-legend` (Bildkarten mit Overlays & Legenden)
+- `.diff-card` / `.diff-table` (mobile-scrollbare Vergleichstabellen)
+- `.bmw-grid` / `.bmw-card` (Praxis-, Alltags- und Technologiekarten)
+- `.sources-box` / `.sources-list` (geprüfte Quellen- & Linkbox)
+- `.level-strip` (responsive Hands–Eyes–Mind-Matrix)
+- `.sensor-tabs`, `.weather-matrix`, `.layer-toggles` (Modul-02-Widgets)
+
+---
+
+## 6. Barrierefreiheit & QA-Checkliste
 
 - Kontrastverhältnis mindestens WCAG AA (4,5:1 für Fließtext).
 - Eindeutige `<h1>`-Überschrift pro Seite, logische `<h2>`/`<h3>`-Hierarchie.
 - Sichtbare `:focus-visible`-Ringe für Tastaturnavigation.
 - Eindeutige, sprechende `id`-Attribute an allen interaktiven Elementen.
-- Bruchfreie Darstellung bei `375px` (Mobile), `768px` (Tablet) und `1280px+` (Desktop).
+- Bruchfreie Darstellung bei `375px` (Mobile), `768px` (Tablet) und `1280px+` (Desktop) – **kein** horizontaler Überlauf (`scrollWidth <= innerWidth`).
+- Alle JS-Dateien mit `node --check` validieren; 0 Konsolenfehler im Browser.
 
 Die exakten CSS-Variablen und Klassenmuster sind in [design-tokens.md](./references/design-tokens.md) dokumentiert.
